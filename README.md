@@ -8,7 +8,7 @@ The paper measures how much of an LLM request's content a lineage record can rep
 
 - Repository: `https://github.com/srikar-kompella/request-lineage`
 - Archived release of this repository (v1.0.0): https://doi.org/10.5281/zenodo.24639340
-- Data archive with the large parts of the run (raw captures, replay outputs, pinned stores, ledgers, erasure results): `[DATA DOI]`
+- Data archive with the large parts of the run (raw captures, replay outputs, pinned stores, ledgers, erasure results): https://doi.org/10.5281/zenodo.24639537
 
 ## What is here
 

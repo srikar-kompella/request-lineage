@@ -1,6 +1,6 @@
 # The data of run main_2026-11-16_143003
 
-One run directory holds everything the main run wrote. Its small parts are in this repository under `results/main_2026-11-16_143003/`. Its large parts are in the data archive (`[DATA DOI]`), one tar.gz per part. Some parts are in neither place because they can be rebuilt, and two are in neither place because they must not be published.
+One run directory holds everything the main run wrote. Its small parts are in this repository under `results/main_2026-11-16_143003/`. Its large parts are in the data archive (https://doi.org/10.5281/zenodo.24639537), one tar.gz per part. Some parts are in neither place because they can be rebuilt, and two are in neither place because they must not be published.
 
 To get a full run directory: copy `results/main_2026-11-16_143003/` somewhere, unpack every part of the data archive into the copy, and run `python3 tools/rebuild_records.py --run-dir <copy>`.
 

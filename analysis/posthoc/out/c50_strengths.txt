@@ -1,0 +1,89 @@
+== 1. the replayer's own check against the digest in the record agrees with the scorer's ground truth ==
+pr_record: replay compares each rebuilt prompt with lineage.prompt.sha256 carried in the record (replay/replay.py lines 261 to 266).
+pr: the scorer compares with the capture rows (raw/). Rows where the record carries prompt digests:
+  rows 69000; pr_record equals pr in 69000; of these rows PR = 1 in 58456 and PR = 0 in 10544; total scored rows 71000
+
+== 2. output digest in the record as a self-check of a replay ==
+replay output_sha256 equal to the capture row's output_sha256 (the value stored as lineage.output.sha256), final call, against OR-exact
+  rows with a replayed output: 58000; OR-exact 1 in 49699; raw digest equal in 49699; the two agree on 58000; OR-exact but digest differs (whitespace normalisation or call count): 0
+
+== 3. Go against Python reference, every capture arm ==
+  shard files 34 (status ok 34); records compared 99000, mismatched 0; blobs compared 36179, mismatched 0
+  records per arm: main 36000, main_real 9000, r_conc 9000, r_conc_real 9000, r_seed 9000, seqref 9000, seqref_real 9000, seqref_real_nopc 9000
+  scores/go_parity_main.json (the figure in the draft): 36000 records, 13016 blobs; go_parity_main_real.json: 9000 records
+
+== 4. engines ran as specified ==
+  scores/engine_modes.json: checked 95, problems 0, without an engine 18
+  engine records 76: healthy 76; ran_as_specified 76; environment read from /proc of the engine process 76; requested mode equals mode in the engine environment 76; flags dropped 0; vLLM 0.33.0 76; driver 610.57.04 76
+  distinct containers that started an engine: 60
+
+== 5. P0, including repeats inside one container ==
+  p0_det a1_a2: 500/500
+  p0_det a1_a3: 500/500
+  p0_det a2_a3: 500/500
+  p0_det a1_b1: 500/500
+  p0_det a1_c1: 500/500
+  p0_det b1_c1: 500/500
+  p0_det c_within: 1500/1500
+  p0_det c: 1500/1500
+  p0_real a1_a2: 500/500
+  p0_real a1_a3: 500/500
+  p0_real a2_a3: 500/500
+  p0_real a1_b1: 500/500
+  p0_real a1_c1: 500/500
+  p0_real b1_c1: 500/500
+  p0_real c_within: 1500/1500
+  p0_real c: 1500/1500
+
+== 6. tamper check, by kind (inject/p6_summary.json) ==
+  detected 1000/1000 on tier t0u: payload 334/334; payload+chain 333/333; payload+digest 333/333
+
+== 7. erasure (scores/analysis/p3_*.csv, as the run wrote them) ==
+  -- p3_conditions
+     condition=user; n_requests=436; n_requests_in_arm=436; seconds=121.887597; seconds_scan_surviving_refs=119.822896; seconds_records_and_content=1.243117; seconds_other_arms_blobs=0.060111; seconds_key_destruction=0.000014; seconds_workload_redaction=0.043118; seconds_ledger_tombstones=0.718341; n_ledgers=8; ledgers_verify_ok=8; key_destroyed=0; metadata_records_removed=0; unique_blob_bytes_deleted=1362175; other_arms_blobs_removed=442; other_arms_content_bytes_removed=424580; erased_in_generation_arm=0
+     condition=tenant; n_requests=2000; n_requests_in_arm=2000; seconds=3.442862; seconds_scan_surviving_refs=0.000017; seconds_records_and_content=3.034451; seconds_other_arms_blobs=0.000012; seconds_key_destruction=0.000154; seconds_workload_redaction=0.000006; seconds_ledger_tombstones=0.408222; n_ledgers=8; ledgers_verify_ok=8; key_destroyed=1; readability_sampled=50; readability_ok=0; metadata_records_removed=0; unique_blob_bytes_deleted=0; other_arms_blobs_removed=0; other_arms_content_bytes_removed=0; erased_in_generation_arm=0
+  -- p3_generation
+     condition=user; metric=paired_pr_equal; k=893; n=893; p=1.000000; lo=0.995717; hi=1.000000
+     condition=user; metric=paired_or_equal; k=893; n=893; p=1.000000; lo=0.995717; hi=1.000000
+     condition=tenant; metric=paired_pr_equal; k=490; n=490; p=1.000000; lo=0.992221; hi=1.000000
+     condition=tenant; metric=paired_or_equal; k=490; n=490; p=1.000000; lo=0.992221; hi=1.000000
+  -- p3_paired
+     condition=user; arm=p3; tier=t0; metric=pr; n_survivors=3564; n_unchanged=3564; n_changed=0; n_unpaired=0
+     condition=user; arm=p3; tier=t0; metric=or_exact; n_survivors=3564; n_unchanged=3564; n_changed=0; n_unpaired=0
+     condition=user; arm=p3; tier=t0u; metric=pr; n_survivors=3564; n_unchanged=3564; n_changed=0; n_unpaired=0
+     condition=user; arm=p3; tier=t0u; metric=or_exact; n_survivors=3564; n_unchanged=3564; n_changed=0; n_unpaired=0
+     condition=user; arm=p3; tier=t1; metric=pr; n_survivors=3564; n_unchanged=3564; n_changed=0; n_unpaired=0
+     condition=user; arm=p3; tier=t1; metric=or_exact; n_survivors=3564; n_unchanged=3564; n_changed=0; n_unpaired=0
+     condition=user; arm=p3_user; tier=t0u; metric=pr; n_survivors=893; n_unchanged=893; n_changed=0; n_unpaired=0
+     condition=user; arm=p3_user; tier=t0u; metric=or_exact; n_survivors=893; n_unchanged=893; n_changed=0; n_unpaired=0
+     condition=tenant; arm=p3; tier=t0; metric=pr; n_survivors=2000; n_unchanged=2000; n_changed=0; n_unpaired=0
+     condition=tenant; arm=p3; tier=t0; metric=or_exact; n_survivors=2000; n_unchanged=2000; n_changed=0; n_unpaired=0
+     condition=tenant; arm=p3; tier=t0u; metric=pr; n_survivors=2000; n_unchanged=2000; n_changed=0; n_unpaired=0
+     condition=tenant; arm=p3; tier=t0u; metric=or_exact; n_survivors=2000; n_unchanged=2000; n_changed=0; n_unpaired=0
+     condition=tenant; arm=p3; tier=t1; metric=pr; n_survivors=2000; n_unchanged=2000; n_changed=0; n_unpaired=0
+     condition=tenant; arm=p3; tier=t1; metric=or_exact; n_survivors=2000; n_unchanged=2000; n_changed=0; n_unpaired=0
+     condition=tenant; arm=p3_tenant; tier=t0u; metric=pr; n_survivors=490; n_unchanged=490; n_changed=0; n_unpaired=0
+     condition=tenant; arm=p3_tenant; tier=t0u; metric=or_exact; n_survivors=490; n_unchanged=490; n_changed=0; n_unpaired=0
+  -- p3_erased
+     condition=user; tier=t0; n_rows=436; pr_k=0; pr_n=436; pr_p=0.000000; pr_lo=0.000000; pr_hi=0.008734; decision_path_completeness_mean=1.000000
+     condition=user; tier=t0u; n_rows=436; pr_k=0; pr_n=436; pr_p=0.000000; pr_lo=0.000000; pr_hi=0.008734; decision_path_completeness_mean=1.000000
+     condition=user; tier=t1; n_rows=436; pr_k=0; pr_n=436; pr_p=0.000000; pr_lo=0.000000; pr_hi=0.008734; decision_path_completeness_mean=1.000000
+     condition=tenant; tier=t0; n_rows=2000; pr_k=0; pr_n=2000; pr_p=0.000000; pr_lo=0.000000; pr_hi=0.001917; decision_path_completeness_mean=1.000000
+     condition=tenant; tier=t0u; n_rows=2000; pr_k=0; pr_n=2000; pr_p=0.000000; pr_lo=0.000000; pr_hi=0.001917; decision_path_completeness_mean=1.000000
+     condition=tenant; tier=t1; n_rows=2000; pr_k=0; pr_n=2000; pr_p=0.000000; pr_lo=0.000000; pr_hi=0.001917; decision_path_completeness_mean=1.000000
+
+== 8. run execution ==
+  journal events: {'run_start': 1, 'stage_start': 6, 'job_submit': 138, 'stage_end': 6, 'job_ok': 138, 'run_end': 1}; attempts at submit: {1: 138}
+  sidecars with attempt 1: 138 of 138 job sidecars that carry the field
+  scores/reproduce.txt: ALL 37535 CHECKS PASSED
+
+== 9. negative controls that behaved ==
+  main T0 (no user turn held): status unavailable 4000/4000; PR 0; decision-path completeness mean 1.000; regenerable share of prompt words, mean 0.751
+  main_real T0 (no user turn held): status unavailable 1000/1000; PR 0; decision-path completeness mean 1.000; regenerable share of prompt words, mean 0.752
+  main T0 regenerable share by stratum: guardrail 0.569; plain 0.558; retrieval 0.967; tool_derivable 0.897; tool_live 0.914
+  main T1: OR-exact 4000/4000, guardrail decision match 4000/4000, delivered text match 4000/4000; rows with a missing or unreadable content reference: 0
+  main T1 content references read back, decrypted and digest-checked at replay (replay/view.py lines 98 to 107): 21200 references in 4000 records, 0 reported missing or mismatched
+  all eight arms with a T1 replay: 58180 content references, T1 rows with a missing reference: 0
+
+== 10. non-tool-live requests, per shard, main arm T0u ==
+  000 442/442; 001 451/451; 002 447/447; 003 460/460; 004 453/453; 005 445/445; 006 439/439; 007 463/463; total 3600/3600

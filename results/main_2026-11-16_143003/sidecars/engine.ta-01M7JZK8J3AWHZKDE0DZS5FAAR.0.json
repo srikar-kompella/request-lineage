@@ -1,0 +1,85 @@
+{
+ "argv": [
+  "--revision",
+  "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "--served-model-name",
+  "m",
+  "--seed",
+  "0",
+  "--gpu-memory-utilization",
+  "0.9",
+  "--max-model-len",
+  "4096"
+ ],
+ "batch_invariant_actual": false,
+ "batch_invariant_lines": [],
+ "batch_invariant_requested": false,
+ "cmd": [
+  "/usr/local/bin/python",
+  "-m",
+  "vllm.entrypoints.openai.api_server",
+  "--model",
+  "Qwen/Qwen2.5-1.5B-Instruct",
+  "--port",
+  "8000",
+  "--revision",
+  "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "--served-model-name",
+  "m",
+  "--seed",
+  "0",
+  "--gpu-memory-utilization",
+  "0.9",
+  "--max-model-len",
+  "4096"
+ ],
+ "config_lines": [
+  "(APIServer pid=16) INFO 11-16 20:08:52 [startup.py:96] non-default args: {'model': 'Qwen/Qwen2.5-1.5B-Instruct', 'revision': '989aa7980e4cf806f80c7fef2b1adb7bc71aa306', 'max_model_len': 4096, 'served_model_name': ['m'], 'gpu_memory_utilization': 0.9}",
+  "(EngineCore pid=37) INFO 11-16 20:09:13 [core.py:139] Initializing a V1 LLM engine (v0.33.0) with config: model='/__modal/volumes/vo-MBDwtASNZT5zHVa5jiXgwU/hub/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306', speculative_config=None, tokenizer='/__modal/volumes/vo-MBDwtASNZT5zHVa5jiXgwU/hub/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306', skip_tokenizer_init=False, tokenizer_mode=auto, revision=989aa7980e4cf806f80c7fef2b1adb7bc71aa306, tokenizer_revision=989aa7980e4cf806f80c7fef2b1adb7bc71aa306, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=4096, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=False, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=m, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'cus"
+ ],
+ "container_engines_before": 0,
+ "engine": "vllm",
+ "env_source": "proc",
+ "flags": {},
+ "flags_dropped": [],
+ "gpu": {
+  "driver": "610.57.04",
+  "memory": "81559 MiB",
+  "name": "NVIDIA H100 80GB HBM3",
+  "raw": "NVIDIA H100 80GB HBM3, 610.57.04, 81559 MiB"
+ },
+ "gpu_memory_utilization": 0.9,
+ "healthy": true,
+ "help_mentions_prefix_caching": true,
+ "job": "capture.seqref.003",
+ "k": 0,
+ "key": [
+  [
+   "qwen2.5-1.5b"
+  ],
+  false,
+  false,
+  []
+ ],
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "port": 8000,
+ "prefix_caching_from_log": true,
+ "prefix_flag_refused_log_tail": null,
+ "ran_as_specified": true,
+ "record_name": "engine.ta-01M7JZK8J3AWHZKDE0DZS5FAAR.0",
+ "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+ "served_name": "m",
+ "start_seconds": 76.0,
+ "vllm_cache_before": {
+  "bytes": 0,
+  "exists": false,
+  "files": 0
+ },
+ "vllm_env": {
+  "VLLM_USE_FLASHINFER_SAMPLER": "0"
+ },
+ "vllm_env_from_proc": {
+  "VLLM_USE_FLASHINFER_SAMPLER": "0"
+ },
+ "vllm_version": "0.33.0"
+}

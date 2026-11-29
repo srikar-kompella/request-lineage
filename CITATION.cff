@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software or data, please cite the paper and this artifact."
+title: "Request Lineage: How Far Version Handles Can Replace Stored Content Before Replay Fails"
+type: software
+authors:
+  - family-names: Kompella
+    given-names: Srikar
+    orcid: "https://orcid.org/0009-0005-4523-6345"
+version: "1.0.0"
+date-released: "[release date]"
+doi: "[DOI]"
+repository-code: "https://github.com/srikar-kompella/request-lineage"
+license: Apache-2.0
+abstract: "Experiment harness, Collector processor (Go), reference processor (Python), span emitter, replay tool, pre-registration with corrections, score tables and analysis scripts for the paper. Code under Apache-2.0; data under CC BY-SA 4.0 (see LICENSE-DATA.md)."
+preferred-citation:
+  type: article
+  title: "Request Lineage: How Far Version Handles Can Replace Stored Content Before Replay Fails"
+  authors:
+    - family-names: Kompella
+      given-names: Srikar
+      orcid: "https://orcid.org/0009-0005-4523-6345"
+  year: 2026
+  doi: "[DOI]"

@@ -1,0 +1,23 @@
+{
+ "arm": null,
+ "attempt": 1,
+ "container_engines": null,
+ "engine_config": null,
+ "engine_mode": "vllm",
+ "function_gpu": null,
+ "job": "p6",
+ "kind": "p6",
+ "python": "3.11.12",
+ "reset": false,
+ "result": {
+  "detected": 1000,
+  "n": 1000,
+  "status": "ok",
+  "task_id": "ta-01M7JXYHDT61D95PQ872C5GH6R"
+ },
+ "shards": [],
+ "status": "ok",
+ "t_end": 1794858143.607592,
+ "t_start": 1794858104.624386,
+ "task_id": "ta-01M7JXYHDT61D95PQ872C5GH6R"
+}

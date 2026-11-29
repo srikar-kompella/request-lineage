@@ -1,0 +1,104 @@
+
+== seqref_real, inexact pairs (shards 002, 003): capture vs same-order replay ==
+  calls compared 588; exact 369 (0.628); mismatched 219
+  first divergence, characters: min 0, p10 59, median 237, p90 682, max 1149
+  first divergence, estimated tokens: p10 12, median 53, p90 148 (n = 219)
+  divergence rate per generated token (mismatches / tokens generated before any divergence): 219/35196 = 0.00622, i.e. one divergence per 161 tokens
+  first divergence as a share of the shorter output: p10 0.08, median 0.33, p90 0.76
+  wholesale (no common prefix): 5; common prefix < 10 chars: 8; >= 20 chars: 207 (0.945); >= 100 chars: 173 (0.790)
+  histogram of first-divergence position (100-char bins, last is >= 900): 46 45 39 28 22 10 7 9 5 8
+  one output is a prefix of the other: 2
+  by stratum (exact/n):  plain 47/198; retrieval 110/161; tool_derivable 86/86; tool_live 90/90; guardrail 36/53
+  by call index (exact/n): call 0 281/500; call 1 88/88
+  by finish reason at capture (exact/n): length 18/142; stop 351/446
+  by quartile of output tokens at capture (cuts 21/68/229), exact/n: Q1 153/155; Q2 125/143; Q3 72/143; Q4 19/147
+  by quartile of prompt tokens (cuts 72/260/310), exact/n: Q1 65/159; Q2 61/138; Q3 140/145; Q4 103/146
+  by decile of position in the capture container (exact/n): 43/60, 30/59, 29/58, 35/59, 44/58, 35/60, 37/59, 33/58, 42/59, 41/58
+  first 10 calls of each container: 17/20 exact; index of the first mismatch per container: ...7Y9BTR:15, ...QWCKKR:5
+  by tercile of wall-clock time since the container's first call (exact/n): 0-71s 113/196; 72-130s 125/196; 130-191s 131/196
+
+== seqref_real_nopc, inexact pairs (shards 001, 003): capture vs same-order replay ==
+  calls compared 593; exact 378 (0.637); mismatched 215
+  first divergence, characters: min 0, p10 53, median 247, p90 728, max 1200
+  first divergence, estimated tokens: p10 12, median 55, p90 158 (n = 215)
+  divergence rate per generated token (mismatches / tokens generated before any divergence): 215/37035 = 0.00581, i.e. one divergence per 172 tokens
+  first divergence as a share of the shorter output: p10 0.07, median 0.39, p90 0.79
+  wholesale (no common prefix): 2; common prefix < 10 chars: 4; >= 20 chars: 203 (0.944); >= 100 chars: 168 (0.781)
+  histogram of first-divergence position (100-char bins, last is >= 900): 47 46 30 25 12 17 11 10 7 10
+  one output is a prefix of the other: 1
+  by stratum (exact/n):  plain 55/207; retrieval 96/142; tool_derivable 94/94; tool_live 92/92; guardrail 41/58
+  by call index (exact/n): call 0 285/500; call 1 93/93
+  by finish reason at capture (exact/n): length 26/145; stop 352/448
+  by quartile of output tokens at capture (cuts 21/66/238), exact/n: Q1 160/165; Q2 116/134; Q3 76/146; Q4 26/148
+  by quartile of prompt tokens (cuts 71/259/300), exact/n: Q1 57/157; Q2 70/142; Q3 141/146; Q4 110/148
+  by decile of position in the capture container (exact/n): 45/60, 37/60, 38/59, 41/59, 40/59, 33/60, 37/59, 34/59, 39/60, 34/58
+  first 10 calls of each container: 16/20 exact; index of the first mismatch per container: ...17AEZR:6, ...Q0CXQR:7
+  by tercile of wall-clock time since the container's first call (exact/n): 0-66s 134/197; 66-129s 124/197; 130-200s 120/199
+
+== both arms pooled, inexact pairs ==
+  calls compared 1181; exact 747 (0.633); mismatched 434
+  first divergence, characters: min 0, p10 53, median 242, p90 728, max 1200
+  first divergence, estimated tokens: p10 12, median 54, p90 157 (n = 434)
+  divergence rate per generated token (mismatches / tokens generated before any divergence): 434/72231 = 0.00601, i.e. one divergence per 166 tokens
+  first divergence as a share of the shorter output: p10 0.07, median 0.36, p90 0.78
+  wholesale (no common prefix): 7; common prefix < 10 chars: 12; >= 20 chars: 410 (0.945); >= 100 chars: 341 (0.786)
+  histogram of first-divergence position (100-char bins, last is >= 900): 93 91 69 53 34 27 18 19 12 18
+  one output is a prefix of the other: 3
+  by stratum (exact/n):  plain 102/405; retrieval 206/303; tool_derivable 180/180; tool_live 182/182; guardrail 77/111
+  by call index (exact/n): call 0 566/1000; call 1 181/181
+  by finish reason at capture (exact/n): length 44/287; stop 703/894
+  by quartile of output tokens at capture (cuts 21/67/234), exact/n: Q1 313/320; Q2 237/273; Q3 152/293; Q4 45/295
+  by quartile of prompt tokens (cuts 71/260/306), exact/n: Q1 111/300; Q2 160/314; Q3 277/288; Q4 199/279
+  by decile of position in the capture container (exact/n): 88/120, 67/119, 67/117, 76/118, 84/117, 68/120, 74/118, 67/117, 81/119, 75/116
+  first 10 calls of each container: 33/40 exact; index of the first mismatch per container: ...7Y9BTR:15, ...QWCKKR:5, ...17AEZR:6, ...Q0CXQR:7
+  by tercile of wall-clock time since the container's first call (exact/n): 0-68s 252/393; 68-130s 245/393; 130-200s 250/395
+
+  seqref_real T1 mismatched requests (n = 219): embedding cosine median 0.982, p10 0.929, share >= 0.90 0.950; edit similarity median 0.664, p10 0.388
+
+  seqref_real_nopc T1 mismatched requests (n = 215): embedding cosine median 0.983, p10 0.923, share >= 0.90 0.944; edit similarity median 0.700, p10 0.396
+
+== do the same calls diverge in seqref_real and in seqref_real_nopc? ==
+  shard 000: calls 315; diverge in seqref_real 0; in nopc 0; in both 0
+  shard 001: calls 297; diverge in seqref_real 0; in nopc 108; in both 0
+  shard 002: calls 292; diverge in seqref_real 111; in nopc 0; in both 0
+  shard 003: calls 296; diverge in seqref_real 108; in nopc 107; in both 82; expected if independent 39.0; of those in both, same first-divergence position 22
+  calls that diverge are the long ones in every pair (see quartiles above); the overlap in shard 003 above the
+  independence expectation is what a shared length effect produces.
+
+== contrasts ==
+
+== same artifact variant (base), same order, prefix cache on (seqref_real capture, shards 000 and 001) vs off (nopc replay containers JY3ZNR, 3NVPJR) ==
+  calls compared 612; exact 473 (0.773); mismatched 139
+  first divergence, characters: min 0, p10 67, median 233, p90 726, max 1129
+  first divergence, estimated tokens: p10 15, median 49, p90 138 (n = 139)
+  divergence rate per generated token (mismatches / tokens generated before any divergence): 139/44614 = 0.00312, i.e. one divergence per 321 tokens
+  first divergence as a share of the shorter output: p10 0.10, median 0.41, p90 0.82
+  wholesale (no common prefix): 2; common prefix < 10 chars: 2; >= 20 chars: 135 (0.971); >= 100 chars: 112 (0.806)
+  histogram of first-divergence position (100-char bins, last is >= 900): 27 37 15 15 14 8 8 6 3 6
+  one output is a prefix of the other: 0
+  by stratum (exact/n):  plain 107/202; retrieval 100/139; tool_derivable 114/114; tool_live 109/110; guardrail 43/47
+  by call index (exact/n): call 0 362/500; call 1 111/112
+  by finish reason at capture (exact/n): length 68/141; stop 405/471
+  by quartile of output tokens at capture (cuts 20/55/208), exact/n: Q1 156/156; Q2 140/152; Q3 101/152; Q4 76/152
+  by quartile of prompt tokens (cuts 74/261/300), exact/n: Q1 103/160; Q2 126/168; Q3 127/131; Q4 117/153
+  by decile of position in the capture container (exact/n): 54/62, 51/61, 48/62, 46/60, 51/62, 47/61, 41/61, 47/61, 47/62, 41/60
+  first 10 calls of each container: 17/20 exact; index of the first mismatch per container: ...XTEJCR:1, ...MD6HCR:6
+  by tercile of wall-clock time since the container's first call (exact/n): 0-60s 168/204; 61-127s 157/204; 127-198s 148/204
+
+== small model: seqref capture vs r_conc one-at-a-time replay (order control; same artifact variant, different order) ==
+  calls compared 1198; exact 889 (0.742); mismatched 309
+  first divergence, characters: min 0, p10 26, median 187, p90 582, max 1314
+  first divergence, estimated tokens: p10 6, median 42, p90 119 (n = 309)
+  divergence rate per generated token (mismatches / tokens generated before any divergence): 309/75160 = 0.00411, i.e. one divergence per 243 tokens
+  first divergence as a share of the shorter output: p10 0.05, median 0.29, p90 0.80
+  wholesale (no common prefix): 8; common prefix < 10 chars: 18; >= 20 chars: 283 (0.916); >= 100 chars: 215 (0.696)
+  histogram of first-divergence position (100-char bins, last is >= 900): 94 66 53 42 15 8 12 6 6 7
+  one output is a prefix of the other: 8
+  by stratum (exact/n):  plain 202/400; retrieval 230/300; tool_derivable 186/198; tool_live 200/200; guardrail 71/100
+  by call index (exact/n): call 0 696/1000; call 1 193/198
+  by finish reason at capture (exact/n): length 97/236; stop 792/962
+  by quartile of output tokens at capture (cuts 20/43/174), exact/n: Q1 353/357; Q2 227/244; Q3 189/297; Q4 120/300
+  by quartile of prompt tokens (cuts 72/260/304), exact/n: Q1 185/305; Q2 189/295; Q3 284/299; Q4 231/299
+  by decile of position in the capture container (exact/n): 103/121, 93/120, 97/120, 90/119, 82/120, 76/120, 90/120, 90/119, 87/121, 81/118
+  first 10 calls of each container: 34/40 exact; index of the first mismatch per container: ...HEARRR:3, ...X6WK3R:17, ...76281R:4, ...S5FAAR:5
+  by tercile of wall-clock time since the container's first call (exact/n): 0-25s 328/399; 25-48s 280/399; 48-80s 281/400

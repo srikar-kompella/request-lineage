@@ -1,0 +1,100 @@
+{
+ "arm": "seqref_real",
+ "attempt": 1,
+ "container_engines": [
+  {
+   "job": "replay.seqref_real.000",
+   "key": [
+    [
+     "qwen2.5-7b"
+    ],
+    false,
+    false,
+    []
+   ]
+  }
+ ],
+ "engine_config": {
+  "batch_invariant": false,
+  "engines": [
+   {
+    "argv": [
+     "--revision",
+     "a09a35458c702b33eeacc393d103063234e8bc28",
+     "--served-model-name",
+     "m",
+     "--seed",
+     "0",
+     "--gpu-memory-utilization",
+     "0.9",
+     "--max-model-len",
+     "4096"
+    ],
+    "batch_invariant_actual": false,
+    "flags_dropped": [],
+    "gpu_memory_utilization": 0.9,
+    "healthy": true,
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "port": 8000,
+    "prefix_caching_from_log": true,
+    "ran_as_specified": true,
+    "record_name": "engine.ta-01M7K1KT93KDH9DH2Z3T5KAKKR.0",
+    "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "served_name": "m",
+    "start_seconds": 116.0
+   }
+  ],
+  "flags": {},
+  "gpu": {
+   "driver": "610.57.04",
+   "memory": "81559 MiB",
+   "name": "NVIDIA H100 80GB HBM3",
+   "raw": "NVIDIA H100 80GB HBM3, 610.57.04, 81559 MiB"
+  },
+  "help_read": true,
+  "lazy": false,
+  "vllm": "0.33.0"
+ },
+ "engine_mode": "vllm",
+ "function_gpu": "H100",
+ "job": "replay.seqref_real.000",
+ "kind": "replay",
+ "python": "3.11.12",
+ "reset": false,
+ "result": {
+  "engine": {
+   "batch_invariant": false,
+   "batch_invariant_requested": false,
+   "engine": "router",
+   "engine_records": [
+    "engine.ta-01M7K1KT93KDH9DH2Z3T5KAKKR.0"
+   ],
+   "flags": {},
+   "prefix_caching_from_log": [
+    true
+   ],
+   "ran_as_specified": true,
+   "routes": {
+    "Qwen/Qwen2.5-7B-Instruct@a09a35458c702b33eeacc393d103063234e8bc28": {
+     "base_url": "http://127.0.0.1:8000",
+     "engine": "http",
+     "served_name": "m"
+    }
+   }
+  },
+  "n_new": 250,
+  "n_requests": 250,
+  "status": "ok",
+  "task_id": "ta-01M7K1KT93KDH9DH2Z3T5KAKKR",
+  "task_ids": [
+   "ta-01M7K1KT93KDH9DH2Z3T5KAKKR"
+  ]
+ },
+ "shards": [
+  "000"
+ ],
+ "status": "ok",
+ "t_end": 1794862208.190697,
+ "t_start": 1794861824.24512,
+ "task_id": "ta-01M7K1KT93KDH9DH2Z3T5KAKKR"
+}

@@ -1,0 +1,18 @@
+arm | capture arm | tier(s) generated | requests | gap min / median / max (minutes) | capture window (min after run start) | replay window
+f_all | main | t0u | 1000 | 14.3 / 15.7 / 17.2 | 8.9-10.8 | 24.8-26.4
+f_corpus | main | t0u | 94 | 13.7 / 14.4 / 15.5 | 9.0-10.8 | 24.3-24.7
+f_hardware | main | t0u | 1000 | 31.1 / 34.3 / 37.7 | 8.9-10.8 | 41.5-47.1
+f_hardware_real | main_real | t0u | 1000 | 38.2 / 46.6 / 57.3 | 12.2-14.9 | 50.5-70.7
+f_model | main | t0u | 1000 | 12.7 / 13.9 / 15.3 | 8.9-10.8 | 23.1-24.7
+f_template | main | t0u | 1000 | 14.1 / 14.9 / 16.0 | 8.9-10.8 | 24.6-25.4
+main | main | t0u | 4000 | 4.6 / 7.5 / 9.1 | 8.9-10.8 | 13.9-19.9
+main_real | main_real | t0u | 1000 | 6.8 / 8.5 / 9.6 | 12.2-14.9 | 20.1-23.1
+r_conc | r_conc | t0u | 1000 | 30.7 / 37.3 / 44.3 | 27.0-27.5 | 57.7-71.8
+r_conc_real | r_conc_real | t0u | 1000 | 36.2 / 43.3 / 48.3 | 27.3-30.4 | 63.5-78.0
+r_seed | r_seed | t0u | 1000 | 48.5 / 50.1 / 54.4 | 30.1-37.3 | 79.8-91.7
+seqref | seqref | t0u | 1000 | 12.3 / 14.7 / 16.8 | 36.8-41.1 | 49.2-57.3
+seqref_real | seqref_real | t0u | 1000 | 34.3 / 36.9 / 38.5 | 41.7-49.9 | 76.0-87.4
+seqref_real_nopc | seqref_real_nopc | t0u | 1000 | 36.9 / 37.8 / 39.9 | 48.4-57.4 | 85.3-96.0
+all arms pooled: min 4.6, median 15.6, max 57.3 minutes (n = 16094 request replays)
+not covered: P3 (erasure) replays, whose rows are not in this copy; P4 rows are reuses of main/t0u and f_model/t0u generations.
+run wall clock: 3.31 h from run_start to run_end; last replay generation 96.0 min after run start

@@ -1,0 +1,143 @@
+== (a) processing time per record ==
+
+Go processor, main arm (1.5B, n = 4,000 requests)
+  tier      |      n |    mean |     p50 |     p95 |     p99 |       max   (microseconds per record)
+  t0        |   4000 |    40.5 |    25.9 |    82.5 |   386.9 |    1844.6
+  t0u       |   4000 |   161.7 |   103.0 |   342.9 |   802.1 |    9410.4
+  t0u+v     |   4000 |    78.0 |    56.7 |   195.3 |   491.1 |    1745.3
+  t0u+p     |   4000 |   101.5 |    54.1 |   274.3 |   615.3 |   12040.4
+  t0u+t     |   4000 |    85.3 |    47.9 |   278.7 |   547.7 |    1620.9
+  t0u+vp    |   4000 |    78.4 |    56.6 |   178.9 |   537.0 |    1054.4
+  t0u+vpt   |   4000 |    80.9 |    58.5 |   193.8 |   510.6 |    1395.4
+  t1        |   4000 |   309.6 |   234.6 |   828.7 |  1324.2 |    6340.2
+  t2        |   4000 |    43.1 |    28.4 |   100.1 |   339.9 |    1773.7
+  all nine  |   4000 |   978.9 |   834.0 |  2117.8 |  3031.3 |   12484.3
+
+Python reference, main arm
+  tier      |      n |    mean |     p50 |     p95 |     p99 |       max   (microseconds per record)
+  t0        |   4000 |   126.6 |   111.1 |   264.9 |   306.1 |     704.1
+  t0u       |   4000 |   332.5 |   284.0 |   574.8 |   741.0 |    2131.2
+  t0u+v     |   4000 |   223.8 |   220.1 |   462.1 |   555.0 |    1542.8
+  t0u+p     |   4000 |   224.3 |   181.0 |   561.0 |   677.8 |    1505.9
+  t0u+t     |   4000 |   198.7 |   153.1 |   598.0 |   720.0 |    1098.9
+  t0u+vp    |   4000 |   222.5 |   206.9 |   464.0 |   556.0 |    1334.9
+  t0u+vpt   |   4000 |   227.6 |   206.0 |   490.9 |   614.2 |    3128.1
+  t1        |   4000 |   626.4 |   531.0 |  1669.9 |  2080.0 |    5597.1
+  t2        |   4000 |    91.8 |    78.0 |   208.9 |   242.0 |     872.9
+  all nine  |   4000 |  2274.3 |  2131.0 |  5055.2 |  5917.1 |    8031.1
+
+Go processor, main_real arm (7B, n = 1,000)
+  tier      |      n |    mean |     p50 |     p95 |     p99 |       max   (microseconds per record)
+  t0        |   1000 |    36.1 |    23.7 |    74.9 |   275.2 |     596.1
+  t0u       |   1000 |   122.5 |    92.6 |   301.9 |   616.4 |    1228.5
+  t0u+v     |   1000 |    71.3 |    45.7 |   208.2 |   543.0 |    1133.1
+  t0u+p     |   1000 |    85.9 |    47.6 |   217.6 |   552.9 |    1347.6
+  t0u+t     |   1000 |    70.2 |    33.1 |   197.7 |   518.0 |    1029.4
+  t0u+vp    |   1000 |    64.4 |    47.9 |   162.7 |   415.4 |     873.6
+  t0u+vpt   |   1000 |    68.6 |    47.3 |   172.5 |   484.8 |    1171.6
+  t1        |   1000 |   216.6 |   167.6 |   561.1 |   982.2 |    2184.4
+  t2        |   1000 |    38.8 |    24.3 |    79.3 |   304.8 |    2199.2
+  all nine  |   1000 |   774.4 |   685.6 |  1607.3 |  2111.3 |    4279.1
+
+Go processor, all 8 capture arms pooled (main, main_real, r_conc, r_conc_real, r_seed, seqref, seqref_real, seqref_real_nopc)
+  tier      |      n |    mean |     p50 |     p95 |     p99 |       max   (microseconds per record)
+  t0        |  11000 |    42.1 |    27.5 |    86.9 |   397.3 |    1844.6
+  t0u       |  11000 |   169.2 |   109.1 |   355.1 |   825.4 |    9410.4
+  t0u+v     |  11000 |    83.2 |    57.9 |   214.1 |   559.4 |    1820.1
+  t0u+p     |  11000 |   107.9 |    59.1 |   306.4 |   681.9 |   12040.4
+  t0u+t     |  11000 |    90.1 |    49.7 |   294.5 |   573.7 |   11124.3
+  t0u+vp    |  11000 |    82.5 |    58.2 |   188.4 |   563.0 |    1790.7
+  t0u+vpt   |  11000 |    84.8 |    60.5 |   195.8 |   555.0 |    2840.5
+  t1        |  11000 |   319.6 |   239.2 |   859.7 |  1439.5 |    6340.2
+  t2        |  11000 |    44.2 |    28.6 |    98.7 |   369.7 |    2199.2
+  all nine  |  11000 |  1023.6 |   859.2 |  2232.7 |  3191.5 |   13184.7
+
+Python reference, all arms pooled
+  tier      |      n |    mean |     p50 |     p95 |     p99 |       max   (microseconds per record)
+  t0        |  11000 |   128.1 |   111.8 |   265.8 |   320.0 |     704.1
+  t0u       |  11000 |   337.5 |   288.0 |   582.0 |   749.1 |    5325.1
+  t0u+v     |  11000 |   227.9 |   224.8 |   468.0 |   602.0 |    1542.8
+  t0u+p     |  11000 |   227.8 |   181.9 |   564.1 |   706.0 |    2842.9
+  t0u+t     |  11000 |   201.0 |   155.0 |   593.9 |   731.0 |    6429.9
+  t0u+vp    |  11000 |   225.4 |   206.9 |   468.0 |   573.9 |    5659.1
+  t0u+vpt   |  11000 |   228.7 |   206.9 |   490.9 |   615.8 |    3128.1
+  t1        |  11000 |   634.1 |   532.9 |  1673.0 |  2127.2 |    5597.1
+  t2        |  11000 |    92.9 |    78.0 |   211.0 |   256.1 |     872.9
+  all nine  |  11000 |  2303.5 |  2129.1 |  5077.1 |  6168.8 |   11284.6
+
+  Go T0, first record of each shard file (process start, cold caches) against the rest, all arms:
+     first records n 34: mean 92.8, max 468.8;  other records n 10966: mean 41.9, p99 397.3, max 1844.6
+     five slowest Go T1 records (microseconds, arm, request): 6340 main r00828; 5811 seqref_real_nopc r02241; 3075 r_seed r02206; 2827 main r01255; 2773 main r01540
+  records timed in Go: 99000; total Go processing time over all of them: 11.26 s
+
+== (b) serving latency from capture timestamps ==
+  arm | model | serving mode | requests | per-request latency mean / p5 / p50 / p95 / min (s) | per-call latency mean / p50 / p95 (s) | calls
+  main | 1.5B | batch-invariant, 16 in flight | 4000 | 0.773 / 0.115 / 0.500 / 1.695 / 0.032 | 0.644 / 0.295 / 1.692 | 4800
+  main_real | 7B | batch-invariant, 16 in flight | 1000 | 2.300 / 0.461 / 1.531 / 4.751 / 0.157 | 1.917 / 1.169 / 4.744 | 1200
+  r_conc | 1.5B | default, 16 in flight | 1000 | 0.335 / 0.058 / 0.228 / 0.749 / 0.027 | 0.280 / 0.136 / 0.744 | 1200
+  r_conc_real | 7B | default, 16 in flight | 1000 | 0.828 / 0.165 / 0.571 / 1.719 / 0.055 | 0.690 / 0.429 / 1.707 | 1200
+  r_seed | 1.5B | batch-invariant, 1 in flight, temperature 0.7 | 1000 | 0.832 / 0.123 / 0.604 / 1.789 / 0.037 | 0.707 / 0.368 / 1.784 | 1176
+  seqref | 1.5B | default, 1 in flight | 1000 | 0.269 / 0.052 / 0.181 / 0.592 / 0.019 | 0.224 / 0.109 / 0.587 | 1200
+  seqref_real | 7B | default, 1 in flight | 1000 | 0.747 / 0.146 / 0.502 / 1.554 / 0.048 | 0.622 / 0.380 / 1.554 | 1200
+  seqref_real_nopc | 7B | default, 1 in flight, prefix cache off | 1000 | 0.763 / 0.152 / 0.519 / 1.562 / 0.050 | 0.636 / 0.388 / 1.561 | 1200
+
+== (c) ratio of Go processing time to serving latency ==
+  processing time of the same arm's records; latency of the same arm's requests
+  arm | tier | mean processing / mean latency | paired per-request ratio: median, p99, max | worst case: processing p99 / latency p5
+  main | t0 | 0.0052% | 0.0060%, 0.143%, 0.68% | 386.9 us / 115.0 ms = 0.336%
+  main | t0u+t | 0.0110% | 0.0100%, 0.237%, 0.80% | 547.7 us / 115.0 ms = 0.476%
+  main | t1 | 0.0400% | 0.0449%, 0.651%, 6.13% | 1324.2 us / 115.0 ms = 1.151%
+  main | all nine | 0.1266% | 0.1640%, 1.738%, 6.96% | 3031.3 us / 115.0 ms = 2.635%
+  main_real | t0 | 0.0016% | 0.0016%, 0.028%, 0.13% | 275.2 us / 460.8 ms = 0.060%
+  main_real | t0u+t | 0.0031% | 0.0022%, 0.064%, 0.16% | 518.0 us / 460.8 ms = 0.112%
+  main_real | t1 | 0.0094% | 0.0102%, 0.157%, 0.29% | 982.2 us / 460.8 ms = 0.213%
+  main_real | all nine | 0.0337% | 0.0423%, 0.371%, 0.61% | 2111.3 us / 460.8 ms = 0.458%
+  r_conc | t0 | 0.0105% | 0.0108%, 0.290%, 1.09% | 305.5 us / 57.9 ms = 0.528%
+  r_conc | t0u+t | 0.0196% | 0.0171%, 0.343%, 1.01% | 416.4 us / 57.9 ms = 0.719%
+  r_conc | t1 | 0.0631% | 0.0761%, 0.898%, 1.91% | 1021.5 us / 57.9 ms = 1.764%
+  r_conc | all nine | 0.2166% | 0.3019%, 2.333%, 3.31% | 2213.7 us / 57.9 ms = 3.823%
+  r_conc_real | t0 | 0.0054% | 0.0062%, 0.063%, 0.26% | 350.2 us / 164.6 ms = 0.213%
+  r_conc_real | t0u+t | 0.0132% | 0.0104%, 0.239%, 0.81% | 717.0 us / 164.6 ms = 0.436%
+  r_conc_real | t1 | 0.0493% | 0.0515%, 0.734%, 1.11% | 1900.4 us / 164.6 ms = 1.155%
+  r_conc_real | all nine | 0.1514% | 0.1869%, 1.613%, 2.25% | 3484.1 us / 164.6 ms = 2.117%
+  r_seed | t0 | 0.0065% | 0.0066%, 0.143%, 0.56% | 441.6 us / 123.4 ms = 0.358%
+  r_seed | t0u+t | 0.0135% | 0.0111%, 0.276%, 0.64% | 578.5 us / 123.4 ms = 0.469%
+  r_seed | t1 | 0.0500% | 0.0557%, 0.762%, 1.52% | 1599.2 us / 123.4 ms = 1.296%
+  r_seed | all nine | 0.1599% | 0.1923%, 2.196%, 4.28% | 3787.1 us / 123.4 ms = 3.069%
+  seqref | t0 | 0.0208% | 0.0243%, 0.394%, 1.82% | 447.1 us / 51.5 ms = 0.868%
+  seqref | t0u+t | 0.0530% | 0.0445%, 0.911%, 10.97% | 856.4 us / 51.5 ms = 1.663%
+  seqref | t1 | 0.1955% | 0.2398%, 2.031%, 3.62% | 1882.5 us / 51.5 ms = 3.655%
+  seqref | all nine | 0.5940% | 0.8379%, 5.957%, 13.00% | 4055.3 us / 51.5 ms = 7.873%
+  seqref_real | t0 | 0.0049% | 0.0047%, 0.107%, 0.34% | 442.1 us / 146.0 ms = 0.303%
+  seqref_real | t0u+t | 0.0094% | 0.0067%, 0.219%, 0.63% | 557.1 us / 146.0 ms = 0.382%
+  seqref_real | t1 | 0.0291% | 0.0310%, 0.433%, 1.14% | 977.8 us / 146.0 ms = 0.670%
+  seqref_real | all nine | 0.1009% | 0.1202%, 1.074%, 2.52% | 2366.9 us / 146.0 ms = 1.622%
+  seqref_real_nopc | t0 | 0.0050% | 0.0048%, 0.063%, 0.42% | 417.6 us / 151.7 ms = 0.275%
+  seqref_real_nopc | t0u+t | 0.0105% | 0.0077%, 0.194%, 0.93% | 562.0 us / 151.7 ms = 0.371%
+  seqref_real_nopc | t1 | 0.0370% | 0.0374%, 0.461%, 0.85% | 1316.3 us / 151.7 ms = 0.868%
+  seqref_real_nopc | all nine | 0.1195% | 0.1509%, 1.254%, 1.77% | 2922.7 us / 151.7 ms = 1.927%
+
+== (c) implied single-core throughput against the request rates the run sustained ==
+  highest per-container request rates (requests of a shard / its busy interval): r_conc 000: 42.4/s (500 in 11.8 s); r_conc 001: 41.2/s (500 in 12.1 s); main 003: 20.5/s (500 in 24.4 s); main 005: 19.6/s (500 in 25.6 s)
+  run-wide peak, requests completed in any 1-second window over all capture arms and containers: 81 = 81.0/s
+  run-wide peak, requests completed in any 10-second window over all capture arms and containers: 652 = 65.2/s
+  run-wide peak, requests completed in any 60-second window over all capture arms and containers: 2553 = 42.5/s
+  rate used below: highest per-container rate 42.4 requests/s; run-wide 10-second peak 65.2 requests/s
+  tier | Go mean us (all arms) | implied records/s on one core, back to back | multiple of the highest per-container rate | multiple of the run-wide 10 s peak | core share at the per-container rate
+  t0 | 42.1 | 23,764 | 560x | 364x | 0.178%
+  t0u | 169.2 | 5,910 | 139x | 91x | 0.718%
+  t0u+t | 90.1 | 11,093 | 262x | 170x | 0.382%
+  t1 | 319.6 | 3,129 | 74x | 48x | 1.355%
+  t2 | 44.2 | 22,611 | 533x | 347x | 0.188%
+  all nine | 1023.6 | 977 | 23x | 15x | 4.341%
+  same with the p99 in place of the mean (every record as slow as the 99th percentile):
+  t0 | p99 397.3 us | 2,517 records/s | 59x the highest per-container rate
+  t0u+t | p99 573.7 us | 1,743 records/s | 41x the highest per-container rate
+  t1 | p99 1439.5 us | 695 records/s | 16x the highest per-container rate
+  all nine | p99 3191.5 us | 313 records/s | 7x the highest per-container rate
+
+== hash-chain append cost (scores/analysis/p2_chain.csv, as the run wrote it) ==
+  tier=t0; n_appends=4000; seconds=1.335274; ms_per_append=0.333818; commitment_bytes=32; merkle_every=1000; commitments_per_million=1000.000000; commitment_bytes_per_million=32000.000000
+  tier=t0u; n_appends=4000; seconds=1.778021; ms_per_append=0.444505; commitment_bytes=32; merkle_every=1000; commitments_per_million=1000.000000; commitment_bytes_per_million=32000.000000
+  tier=t1; n_appends=4000; seconds=3.859387; ms_per_append=0.964847; commitment_bytes=32; merkle_every=1000; commitments_per_million=1000.000000; commitment_bytes_per_million=32000.000000
+  tier=t2; n_appends=4000; seconds=4.681957; ms_per_append=1.170489; commitment_bytes=32; merkle_every=1000; commitments_per_million=1000.000000; commitment_bytes_per_million=32000.000000

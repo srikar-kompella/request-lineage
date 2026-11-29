@@ -1,0 +1,7 @@
+# Run data, the frozen plan and golden test data are compared byte for byte: no line-ending conversion.
+results/** -text
+prereg/PREREGISTRATION.md -text
+tests/golden/** -text
+processor/go/lineageprocessor/testdata/** -text
+analysis/posthoc/out/** -text
+processor/go/bin/* binary

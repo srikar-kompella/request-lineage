@@ -1,0 +1,6 @@
+{
+ "embedder": "BAAI/bge-base-en-v1.5@a5beb1e3e68b9ab74eb54cfd186867f64f240e1a",
+ "pairs_per_stratum_max": 1000,
+ "seed": 20261114,
+ "text": "final model output at capture, before the guardrail"
+}

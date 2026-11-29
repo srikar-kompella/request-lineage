@@ -1,0 +1,18 @@
+recorded value against the condition of the replay that generated the compared output; requests with a generated output
+arm | tier | requests | model repo | model revision | temperature | top_p | max_tokens | seed | batch-invariant flag | GPU class | driver | record's layout code against replay in-flight (c=16, c1=1, a=1, d=16)
+main | t1 | 4000 | 4000 | 4000 | 4000 | 4000 | 4000 | 4000 | 4000 | 4000 | 4000 | 4000
+main_real | t1 | 1000 | 1000 | 1000 | 1000 | 1000 | 1000 | 1000 | 1000 | 1000 | 1000 | 1000
+seqref | t1 | 1000 | 1000 | 1000 | 1000 | 1000 | 1000 | 1000 | 1000 | 1000 | 1000 | 1000
+seqref_real | t1 | 1000 | 1000 | 1000 | 1000 | 1000 | 1000 | 1000 | 1000 | 1000 | 1000 | 1000
+seqref_real_nopc | t1 | 1000 | 1000 | 1000 | 1000 | 1000 | 1000 | 1000 | 1000 | 1000 | 1000 | 1000
+r_conc | t1 | 1000 | 1000 | 1000 | 1000 | 1000 | 1000 | 1000 | 1000 | 1000 | 1000 | 0
+r_conc_real | t1 | 1000 | 1000 | 1000 | 1000 | 1000 | 1000 | 1000 | 1000 | 1000 | 1000 | 0
+r_seed | t1 | 1000 | 1000 | 1000 | 1000 | 1000 | 1000 | 1000 | 1000 | 1000 | 1000 | 1000
+f_hardware | t0u | 1000 | 1000 | 1000 | 1000 | 1000 | 1000 | 1000 | 1000 | 0 | 1000 | 1000
+f_hardware_real | t0u | 1000 | 1000 | 1000 | 1000 | 1000 | 1000 | 1000 | 1000 | 0 | 1000 | 1000
+f_model | t0u | 1000 | 0 | 0 | 1000 | 1000 | 1000 | 1000 | 1000 | 1000 | 1000 | 1000
+f_template | t0u | 1000 | 1000 | 1000 | 1000 | 1000 | 1000 | 1000 | 1000 | 1000 | 1000 | 1000
+f_corpus | t0u | 1000 | 1000 | 1000 | 1000 | 1000 | 1000 | 1000 | 1000 | 1000 | 1000 | 1000
+f_all | t0u | 1000 | 0 | 0 | 1000 | 1000 | 1000 | 1000 | 1000 | 1000 | 1000 | 1000
+
+all arms: requests 17000; model repo equal 15000; model revision equal 15000; temperature equal 17000; top_p equal 17000; max_tokens equal 17000; seed equal 17000; batch-invariant flag equal 17000; GPU class equal 15000; driver equal 17000; inflight equal 15000

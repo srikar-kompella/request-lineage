@@ -1,0 +1,17 @@
+condition,arm,tier,metric,n_survivors,n_unchanged,n_changed,n_unpaired
+user,p3,t0,pr,3564,3564,0,0
+user,p3,t0,or_exact,3564,3564,0,0
+user,p3,t0u,pr,3564,3564,0,0
+user,p3,t0u,or_exact,3564,3564,0,0
+user,p3,t1,pr,3564,3564,0,0
+user,p3,t1,or_exact,3564,3564,0,0
+user,p3_user,t0u,pr,893,893,0,0
+user,p3_user,t0u,or_exact,893,893,0,0
+tenant,p3,t0,pr,2000,2000,0,0
+tenant,p3,t0,or_exact,2000,2000,0,0
+tenant,p3,t0u,pr,2000,2000,0,0
+tenant,p3,t0u,or_exact,2000,2000,0,0
+tenant,p3,t1,pr,2000,2000,0,0
+tenant,p3,t1,or_exact,2000,2000,0,0
+tenant,p3_tenant,t0u,pr,490,490,0,0
+tenant,p3_tenant,t0u,or_exact,490,490,0,0

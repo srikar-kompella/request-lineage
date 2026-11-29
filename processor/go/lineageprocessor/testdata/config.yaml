@@ -1,0 +1,15 @@
+lineage:
+lineage/t1:
+  tier: t1
+  content_dir: /var/lib/otelcol/lineage/content
+  tenant_key_dir: /var/lib/otelcol/lineage/keys
+lineage/t2:
+  tier: t2
+lineage/unknown_tier:
+  tier: t3
+lineage/missing_dirs:
+  tier: t0u
+lineage/same_dirs:
+  tier: t1
+  content_dir: /var/lib/otelcol/lineage
+  tenant_key_dir: /var/lib/otelcol/lineage

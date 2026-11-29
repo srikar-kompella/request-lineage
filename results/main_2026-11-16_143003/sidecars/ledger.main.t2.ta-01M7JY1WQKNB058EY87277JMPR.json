@@ -1,0 +1,34 @@
+{
+ "arm": "main",
+ "attempt": 1,
+ "container_engines": null,
+ "engine_config": null,
+ "engine_mode": "vllm",
+ "function_gpu": null,
+ "job": "ledger.main.t2",
+ "kind": "ledger",
+ "python": "3.11.12",
+ "reset": false,
+ "result": {
+  "n_new": 4000,
+  "status": "ok",
+  "task_id": "ta-01M7JY1WQKNB058EY87277JMPR",
+  "tenants": {
+   "A": {
+    "db_bytes": 10735616,
+    "records": 2000,
+    "witness_bytes": 391
+   },
+   "B": {
+    "db_bytes": 10870784,
+    "records": 2000,
+    "witness_bytes": 391
+   }
+  }
+ },
+ "shards": [],
+ "status": "ok",
+ "t_end": 1794858102.577689,
+ "t_start": 1794858092.073138,
+ "task_id": "ta-01M7JY1WQKNB058EY87277JMPR"
+}

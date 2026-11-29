@@ -1,0 +1,2 @@
+union_elements,union_tier,strata_with_minimal,strata_without_minimal,strata_not_evaluable,union_stored_bytes_mean,union_record_plus_plain_bytes_mean,t2_bytes_mean,union_over_t2,n_requests
+user_turn+tool_result,t0u+t,plain;retrieval;tool_derivable;tool_live;guardrail,,,2075.535000,2041.935000,4252.924500,0.488025,4000

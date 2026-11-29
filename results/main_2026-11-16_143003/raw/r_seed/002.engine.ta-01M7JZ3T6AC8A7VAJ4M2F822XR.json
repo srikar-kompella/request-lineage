@@ -1,0 +1,40 @@
+{
+ "arm": "r_seed",
+ "decoding": {
+  "temperature": 0.7,
+  "top_p": 1.0
+ },
+ "driver": "610.57.04",
+ "engine": {
+  "batch_invariant": true,
+  "batch_invariant_requested": true,
+  "engine": "router",
+  "engine_records": [
+   "engine.ta-01M7JZ3T6AC8A7VAJ4M2F822XR.0"
+  ],
+  "flags": {},
+  "prefix_caching_from_log": [
+   true
+  ],
+  "ran_as_specified": true,
+  "routes": {
+   "Qwen/Qwen2.5-1.5B-Instruct@989aa7980e4cf806f80c7fef2b1adb7bc71aa306": {
+    "base_url": "http://127.0.0.1:8000",
+    "engine": "http",
+    "served_name": "m"
+   }
+  }
+ },
+ "gpu_class": "H100",
+ "guardrail": "gr-2026-11-01",
+ "in_flight": 1,
+ "layout": "c1",
+ "model": {
+  "key": "qwen2.5-1.5b",
+  "kwargs": {},
+  "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+ },
+ "shard": "002",
+ "task_id": "ta-01M7JZ3T6AC8A7VAJ4M2F822XR"
+}

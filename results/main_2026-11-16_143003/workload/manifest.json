@@ -1,0 +1,41 @@
+{
+ "base_timestamp_ms": 1794819600000,
+ "datasets": {
+  "nq": [
+   "BeIR/nq",
+   "b7253e6c379163d024ddb1d6948152a91a2e3b46"
+  ],
+  "nq_qrels": [
+   "BeIR/nq-qrels",
+   "519acd4e48bb3e5da22b2b888ce36c614f4f2bc9"
+  ],
+  "oasst1": [
+   "OpenAssistant/oasst1",
+   "fdf72ae0827c1cda404aff25b6603abec9e3399b"
+  ]
+ },
+ "n": 4000,
+ "s1000": {
+  "guardrail": 100,
+  "plain": 400,
+  "retrieval": 300,
+  "tool_derivable": 100,
+  "tool_live": 100
+ },
+ "scale": "full",
+ "seed": 20261114,
+ "strata": {
+  "guardrail": 400,
+  "plain": 1600,
+  "retrieval": 1200,
+  "tool_derivable": 400,
+  "tool_live": 400
+ },
+ "subsets": {
+  "consistency": 100,
+  "p0_det": 500,
+  "p0_real": 500,
+  "s1000": 1000,
+  "s1000q": 1000
+ }
+}

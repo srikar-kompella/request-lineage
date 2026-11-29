@@ -1,0 +1,85 @@
+
+== small model (1.5B): main capture (H100) vs f_hardware replay (L4), identical prompts ==
+  calls compared 1127; exact 647 (0.574); mismatched 480
+  first divergence, characters: min 0, p10 30, median 190, p90 562, max 1350
+  first divergence, estimated tokens: p10 6, median 43, p90 114 (n = 480)
+  divergence rate per generated token (mismatches / tokens generated before any divergence): 480/50754 = 0.00946, i.e. one divergence per 106 tokens
+  first divergence as a share of the shorter output: p10 0.05, median 0.28, p90 0.80
+  wholesale (no common prefix): 15; common prefix < 10 chars: 27; >= 20 chars: 445 (0.927); >= 100 chars: 338 (0.704)
+  histogram of first-divergence position (100-char bins, last is >= 900): 142 106 89 52 25 23 13 9 7 14
+  one output is a prefix of the other: 6
+  by stratum (exact/n):  plain 80/400; retrieval 216/300; tool_derivable 184/194; tool_live 133/133; guardrail 34/100
+  by call index (exact/n): call 0 524/1000; call 1 123/127
+  by finish reason at capture (exact/n): length 20/235; stop 627/892
+  by quartile of output tokens at capture (cuts 20/46/208), exact/n: Q1 327/332; Q2 199/232; Q3 99/281; Q4 22/282
+  by quartile of prompt tokens (cuts 72/260/306), exact/n: Q1 76/282; Q2 138/318; Q3 234/249; Q4 199/278
+  by decile of position in the capture container (exact/n): 60/114, 74/113, 56/113, 66/112, 63/112, 63/114, 70/112, 62/113, 63/113, 70/111
+  first 10 calls of each container: 16/30 exact; index of the first mismatch per container: ...P6B3CR:1, ...5VQCDR:5, ...ABQNRR:0
+  by tercile of wall-clock time since the container's first call (exact/n): 0-25s 211/375; 25-54s 220/375; 54-91s 216/377
+  near-tie flips (common prefix >= 20 chars) by stratum, of mismatches: plain 306/320; retrieval 74/84; tool_derivable 7/10; tool_live 0/0; guardrail 58/66
+  median first-divergence position (chars) by stratum: plain 224.0; retrieval 91.5; tool_derivable 93.0; tool_live None; guardrail 169.0
+  containers: capture ...5VQCDR, ...ABQNRR, ...P6B3CR; replay ...R782WR
+  by capture container (exact/n calls): ...P6B3CR 180/297; ...5VQCDR 242/422; ...ABQNRR 225/408
+
+== 7B model: main_real capture (H100) vs f_hardware_real replay (L4), identical prompts ==
+  calls compared 1133; exact 695 (0.613); mismatched 438
+  first divergence, characters: min 0, p10 46, median 218, p90 686, max 1287
+  first divergence, estimated tokens: p10 10, median 49, p90 140 (n = 438)
+  divergence rate per generated token (mismatches / tokens generated before any divergence): 438/66136 = 0.00662, i.e. one divergence per 151 tokens
+  first divergence as a share of the shorter output: p10 0.07, median 0.32, p90 0.80
+  wholesale (no common prefix): 6; common prefix < 10 chars: 11; >= 20 chars: 417 (0.952); >= 100 chars: 330 (0.753)
+  histogram of first-divergence position (100-char bins, last is >= 900): 108 98 70 57 26 19 20 16 8 16
+  one output is a prefix of the other: 6
+  by stratum (exact/n):  plain 97/400; retrieval 194/300; tool_derivable 200/200; tool_live 133/133; guardrail 71/100
+  by call index (exact/n): call 0 562/1000; call 1 133/133
+  by finish reason at capture (exact/n): length 39/276; stop 656/857
+  by quartile of output tokens at capture (cuts 21/68/244), exact/n: Q1 311/311; Q2 213/267; Q3 132/272; Q4 39/283
+  by quartile of prompt tokens (cuts 72/260/309), exact/n: Q1 122/305; Q2 143/295; Q3 243/251; Q4 187/282
+  by decile of position in the capture container (exact/n): 73/114, 71/114, 71/114, 65/113, 70/112, 64/114, 75/113, 72/114, 66/114, 68/111
+  first 10 calls of each container: 17/30 exact; index of the first mismatch per container: ...P6B3CR:4, ...5VQCDR:0, ...ABQNRR:2
+  by tercile of wall-clock time since the container's first call (exact/n): 0-15s 224/377; 15-31s 246/377; 31-78s 225/379
+  near-tie flips (common prefix >= 20 chars) by stratum, of mismatches: plain 291/303; retrieval 99/106; tool_derivable 0/0; tool_live 0/0; guardrail 27/29
+  median first-divergence position (chars) by stratum: plain 268.0; retrieval 159.0; tool_derivable None; tool_live None; guardrail 67.0
+  containers: capture ...5VQCDR, ...ABQNRR, ...P6B3CR; replay ...R782WR
+  by capture container (exact/n calls): ...P6B3CR 179/288; ...5VQCDR 180/287; ...ABQNRR 336/558
+
+== engine records and logs: L4 engines vs H100 batch-invariant engines of the same model ==
+  Qwen2.5-1.5B-Instruct: L4 engines 1 (replay.f_hardware.000, task ...R782WR, engine k=0); H100 batch-invariant engines 22
+     gpu: H100 ['NVIDIA H100 80GB HBM3'] | L4 ['NVIDIA L4']
+     gpu_mem: H100 ['81559 MiB'] | L4 ['23034 MiB']
+     flashattn_ver: H100 ['3'] | L4 ['2']
+     compile_cache_dir: H100 ['15c828213d'] | L4 ['19bf959f94']
+     kv_mem_gib: H100 ['66.24'] | L4 ['15.88']
+     kv_tokens: H100 ['2,480,496'] | L4 ['594,592']
+     free_gib: H100 ['78.56'] | L4 ['21.84']
+     total_gib: H100 ['79.17'] | L4 ['22.06']
+     consumed_gib: H100 ['3.81'] | L4 ['3.25']
+     peak_act_gib: H100 ['1.21'] | L4 ['0.73']
+     cudagraph_gib: H100 ['0.12'] | L4 ['0.2']
+     equiv_util: H100 ['0.8962'] | L4 ['0.8850']
+     max_batched_tokens: H100 ['8192'] | L4 ['']
+     n_jit_warn: H100 ['0', '1'] | L4 ['0']
+     cudagraph_gib_list: H100 ['0.24/0.12'] | L4 ['0.29/0.20']
+  Qwen2.5-7B-Instruct: L4 engines 1 (replay.f_hardware_real.000, task ...R782WR, engine k=1); H100 batch-invariant engines 13
+     gpu: H100 ['NVIDIA H100 80GB HBM3'] | L4 ['NVIDIA L4']
+     gpu_mem: H100 ['81559 MiB'] | L4 ['23034 MiB']
+     flashattn_ver: H100 ['3'] | L4 ['2']
+     compile_cache_dir: H100 ['f976649bd3'] | L4 ['225e5c2656']
+     kv_mem_gib: H100 ['54.72'] | L4 ['3.94']
+     kv_tokens: H100 ['1,024,688'] | L4 ['73,696']
+     free_gib: H100 ['76.04', '76.17', '78.56'] | L4 ['21.84']
+     total_gib: H100 ['79.17'] | L4 ['22.06']
+     consumed_gib: H100 ['15.09'] | L4 ['14.52']
+     peak_act_gib: H100 ['1.44'] | L4 ['1.4']
+     cudagraph_gib: H100 ['0.16'] | L4 ['0.24']
+     equiv_util: H100 ['0.8950'] | L4 ['0.8818']
+     max_batched_tokens: H100 ['8192'] | L4 ['']
+     cudagraph_gib_list: H100 ['0.28/0.16'] | L4 ['0.33/0.24']
+  Qwen2.5-1.5B-Instruct: startup log line templates (numbers masked): only in the L4 engine 1; in every H100 engine but not L4 2
+     L4 only:   (PROC) INFO N-N N [backends.py:N] [backbone] Using cache directory: /root/.cache/vllm/torch_compile_cache/NbfNfN/rank_N_N/backbone for vLLM's torch.compile
+     H100 only: (PROC) INFO N-N N [backends.py:N] [backbone] Using cache directory: /root/.cache/vllm/torch_compile_cache/NcNd/rank_N_N/backbone for vLLM's torch.compile
+     H100 only: (PROC) INFO N-N N [scheduler.py:N] Chunked prefill is enabled with max_num_batched_tokens=N.
+  Qwen2.5-7B-Instruct: startup log line templates (numbers masked): only in the L4 engine 1; in every H100 engine but not L4 2
+     L4 only:   (PROC) INFO N-N N [backends.py:N] [backbone] Using cache directory: /root/.cache/vllm/torch_compile_cache/NeNcN/rank_N_N/backbone for vLLM's torch.compile
+     H100 only: (PROC) INFO N-N N [backends.py:N] [backbone] Using cache directory: /root/.cache/vllm/torch_compile_cache/fNbdN/rank_N_N/backbone for vLLM's torch.compile
+     H100 only: (PROC) INFO N-N N [scheduler.py:N] Chunked prefill is enabled with max_num_batched_tokens=N.

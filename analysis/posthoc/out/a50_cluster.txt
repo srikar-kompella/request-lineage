@@ -1,0 +1,73 @@
+
+== main / t0u: OR-exact by shard (capture container -> replay container) ==
+  shard 000 ...5VQCDR -> ...XB205R: OR-exact 460/500 = 0.920; PR 460/500; excluding tool_live 442/442; tool_live 18/58
+  shard 001 ...ABQNRR -> ...7NDPDR: OR-exact 465/500 = 0.930; PR 465/500; excluding tool_live 451/451; tool_live 14/49
+  shard 002 ...P6B3CR -> ...7VGQ6R: OR-exact 467/500 = 0.934; PR 467/500; excluding tool_live 447/447; tool_live 20/53
+  shard 003 ...ABQNRR -> ...EFDZ0R: OR-exact 469/500 = 0.938; PR 469/500; excluding tool_live 460/460; tool_live 9/40
+  shard 004 ...5VQCDR -> ...XB205R: OR-exact 474/500 = 0.948; PR 474/500; excluding tool_live 453/453; tool_live 21/47
+  shard 005 ...ABQNRR -> ...7NDPDR: OR-exact 464/500 = 0.928; PR 464/500; excluding tool_live 445/445; tool_live 19/55
+  shard 006 ...P6B3CR -> ...7VGQ6R: OR-exact 458/500 = 0.916; PR 458/500; excluding tool_live 439/439; tool_live 19/61
+  shard 007 ...5VQCDR -> ...EFDZ0R: OR-exact 478/500 = 0.956; PR 478/500; excluding tool_live 463/463; tool_live 15/37
+  shards 8; capture containers 3; replay containers 4; container pairs 5; per-shard rate min 0.916 max 0.956; total 3735/4000; shards with every non-tool_live request exact: 8/8
+  by container pair: ...P6B3CR->...7VGQ6R 925/1000; ...5VQCDR->...XB205R 934/1000; ...5VQCDR->...EFDZ0R 478/500; ...ABQNRR->...7NDPDR 929/1000; ...ABQNRR->...EFDZ0R 469/500
+  tool_live by shard and tool: 000/clock 0/27; 000/stock_lookup 18/31; 001/clock 0/28; 001/stock_lookup 14/21; 002/clock 0/25; 002/stock_lookup 20/28; 003/clock 0/25; 003/stock_lookup 9/15; 004/clock 0/20; 004/stock_lookup 21/27; 005/clock 0/26; 005/stock_lookup 19/29; 006/clock 0/35; 006/stock_lookup 19/26; 007/clock 0/14; 007/stock_lookup 15/23
+
+== main / t0u+t: OR-exact by shard (capture container -> replay container) ==
+  shard 000 ...5VQCDR -> ...XB205R: OR-exact 500/500 = 1.000; PR 500/500; excluding tool_live 442/442; tool_live 58/58
+  shard 001 ...ABQNRR -> ...7NDPDR: OR-exact 500/500 = 1.000; PR 500/500; excluding tool_live 451/451; tool_live 49/49
+  shard 002 ...P6B3CR -> ...7VGQ6R: OR-exact 500/500 = 1.000; PR 500/500; excluding tool_live 447/447; tool_live 53/53
+  shard 003 ...ABQNRR -> ...EFDZ0R: OR-exact 500/500 = 1.000; PR 500/500; excluding tool_live 460/460; tool_live 40/40
+  shard 004 ...5VQCDR -> ...XB205R: OR-exact 500/500 = 1.000; PR 500/500; excluding tool_live 453/453; tool_live 47/47
+  shard 005 ...ABQNRR -> ...7NDPDR: OR-exact 500/500 = 1.000; PR 500/500; excluding tool_live 445/445; tool_live 55/55
+  shard 006 ...P6B3CR -> ...7VGQ6R: OR-exact 500/500 = 1.000; PR 500/500; excluding tool_live 439/439; tool_live 61/61
+  shard 007 ...5VQCDR -> ...EFDZ0R: OR-exact 500/500 = 1.000; PR 500/500; excluding tool_live 463/463; tool_live 37/37
+  shards 8; capture containers 3; replay containers 4; container pairs 5; per-shard rate min 1.000 max 1.000; total 4000/4000; shards with every non-tool_live request exact: 8/8
+  by container pair: ...P6B3CR->...7VGQ6R 1000/1000; ...5VQCDR->...XB205R 1000/1000; ...5VQCDR->...EFDZ0R 500/500; ...ABQNRR->...7NDPDR 1000/1000; ...ABQNRR->...EFDZ0R 500/500
+
+== main / t1: OR-exact by shard (capture container -> replay container) ==
+  shard 000 ...5VQCDR -> ...XB205R: OR-exact 500/500 = 1.000; PR 500/500; excluding tool_live 442/442; tool_live 58/58
+  shard 001 ...ABQNRR -> ...7NDPDR: OR-exact 500/500 = 1.000; PR 500/500; excluding tool_live 451/451; tool_live 49/49
+  shard 002 ...P6B3CR -> ...7VGQ6R: OR-exact 500/500 = 1.000; PR 500/500; excluding tool_live 447/447; tool_live 53/53
+  shard 003 ...ABQNRR -> ...EFDZ0R: OR-exact 500/500 = 1.000; PR 500/500; excluding tool_live 460/460; tool_live 40/40
+  shard 004 ...5VQCDR -> ...XB205R: OR-exact 500/500 = 1.000; PR 500/500; excluding tool_live 453/453; tool_live 47/47
+  shard 005 ...ABQNRR -> ...7NDPDR: OR-exact 500/500 = 1.000; PR 500/500; excluding tool_live 445/445; tool_live 55/55
+  shard 006 ...P6B3CR -> ...7VGQ6R: OR-exact 500/500 = 1.000; PR 500/500; excluding tool_live 439/439; tool_live 61/61
+  shard 007 ...5VQCDR -> ...EFDZ0R: OR-exact 500/500 = 1.000; PR 500/500; excluding tool_live 463/463; tool_live 37/37
+  shards 8; capture containers 3; replay containers 4; container pairs 5; per-shard rate min 1.000 max 1.000; total 4000/4000; shards with every non-tool_live request exact: 8/8
+  by container pair: ...P6B3CR->...7VGQ6R 1000/1000; ...5VQCDR->...XB205R 1000/1000; ...5VQCDR->...EFDZ0R 500/500; ...ABQNRR->...7NDPDR 1000/1000; ...ABQNRR->...EFDZ0R 500/500
+
+== main_real / t0u: OR-exact by shard (capture container -> replay container) ==
+  shard 000 ...ABQNRR -> ...XB205R: OR-exact 229/250 = 0.916; PR 229/250; excluding tool_live 223/223; tool_live 6/27
+  shard 001 ...P6B3CR -> ...7NDPDR: OR-exact 234/250 = 0.936; PR 234/250; excluding tool_live 223/223; tool_live 11/27
+  shard 002 ...5VQCDR -> ...7VGQ6R: OR-exact 236/250 = 0.944; PR 236/250; excluding tool_live 227/227; tool_live 9/23
+  shard 003 ...ABQNRR -> ...EFDZ0R: OR-exact 234/250 = 0.936; PR 234/250; excluding tool_live 227/227; tool_live 7/23
+  shards 4; capture containers 3; replay containers 4; container pairs 4; per-shard rate min 0.916 max 0.944; total 933/1000; shards with every non-tool_live request exact: 4/4
+  by container pair: ...P6B3CR->...7NDPDR 234/250; ...5VQCDR->...7VGQ6R 236/250; ...ABQNRR->...XB205R 229/250; ...ABQNRR->...EFDZ0R 234/250
+  tool_live by shard and tool: 000/clock 0/15; 000/stock_lookup 6/12; 001/clock 0/10; 001/stock_lookup 11/17; 002/clock 0/12; 002/stock_lookup 9/11; 003/clock 0/13; 003/stock_lookup 7/10
+
+== main_real / t0u+t: OR-exact by shard (capture container -> replay container) ==
+  shard 000 ...ABQNRR -> ...XB205R: OR-exact 250/250 = 1.000; PR 250/250; excluding tool_live 223/223; tool_live 27/27
+  shard 001 ...P6B3CR -> ...7NDPDR: OR-exact 250/250 = 1.000; PR 250/250; excluding tool_live 223/223; tool_live 27/27
+  shard 002 ...5VQCDR -> ...7VGQ6R: OR-exact 250/250 = 1.000; PR 250/250; excluding tool_live 227/227; tool_live 23/23
+  shard 003 ...ABQNRR -> ...EFDZ0R: OR-exact 250/250 = 1.000; PR 250/250; excluding tool_live 227/227; tool_live 23/23
+  shards 4; capture containers 3; replay containers 4; container pairs 4; per-shard rate min 1.000 max 1.000; total 1000/1000; shards with every non-tool_live request exact: 4/4
+  by container pair: ...P6B3CR->...7NDPDR 250/250; ...5VQCDR->...7VGQ6R 250/250; ...ABQNRR->...XB205R 250/250; ...ABQNRR->...EFDZ0R 250/250
+
+== main_real / t1: OR-exact by shard (capture container -> replay container) ==
+  shard 000 ...ABQNRR -> ...XB205R: OR-exact 250/250 = 1.000; PR 250/250; excluding tool_live 223/223; tool_live 27/27
+  shard 001 ...P6B3CR -> ...7NDPDR: OR-exact 250/250 = 1.000; PR 250/250; excluding tool_live 223/223; tool_live 27/27
+  shard 002 ...5VQCDR -> ...7VGQ6R: OR-exact 250/250 = 1.000; PR 250/250; excluding tool_live 227/227; tool_live 23/23
+  shard 003 ...ABQNRR -> ...EFDZ0R: OR-exact 250/250 = 1.000; PR 250/250; excluding tool_live 227/227; tool_live 23/23
+  shards 4; capture containers 3; replay containers 4; container pairs 4; per-shard rate min 1.000 max 1.000; total 1000/1000; shards with every non-tool_live request exact: 4/4
+  by container pair: ...P6B3CR->...7NDPDR 250/250; ...5VQCDR->...7VGQ6R 250/250; ...ABQNRR->...XB205R 250/250; ...ABQNRR->...EFDZ0R 250/250
+
+== p0_det: consistency groups ==
+  group 000: containers A ...5YV8QR, B ...TMXH6R, C ...QTJHWR; requests 500; a1_b1 500/500; a1_c1 500/500; b1_c1 500/500; a1_a2 500/500; a1_a3 500/500; a2_a3 500/500
+  groups 1; distinct containers 3; cross-container comparisons 1500/1500
+  by stratum (cross-container comparisons): guardrail 150/150; plain 600/600; retrieval 450/450; tool_derivable 150/150; tool_live 150/150
+
+== p0_real: consistency groups ==
+  group 000: containers A ...X9JAKR, B ...WJDC5R, C ...A7GATR; requests 250; a1_b1 250/250; a1_c1 250/250; b1_c1 250/250; a1_a2 250/250; a1_a3 250/250; a2_a3 250/250
+  group 001: containers A ...G14AXR, B ...PA0QSR, C ...VNHQ7R; requests 250; a1_b1 250/250; a1_c1 250/250; b1_c1 250/250; a1_a2 250/250; a1_a3 250/250; a2_a3 250/250
+  groups 2; distinct containers 6; cross-container comparisons 1500/1500
+  by stratum (cross-container comparisons): guardrail 150/150; plain 600/600; retrieval 450/450; tool_derivable 150/150; tool_live 150/150

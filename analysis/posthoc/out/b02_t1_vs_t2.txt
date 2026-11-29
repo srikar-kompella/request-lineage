@@ -1,0 +1,86 @@
+identity check: requests where T1 - T2 != refs + envelope + (plain - embedded): 0 of 4000
+
+reference entry (one object in the record's content array, canonical JSON): n=21200 mean=213.0 median=212 p90=216 p99=216 min=209 max=216
+  example: {"element":"user_turn","id":"d4bdeef41543c17c5f0e374904f0b3de","index":0,"sha256":"498883bea8abf3b92c7455615b1a1bd39f3571da8db74fec842a03cf31b104d9","uri":"lineage-content://B/d4bdeef41543c17c5f0e374904f0b3de"}
+  fields of that entry (bytes incl. key, quotes, colon): element 21, id 39, index 9, sha256 75, uri 60; plus braces and commas
+  the uri repeats the id (lineage-content://<tenant>/<id>) and the id is a function of tenant and sha256,
+  so of the ~200 bytes per reference only element, index and sha256 (about 105 bytes) carry information.
+references per request: n=4000 mean=5.3 median=4 p90=9 p99=9 min=4 max=9
+distinct blobs per request: n=4000 mean=5.1 median=4 p90=8 p99=8 min=4 max=8
+
+Decomposition of T1 - T2, bytes per request (mean):
+stratum             n       T1       T2    T1-T2 | ref entries  envelope  plain-embedded | refs/req blobs/req bytes/ref
+all              4000   5455.8   4252.9   1202.9 |      1146.0     142.8           -85.9 |     5.30      5.10     216.2
+plain            1600   3815.1   2881.1    934.0 |       869.0     112.0           -47.0 |     4.00      4.00     217.2
+retrieval        1200   7019.8   5876.8   1143.0 |      1079.0     140.0           -76.0 |     5.00      5.00     215.8
+tool_derivable    400   7601.5   5636.5   1965.0 |      1939.0     224.0          -198.0 |     9.00      8.00     215.4
+tool_live         400   7466.4   5501.4   1965.0 |      1939.0     224.0          -198.0 |     9.00      8.00     215.4
+guardrail         400   3170.5   2236.5    934.0 |       869.0     112.0           -47.0 |     4.00      4.00     217.2
+
+all requests: T1 record 2824.2 = T0 record 1678.2 + reference entries 1146.0; blobs 2631.7 = plaintext 2488.9 + envelopes 142.8; T2 embeds the same content in 2574.8 bytes
+  content bytes are 2488.9 by reference against 2574.8 embedded (difference -85.9): the content is the same size either way; the whole excess is reference overhead.
+  overhead per reference: 216.2 bytes in the record + 26.9 envelope = 243.2 bytes; 5.30 references per request -> 1288.8 bytes per request
+
+Plaintext of the T1 content, by element, bytes per request (mean over all 4,000) and share:
+  input_messages     1241.9  0.498
+  output_messages     628.6  0.252
+  passages            499.0  0.200
+  user_turn            91.9  0.037
+  prompt_vars          25.2  0.010
+  tool_result           3.3  0.001
+  tool_args             3.1  0.001
+  (prompt_vars and the second call's repeat of prompt_vars resolve to one blob per request; counted once per reference here,
+   so this column sums to slightly more than the distinct-blob plaintext above)
+
+Content element sizes, plaintext bytes of one element (canonical JSON), all references in T1 records:
+  user_turn        n=4000 mean=91.9 median=59 p90=165 p99=534 min=4 max=1801  share of elements under 200 bytes: 0.926
+  prompt_vars      n=4800 mean=21.0 median=21 p90=21 p99=21 min=21 max=21  share of elements under 200 bytes: 1.000
+  passages         n=1200 mean=1663.3 median=1599 p90=2517 p99=3570 min=246 max=4752  share of elements under 200 bytes: 0.000
+  tool_args        n=800 mean=15.7 median=15 p90=31 p99=31 min=2 max=31  share of elements under 200 bytes: 1.000
+  tool_result      n=800 mean=16.6 median=18 p90=22 p99=22 min=5 max=22  share of elements under 200 bytes: 1.000
+  input_messages   n=4800 mean=1035.0 median=1150 p90=2089 p99=3388 min=254 max=5101  share of elements under 200 bytes: 0.000
+  output_messages  n=4800 mean=523.8 median=264 p90=1353 p99=1551 min=89 max=1688  share of elements under 200 bytes: 0.457
+  final output text (UTF-8 bytes, not an element of its own; inside output_messages): n=4000 mean=510.6 median=310 p90=1277 p99=1460 min=5 max=1588
+  passages = the three retrieved passages of a request in one element; input_messages = the whole assembled prompt of one call
+  with the user's turn replaced by a reference part (system prompt, passages and earlier turns are inside it).
+
+Break-even. One reference costs r = 216 bytes in the record plus e = 28 bytes of envelope on the blob.
+  Content of s bytes referenced once: by reference s + r + e, embedded s. No content size breaks even; the reference always
+  costs 244 bytes more. A reference only pays when the blob is shared: m references to one blob cost
+  m*r + e + s against m*s embedded, so the break-even content size is s* = (m*r + e) / (m - 1):
+    m =   2: s* =    460 bytes
+    m =   3: s* =    338 bytes
+    m =   5: s* =    277 bytes
+    m =  10: s* =    243 bytes
+    m = 100: s* =    219 bytes
+  as m grows s* tends to r = 216 bytes: content smaller than one reference entry is never worth referencing.
+  With a lean reference (element, index, sha256 only, about 105 bytes) the limit drops to about 105 bytes.
+  In this workload 12379 of 21200 referenced elements (0.584) are smaller than one reference entry.
+
+Deduplication across the 4,000 requests (content ids are content-addressed within a tenant):
+tier        refs  blob refs summed/request  distinct blobs  bytes, per-request sum  bytes, stored once  stored mean as reported  stored mean, shared once
+t0             0                         0               0                       0                   0                   1678.2                    1678.2
+t0u         4000                      4000            3624                  479422              445134                   2022.0                    2013.5
+t0u+v       8800                      8000            3630                  675422              445428                   2328.6                    2271.1
+t0u+p       5200                      5200            4824                 2509016             2474728                   2594.4                    2585.8
+t0u+t       4800                      4800            4318                  515074              475823                   2075.5                    2065.7
+t0u+vp     10000                      9200            4830                 2705016             2475022                   2900.0                    2842.5
+t0u+vpt    10800                     10000            5524                 2740668             2505711                   2952.5                    2893.8
+t1         21200                     20400           12312                10526632             8594072                   5455.8                    4972.7
+t2             0                         0               0                       0                   0                   4252.9                    4252.9
+
+T1 references and distinct blobs by element:
+  prompt_vars      references   4800  distinct blobs      6  references per blob   800.00
+  input_messages   references   4800  distinct blobs   1975  references per blob     2.43
+  output_messages  references   4800  distinct blobs   4302  references per blob     1.12
+  user_turn        references   4000  distinct blobs   3624  references per blob     1.10
+  passages         references   1200  distinct blobs   1200  references per blob     1.00
+  tool_args        references    800  distinct blobs    511  references per blob     1.57
+  tool_result      references    800  distinct blobs    694  references per blob     1.15
+
+With shared blobs stored once: T1 4972.7 against T2 4252.9 (ratio 1.169); T0u+t 2065.7 (ratio to T2 0.486).
+Re-projection, not a measured tier: T1 with lean references (element, index, sha256; id and uri are derivable) has a record of 2288.9 bytes; stored 4920.5 per-request sum, 4437.4 with shared blobs once (T2 4252.9).
+
+Not computable without the stores: the content directory's real size on disk (it also holds blobs of the other arms and
+of the P4 partitions, which share ids with the main arm), file-system block overhead per blob (a 100-byte blob occupies a
+whole block), and whether any blob differs from plaintext + 28. The figures above count logical bytes only.

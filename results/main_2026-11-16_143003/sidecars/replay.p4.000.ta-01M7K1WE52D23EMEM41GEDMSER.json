@@ -1,0 +1,79 @@
+{
+ "arm": "p4",
+ "attempt": 1,
+ "container_engines": [
+  {
+   "job": "replay.r_seed.001",
+   "key": [
+    [
+     "qwen2.5-1.5b"
+    ],
+    true,
+    false,
+    []
+   ]
+  },
+  {
+   "job": "replay.p4.000",
+   "key": [
+    [
+     "qwen2.5-1.5b",
+     "qwen3-1.7b"
+    ],
+    true,
+    true,
+    []
+   ]
+  }
+ ],
+ "engine_config": {
+  "batch_invariant": true,
+  "engines": [],
+  "flags": {},
+  "gpu": {
+   "driver": "610.57.04",
+   "memory": "81559 MiB",
+   "name": "NVIDIA H100 80GB HBM3",
+   "raw": "NVIDIA H100 80GB HBM3, 610.57.04, 81559 MiB"
+  },
+  "help_read": true,
+  "lazy": true,
+  "vllm": "0.33.0"
+ },
+ "engine_mode": "vllm",
+ "function_gpu": "H100",
+ "job": "replay.p4.000",
+ "kind": "replay",
+ "python": "3.11.12",
+ "reset": false,
+ "result": {
+  "engine": {
+   "batch_invariant": null,
+   "batch_invariant_requested": true,
+   "engine": "lazy-router",
+   "engine_records": [],
+   "flags": {},
+   "planned": [
+    "Qwen/Qwen2.5-1.5B-Instruct@989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "Qwen/Qwen3-1.7B@70d244cc86ccca08cf5af4e1e306ecf908b1ad5e"
+   ],
+   "prefix_caching_from_log": [],
+   "ran_as_specified": null,
+   "started": {}
+  },
+  "n_new": 500,
+  "n_requests": 500,
+  "status": "ok",
+  "task_id": "ta-01M7K1WE52D23EMEM41GEDMSER",
+  "task_ids": [
+   "ta-01M7K1WE52D23EMEM41GEDMSER"
+  ]
+ },
+ "shards": [
+  "000"
+ ],
+ "status": "ok",
+ "t_end": 1794862537.791778,
+ "t_start": 1794862509.985483,
+ "task_id": "ta-01M7K1WE52D23EMEM41GEDMSER"
+}

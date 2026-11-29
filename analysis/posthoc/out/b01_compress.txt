@@ -1,0 +1,40 @@
+zstd module: python-zstandard 0.25.0, libzstd 1.5.7
+
+Bytes per request, mean over 4,000 (median in brackets). 'rec' = record only, 'stored' = record + blobs.
+tier      raw rec raw stored |  gzip-6 rec  gzip-6 stored  gzip-6 blk rec  gzip-6 blk stored |  zstd-3 rec  zstd-3 stored  zstd-3 blk rec  zstd-3 blk stored | zstd-19 rec zstd-19 stored zstd-19 blk rec zstd-19 blk stored |
+t0         1678.2     1678.2 |       742.9          742.9           144.3              144.3 |       768.4          768.4           141.7              141.7 |       746.6          746.6           114.6              114.6 |
+t0u        1902.2     2022.0 |       853.4          961.0           209.6              317.1 |       881.7          987.3           201.2              306.8 |       861.4          965.8           167.4              271.7 |
+t0u+v      2159.8     2328.6 |       936.8         1093.4           214.6              371.1 |       966.2         1120.8           204.8              359.4 |       945.8         1099.1           168.7              322.0 |
+t0u+p      1967.2     2594.4 |       879.8         1253.1           229.9              603.2 |       908.5         1287.9           222.2              601.5 |       887.3         1259.1           184.5              556.2 |
+t0u+t      1946.8     2075.5 |       871.7          988.1           222.8              339.2 |       900.6         1015.1           213.9              328.4 |       880.5          993.7           178.0              291.3 |
+t0u+vp     2223.8     2900.0 |       960.4         1382.6           234.9              657.2 |       989.7         1418.0           226.3              654.6 |       968.6         1389.4           186.0              606.7 |
+t0u+vpt    2267.4     2952.5 |       976.4         1407.7           248.2              679.4 |      1005.5         1442.7           239.2              676.5 |       984.2         1413.9           196.8              626.4 |
+t1         2824.2     5455.8 |      1161.7         2739.7           380.8             1958.8 |      1190.8         2790.9           358.1             1958.2 |      1164.6         2730.3           290.3             1856.1 |
+t2         4252.9     4252.9 |      1594.7         1594.7           720.9              720.9 |      1640.6         1640.6           632.0              632.0 |      1589.9         1589.9           512.9              512.9 |
+
+zstd-3 with a 16 KiB dictionary trained on the first 1,000 records, evaluated on the other 3,000 (per record):
+tier      raw stored (same 3,000)  dict rec  dict stored
+t0                         1678.8     167.9        167.9
+t0u                        2021.0     225.2        330.0
+t0u+v                      2327.8     279.8        433.6
+t0u+p                      2588.9     242.0        618.7
+t0u+t                      2074.7     238.2        351.9
+t0u+vp                     2894.6     300.6        726.3
+t0u+vpt                    2947.3     315.1        749.7
+t1                         5442.4     463.5       2057.8
+t2                         4239.0     753.6        753.6
+
+Ratios the paper quotes, raw and compressed (stored bytes per request, mean):
+  raw                    t0  1678.2  t0u+t  2075.5  t1  5455.8  t2  4252.9  t0u+t/t2 0.488  t1/t2 1.283  t0/t2 0.395
+  gzip-6 per record      t0   742.9  t0u+t   988.1  t1  2739.7  t2  1594.7  t0u+t/t2 0.620  t1/t2 1.718  t0/t2 0.466
+  zstd-3 per record      t0   768.4  t0u+t  1015.1  t1  2790.9  t2  1640.6  t0u+t/t2 0.619  t1/t2 1.701  t0/t2 0.468
+  zstd-19 per record     t0   746.6  t0u+t   993.7  t1  2730.3  t2  1589.9  t0u+t/t2 0.625  t1/t2 1.717  t0/t2 0.470
+  gzip-6 1,000-blocks    t0   144.3  t0u+t   339.2  t1  1958.8  t2   720.9  t0u+t/t2 0.471  t1/t2 2.717  t0/t2 0.200
+  zstd-3 1,000-blocks    t0   141.7  t0u+t   328.4  t1  1958.2  t2   632.0  t0u+t/t2 0.520  t1/t2 3.098  t0/t2 0.224
+  zstd-19 1,000-blocks   t0   114.6  t0u+t   291.3  t1  1856.1  t2   512.9  t0u+t/t2 0.568  t1/t2 3.619  t0/t2 0.223
+  zstd-3 + dictionary    t0   167.9  t0u+t   351.9  t1  2057.8  t2   753.6  t0u+t/t2 0.467  t1/t2 2.731  t0/t2 0.223
+
+Does compressed T2 undercut uncompressed T0u+t (2075.5)?
+  T2 gzip-6: per record 1594.7, 1,000-blocks 720.9  -> yes per record, yes in blocks
+  T2 zstd-3: per record 1640.6, 1,000-blocks 632.0  -> yes per record, yes in blocks
+  T2 zstd-19: per record 1589.9, 1,000-blocks 512.9  -> yes per record, yes in blocks

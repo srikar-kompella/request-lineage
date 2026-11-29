@@ -1,0 +1,568 @@
+LEGEND. Source of each value.
+  engine name, engine version: sidecars/engine.<task>.<k>.json (engine, vllm_version) and the log line 'Initializing a V1 LLM engine (v...)'
+  batch-invariant requested: engine record batch_invariant_requested (the plan). engine env: batch_invariant_actual, read by the harness
+     from /proc/<pid>/environ of the engine process (env_source = proc on all 76 engines)
+  prefix-cache flag: enable_prefix_caching=... in the engine's config log line
+  top_k, repetition_penalty: engine log line 'Default vLLM sampling parameters have been overridden by the model's generation_config.json: {...}'
+     (the client never sent them; no per-request sampling parameters are logged by the engine)
+  temperature, top_p, max_tokens, seed: the 'decoding' and 'seed' fields of the capture rows (raw/<arm>/*.outputs.jsonl) and replay rows
+     (replay/<arm>/<tier>/*.jsonl), i.e. what the client sent on each side
+  in-flight: capture sidecar raw/<arm>/<shard>.engine.<task>.json field in_flight; replay sidecar replay/<arm>/_<shard>.engine.<task>.json field window
+  GPU class, driver: engine record gpu (nvidia-smi). model repo, revision: engine record, confirmed by the snapshot path in the log
+  chat template: NO digest recoverable (no template text or hash in any log or file of the run). Proxy: the tokenizer snapshot path
+     and tokenizer_revision of the engine config line and 'chat template content format' line
+  application/harness version: NOT RECORDED anywhere (sidecars give Python 3.11.12 only). Not compared.
+  attention backend, FlashAttention version, compiled-artifact size, compile-cache key: engine log
+  Groups: I = the eight fields absent from the record; II = fields the record already holds; I* = proxy for a group I field;
+          III = not in the completed record at all.
+
+== engines: 76 records; distribution of each field over the 76 ==
+  [I  ] engine name: vllm x76
+  [I  ] engine version: ('0.33.0', '0.33.0') x76
+  [I  ] prefix-cache flag: True x68; False x8
+  [I  ] top_k (engine applied): 20 x76
+  [I  ] repetition_penalty (engine applied): 1.05 x38; 1.1 x35; engine default (none logged) x3
+  [II ] batch-invariant, requested: True x40; False x36
+  [II ] batch-invariant, engine env: True x40; False x36
+  [II ] GPU class: NVIDIA H100 80GB HBM3 x74; NVIDIA L4 x2
+  [II ] driver: 610.57.04 x76
+  [II ] model repo: Qwen/Qwen2.5-7B-Instruct x38; Qwen/Qwen2.5-1.5B-Instruct x35; Qwen/Qwen3-1.7B x3
+  [II ] model revision: a09a35458c702b33eeacc393d103063234e8bc28 x38; 989aa7980e4cf806f80c7fef2b1adb7bc71aa306 x35; 70d244cc86ccca08cf5af4e1e306ecf908b1ad5e x3
+  [I* ] chat template proxy (tokenizer snapshot path, tokenizer revision, content format): ('/__modal/volumes/vo-MBDwtASNZT5zHVa5jiXgwU/hub/models--Qwen--Qwen2.5-7B-Instruct/snapshots/a09a35458c702b33e x38; ('/__modal/volumes/vo-MBDwtASNZT5zHVa5jiXgwU/hub/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf80 x35; ('/__modal/volumes/vo-MBDwtASNZT5zHVa5jiXgwU/hub/models--Qwen--Qwen3-1.7B/snapshots/70d244cc86ccca08cf5af4e1e3 x3
+  [III] attention backend: FLASH_ATTN x76
+  [III] FlashAttention version: 3 x74; 2 x2
+  [III] compiled-artifact variant: not logged x40; base x13; single x12; A x5; B x4; A+B x2
+  [III] compiled-artifact component B: False x70; True x6
+  [III] compile-cache key: b15949fdf3 x24; 15c828213d x22; f976649bd3 x13; 7445da72c9 x12;  x3; 19bf959f94 x1; 225e5c2656 x1
+  [III] engine --seed: 0 x76
+  [III] dtype: torch.bfloat16 x76
+  [III] engine env (VLLM_*): {"VLLM_BATCH_INVARIANT":"1","VLLM_USE_FLASHINFER_SAMPLER":"0"} x40; {"VLLM_USE_FLASHINFER_SAMPLER":"0"} x36
+
+== pair table: one row per (replay arm, replay shard, capture engine, replay engine) ==
+n = requests with the prompt held fixed and the compared output generated in this arm; exact = OR-exact of scores/<arm>.csv
+
+f_all             shard 000  cap ...P6B3CR.0 -> rep ...EFDZ0R.3  [Qwen2.5-1.5B-Instruct, batch-invariant]
+    prompt-fixed own requests: 0/0 exact   (all requests of the pair: 4/125; copied from another arm: 0)
+    in-flight 16 -> 16; prefix cache True -> True; top_k 20 -> 20; rep. penalty 1.1 -> engine default (none logged); GPU H100 80GB HBM3 -> H100 80GB HBM3; driver 610.57.04 -> 610.57.04; FA 3 -> 3; artifact not logged (-) -> not logged (-); client decoding ['{"max_tokens":256,"temperature":0.0,"top_p":1.0}']
+    completed-record fields that differ: ['repetition_penalty (engine applied)', 'model repo', 'model revision', 'chat template (model files, proxy)'];  template proxy differs: True;  other logged differences: ['compile-cache key']
+
+f_all             shard 000  cap ...5VQCDR.0 -> rep ...EFDZ0R.3  [Qwen2.5-1.5B-Instruct, batch-invariant]
+    prompt-fixed own requests: 0/0 exact   (all requests of the pair: 6/189; copied from another arm: 0)
+    in-flight 16 -> 16; prefix cache True -> True; top_k 20 -> 20; rep. penalty 1.1 -> engine default (none logged); GPU H100 80GB HBM3 -> H100 80GB HBM3; driver 610.57.04 -> 610.57.04; FA 3 -> 3; artifact not logged (-) -> not logged (-); client decoding ['{"max_tokens":256,"temperature":0.0,"top_p":1.0}']
+    completed-record fields that differ: ['repetition_penalty (engine applied)', 'model repo', 'model revision', 'chat template (model files, proxy)'];  template proxy differs: True;  other logged differences: ['compile-cache key']
+
+f_all             shard 000  cap ...ABQNRR.0 -> rep ...EFDZ0R.3  [Qwen2.5-1.5B-Instruct, batch-invariant]
+    prompt-fixed own requests: 0/0 exact   (all requests of the pair: 7/186; copied from another arm: 0)
+    in-flight 16 -> 16; prefix cache True -> True; top_k 20 -> 20; rep. penalty 1.1 -> engine default (none logged); GPU H100 80GB HBM3 -> H100 80GB HBM3; driver 610.57.04 -> 610.57.04; FA 3 -> 3; artifact not logged (-) -> not logged (-); client decoding ['{"max_tokens":256,"temperature":0.0,"top_p":1.0}']
+    completed-record fields that differ: ['repetition_penalty (engine applied)', 'model repo', 'model revision', 'chat template (model files, proxy)'];  template proxy differs: True;  other logged differences: ['compile-cache key']
+
+f_all             shard 001  cap ...P6B3CR.0 -> rep ...7NDPDR.2  [Qwen2.5-1.5B-Instruct, batch-invariant]
+    prompt-fixed own requests: 0/0 exact   (all requests of the pair: 4/137; copied from another arm: 0)
+    in-flight 16 -> 16; prefix cache True -> True; top_k 20 -> 20; rep. penalty 1.1 -> engine default (none logged); GPU H100 80GB HBM3 -> H100 80GB HBM3; driver 610.57.04 -> 610.57.04; FA 3 -> 3; artifact not logged (-) -> not logged (-); client decoding ['{"max_tokens":256,"temperature":0.0,"top_p":1.0}']
+    completed-record fields that differ: ['repetition_penalty (engine applied)', 'model repo', 'model revision', 'chat template (model files, proxy)'];  template proxy differs: True;  other logged differences: ['compile-cache key']
+
+f_all             shard 001  cap ...5VQCDR.0 -> rep ...7NDPDR.2  [Qwen2.5-1.5B-Instruct, batch-invariant]
+    prompt-fixed own requests: 0/0 exact   (all requests of the pair: 5/176; copied from another arm: 0)
+    in-flight 16 -> 16; prefix cache True -> True; top_k 20 -> 20; rep. penalty 1.1 -> engine default (none logged); GPU H100 80GB HBM3 -> H100 80GB HBM3; driver 610.57.04 -> 610.57.04; FA 3 -> 3; artifact not logged (-) -> not logged (-); client decoding ['{"max_tokens":256,"temperature":0.0,"top_p":1.0}']
+    completed-record fields that differ: ['repetition_penalty (engine applied)', 'model repo', 'model revision', 'chat template (model files, proxy)'];  template proxy differs: True;  other logged differences: ['compile-cache key']
+
+f_all             shard 001  cap ...ABQNRR.0 -> rep ...7NDPDR.2  [Qwen2.5-1.5B-Instruct, batch-invariant]
+    prompt-fixed own requests: 0/0 exact   (all requests of the pair: 4/187; copied from another arm: 0)
+    in-flight 16 -> 16; prefix cache True -> True; top_k 20 -> 20; rep. penalty 1.1 -> engine default (none logged); GPU H100 80GB HBM3 -> H100 80GB HBM3; driver 610.57.04 -> 610.57.04; FA 3 -> 3; artifact not logged (-) -> not logged (-); client decoding ['{"max_tokens":256,"temperature":0.0,"top_p":1.0}']
+    completed-record fields that differ: ['repetition_penalty (engine applied)', 'model repo', 'model revision', 'chat template (model files, proxy)'];  template proxy differs: True;  other logged differences: ['compile-cache key']
+
+f_corpus          shard 000  cap ...P6B3CR.0 -> rep ...7VGQ6R.0  [Qwen2.5-1.5B-Instruct, batch-invariant]
+    prompt-fixed own requests: 0/0 exact   (all requests of the pair: 101/114; copied from another arm: 114)
+    in-flight 16 -> 16; prefix cache True -> True; top_k 20 -> 20; rep. penalty 1.1 -> 1.1; GPU H100 80GB HBM3 -> H100 80GB HBM3; driver 610.57.04 -> 610.57.04; FA 3 -> 3; artifact not logged (-) -> not logged (-); client decoding ['{"max_tokens":256,"temperature":0.0,"top_p":1.0}']
+    completed-record fields that differ: none;  template proxy differs: False;  other logged differences: none
+
+f_corpus          shard 000  cap ...P6B3CR.0 -> rep ...7VGQ6R.2  [Qwen2.5-1.5B-Instruct, batch-invariant]
+    prompt-fixed own requests: 0/0 exact   (all requests of the pair: 4/11; copied from another arm: 0)
+    in-flight 16 -> 16; prefix cache True -> True; top_k 20 -> 20; rep. penalty 1.1 -> 1.1; GPU H100 80GB HBM3 -> H100 80GB HBM3; driver 610.57.04 -> 610.57.04; FA 3 -> 3; artifact not logged (-) -> not logged (-); client decoding ['{"max_tokens":256,"temperature":0.0,"top_p":1.0}']
+    completed-record fields that differ: none;  template proxy differs: False;  other logged differences: none
+
+f_corpus          shard 000  cap ...5VQCDR.0 -> rep ...XB205R.0  [Qwen2.5-1.5B-Instruct, batch-invariant]
+    prompt-fixed own requests: 0/0 exact   (all requests of the pair: 109/116; copied from another arm: 116)
+    in-flight 16 -> 16; prefix cache True -> True; top_k 20 -> 20; rep. penalty 1.1 -> 1.1; GPU H100 80GB HBM3 -> H100 80GB HBM3; driver 610.57.04 -> 610.57.04; FA 3 -> 3; artifact not logged (-) -> not logged (-); client decoding ['{"max_tokens":256,"temperature":0.0,"top_p":1.0}']
+    completed-record fields that differ: none;  template proxy differs: False;  other logged differences: none
+
+f_corpus          shard 000  cap ...5VQCDR.0 -> rep ...7VGQ6R.2  [Qwen2.5-1.5B-Instruct, batch-invariant]
+    prompt-fixed own requests: 0/0 exact   (all requests of the pair: 4/7; copied from another arm: 0)
+    in-flight 16 -> 16; prefix cache True -> True; top_k 20 -> 20; rep. penalty 1.1 -> 1.1; GPU H100 80GB HBM3 -> H100 80GB HBM3; driver 610.57.04 -> 610.57.04; FA 3 -> 3; artifact not logged (-) -> not logged (-); client decoding ['{"max_tokens":256,"temperature":0.0,"top_p":1.0}']
+    completed-record fields that differ: none;  template proxy differs: False;  other logged differences: none
+
+f_corpus          shard 000  cap ...5VQCDR.0 -> rep ...EFDZ0R.0  [Qwen2.5-1.5B-Instruct, batch-invariant]
+    prompt-fixed own requests: 0/0 exact   (all requests of the pair: 62/66; copied from another arm: 66)
+    in-flight 16 -> 16; prefix cache True -> True; top_k 20 -> 20; rep. penalty 1.1 -> 1.1; GPU H100 80GB HBM3 -> H100 80GB HBM3; driver 610.57.04 -> 610.57.04; FA 3 -> 3; artifact not logged (-) -> not logged (-); client decoding ['{"max_tokens":256,"temperature":0.0,"top_p":1.0}']
+    completed-record fields that differ: none;  template proxy differs: False;  other logged differences: none
+
+f_corpus          shard 000  cap ...ABQNRR.0 -> rep ...7VGQ6R.2  [Qwen2.5-1.5B-Instruct, batch-invariant]
+    prompt-fixed own requests: 0/0 exact   (all requests of the pair: 9/22; copied from another arm: 0)
+    in-flight 16 -> 16; prefix cache True -> True; top_k 20 -> 20; rep. penalty 1.1 -> 1.1; GPU H100 80GB HBM3 -> H100 80GB HBM3; driver 610.57.04 -> 610.57.04; FA 3 -> 3; artifact not logged (-) -> not logged (-); client decoding ['{"max_tokens":256,"temperature":0.0,"top_p":1.0}']
+    completed-record fields that differ: none;  template proxy differs: False;  other logged differences: none
+
+f_corpus          shard 000  cap ...ABQNRR.0 -> rep ...7NDPDR.0  [Qwen2.5-1.5B-Instruct, batch-invariant]
+    prompt-fixed own requests: 0/0 exact   (all requests of the pair: 97/104; copied from another arm: 104)
+    in-flight 16 -> 16; prefix cache True -> True; top_k 20 -> 20; rep. penalty 1.1 -> 1.1; GPU H100 80GB HBM3 -> H100 80GB HBM3; driver 610.57.04 -> 610.57.04; FA 3 -> 3; artifact not logged (-) -> not logged (-); client decoding ['{"max_tokens":256,"temperature":0.0,"top_p":1.0}']
+    completed-record fields that differ: none;  template proxy differs: False;  other logged differences: none
+
+f_corpus          shard 000  cap ...ABQNRR.0 -> rep ...EFDZ0R.0  [Qwen2.5-1.5B-Instruct, batch-invariant]
+    prompt-fixed own requests: 0/0 exact   (all requests of the pair: 55/60; copied from another arm: 60)
+    in-flight 16 -> 16; prefix cache True -> True; top_k 20 -> 20; rep. penalty 1.1 -> 1.1; GPU H100 80GB HBM3 -> H100 80GB HBM3; driver 610.57.04 -> 610.57.04; FA 3 -> 3; artifact not logged (-) -> not logged (-); client decoding ['{"max_tokens":256,"temperature":0.0,"top_p":1.0}']
+    completed-record fields that differ: none;  template proxy differs: False;  other logged differences: none
+
+f_corpus          shard 001  cap ...P6B3CR.0 -> rep ...7VGQ6R.0  [Qwen2.5-1.5B-Instruct, batch-invariant]
+    prompt-fixed own requests: 0/0 exact   (all requests of the pair: 117/124; copied from another arm: 124)
+    in-flight 16 -> 16; prefix cache True -> True; top_k 20 -> 20; rep. penalty 1.1 -> 1.1; GPU H100 80GB HBM3 -> H100 80GB HBM3; driver 610.57.04 -> 610.57.04; FA 3 -> 3; artifact not logged (-) -> not logged (-); client decoding ['{"max_tokens":256,"temperature":0.0,"top_p":1.0}']
+    completed-record fields that differ: none;  template proxy differs: False;  other logged differences: none
+
+f_corpus          shard 001  cap ...P6B3CR.0 -> rep ...EFDZ0R.2  [Qwen2.5-1.5B-Instruct, batch-invariant]
+    prompt-fixed own requests: 0/0 exact   (all requests of the pair: 1/13; copied from another arm: 0)
+    in-flight 16 -> 16; prefix cache True -> True; top_k 20 -> 20; rep. penalty 1.1 -> 1.1; GPU H100 80GB HBM3 -> H100 80GB HBM3; driver 610.57.04 -> 610.57.04; FA 3 -> 3; artifact not logged (-) -> not logged (-); client decoding ['{"max_tokens":256,"temperature":0.0,"top_p":1.0}']
+    completed-record fields that differ: none;  template proxy differs: False;  other logged differences: none
+
+f_corpus          shard 001  cap ...5VQCDR.0 -> rep ...XB205R.0  [Qwen2.5-1.5B-Instruct, batch-invariant]
+    prompt-fixed own requests: 0/0 exact   (all requests of the pair: 93/101; copied from another arm: 101)
+    in-flight 16 -> 16; prefix cache True -> True; top_k 20 -> 20; rep. penalty 1.1 -> 1.1; GPU H100 80GB HBM3 -> H100 80GB HBM3; driver 610.57.04 -> 610.57.04; FA 3 -> 3; artifact not logged (-) -> not logged (-); client decoding ['{"max_tokens":256,"temperature":0.0,"top_p":1.0}']
+    completed-record fields that differ: none;  template proxy differs: False;  other logged differences: none
+
+f_corpus          shard 001  cap ...5VQCDR.0 -> rep ...EFDZ0R.0  [Qwen2.5-1.5B-Instruct, batch-invariant]
+    prompt-fixed own requests: 0/0 exact   (all requests of the pair: 52/55; copied from another arm: 55)
+    in-flight 16 -> 16; prefix cache True -> True; top_k 20 -> 20; rep. penalty 1.1 -> 1.1; GPU H100 80GB HBM3 -> H100 80GB HBM3; driver 610.57.04 -> 610.57.04; FA 3 -> 3; artifact not logged (-) -> not logged (-); client decoding ['{"max_tokens":256,"temperature":0.0,"top_p":1.0}']
+    completed-record fields that differ: none;  template proxy differs: False;  other logged differences: none
+
+f_corpus          shard 001  cap ...5VQCDR.0 -> rep ...EFDZ0R.2  [Qwen2.5-1.5B-Instruct, batch-invariant]
+    prompt-fixed own requests: 0/0 exact   (all requests of the pair: 5/20; copied from another arm: 0)
+    in-flight 16 -> 16; prefix cache True -> True; top_k 20 -> 20; rep. penalty 1.1 -> 1.1; GPU H100 80GB HBM3 -> H100 80GB HBM3; driver 610.57.04 -> 610.57.04; FA 3 -> 3; artifact not logged (-) -> not logged (-); client decoding ['{"max_tokens":256,"temperature":0.0,"top_p":1.0}']
+    completed-record fields that differ: none;  template proxy differs: False;  other logged differences: none
+
+f_corpus          shard 001  cap ...ABQNRR.0 -> rep ...7NDPDR.0  [Qwen2.5-1.5B-Instruct, batch-invariant]
+    prompt-fixed own requests: 0/0 exact   (all requests of the pair: 106/114; copied from another arm: 114)
+    in-flight 16 -> 16; prefix cache True -> True; top_k 20 -> 20; rep. penalty 1.1 -> 1.1; GPU H100 80GB HBM3 -> H100 80GB HBM3; driver 610.57.04 -> 610.57.04; FA 3 -> 3; artifact not logged (-) -> not logged (-); client decoding ['{"max_tokens":256,"temperature":0.0,"top_p":1.0}']
+    completed-record fields that differ: none;  template proxy differs: False;  other logged differences: none
+
+f_corpus          shard 001  cap ...ABQNRR.0 -> rep ...EFDZ0R.0  [Qwen2.5-1.5B-Instruct, batch-invariant]
+    prompt-fixed own requests: 0/0 exact   (all requests of the pair: 47/52; copied from another arm: 52)
+    in-flight 16 -> 16; prefix cache True -> True; top_k 20 -> 20; rep. penalty 1.1 -> 1.1; GPU H100 80GB HBM3 -> H100 80GB HBM3; driver 610.57.04 -> 610.57.04; FA 3 -> 3; artifact not logged (-) -> not logged (-); client decoding ['{"max_tokens":256,"temperature":0.0,"top_p":1.0}']
+    completed-record fields that differ: none;  template proxy differs: False;  other logged differences: none
+
+f_corpus          shard 001  cap ...ABQNRR.0 -> rep ...EFDZ0R.2  [Qwen2.5-1.5B-Instruct, batch-invariant]
+    prompt-fixed own requests: 0/0 exact   (all requests of the pair: 9/21; copied from another arm: 0)
+    in-flight 16 -> 16; prefix cache True -> True; top_k 20 -> 20; rep. penalty 1.1 -> 1.1; GPU H100 80GB HBM3 -> H100 80GB HBM3; driver 610.57.04 -> 610.57.04; FA 3 -> 3; artifact not logged (-) -> not logged (-); client decoding ['{"max_tokens":256,"temperature":0.0,"top_p":1.0}']
+    completed-record fields that differ: none;  template proxy differs: False;  other logged differences: none
+
+f_hardware        shard 000  cap ...P6B3CR.0 -> rep ...R782WR.0  [Qwen2.5-1.5B-Instruct, batch-invariant]
+    prompt-fixed own requests: 63/110 exact   (all requests of the pair: 63/125; copied from another arm: 0)
+    in-flight 16 -> 16; prefix cache True -> True; top_k 20 -> 20; rep. penalty 1.1 -> 1.1; GPU H100 80GB HBM3 -> L4; driver 610.57.04 -> 610.57.04; FA 3 -> 2; artifact not logged (-) -> not logged (-); client decoding ['{"max_tokens":256,"temperature":0.0,"top_p":1.0}']
+    completed-record fields that differ: ['GPU class'];  template proxy differs: False;  other logged differences: ['FlashAttention version', 'compile-cache key']
+
+f_hardware        shard 000  cap ...5VQCDR.0 -> rep ...R782WR.0  [Qwen2.5-1.5B-Instruct, batch-invariant]
+    prompt-fixed own requests: 73/178 exact   (all requests of the pair: 73/189; copied from another arm: 0)
+    in-flight 16 -> 16; prefix cache True -> True; top_k 20 -> 20; rep. penalty 1.1 -> 1.1; GPU H100 80GB HBM3 -> L4; driver 610.57.04 -> 610.57.04; FA 3 -> 2; artifact not logged (-) -> not logged (-); client decoding ['{"max_tokens":256,"temperature":0.0,"top_p":1.0}']
+    completed-record fields that differ: ['GPU class'];  template proxy differs: False;  other logged differences: ['FlashAttention version', 'compile-cache key']
+
+f_hardware        shard 000  cap ...ABQNRR.0 -> rep ...R782WR.0  [Qwen2.5-1.5B-Instruct, batch-invariant]
+    prompt-fixed own requests: 86/174 exact   (all requests of the pair: 86/186; copied from another arm: 0)
+    in-flight 16 -> 16; prefix cache True -> True; top_k 20 -> 20; rep. penalty 1.1 -> 1.1; GPU H100 80GB HBM3 -> L4; driver 610.57.04 -> 610.57.04; FA 3 -> 2; artifact not logged (-) -> not logged (-); client decoding ['{"max_tokens":256,"temperature":0.0,"top_p":1.0}']
+    completed-record fields that differ: ['GPU class'];  template proxy differs: False;  other logged differences: ['FlashAttention version', 'compile-cache key']
+
+f_hardware        shard 001  cap ...P6B3CR.0 -> rep ...R782WR.0  [Qwen2.5-1.5B-Instruct, batch-invariant]
+    prompt-fixed own requests: 62/127 exact   (all requests of the pair: 63/137; copied from another arm: 0)
+    in-flight 16 -> 16; prefix cache True -> True; top_k 20 -> 20; rep. penalty 1.1 -> 1.1; GPU H100 80GB HBM3 -> L4; driver 610.57.04 -> 610.57.04; FA 3 -> 2; artifact not logged (-) -> not logged (-); client decoding ['{"max_tokens":256,"temperature":0.0,"top_p":1.0}']
+    completed-record fields that differ: ['GPU class'];  template proxy differs: False;  other logged differences: ['FlashAttention version', 'compile-cache key']
+
+f_hardware        shard 001  cap ...5VQCDR.0 -> rep ...R782WR.0  [Qwen2.5-1.5B-Instruct, batch-invariant]
+    prompt-fixed own requests: 90/164 exact   (all requests of the pair: 90/176; copied from another arm: 0)
+    in-flight 16 -> 16; prefix cache True -> True; top_k 20 -> 20; rep. penalty 1.1 -> 1.1; GPU H100 80GB HBM3 -> L4; driver 610.57.04 -> 610.57.04; FA 3 -> 2; artifact not logged (-) -> not logged (-); client decoding ['{"max_tokens":256,"temperature":0.0,"top_p":1.0}']
+    completed-record fields that differ: ['GPU class'];  template proxy differs: False;  other logged differences: ['FlashAttention version', 'compile-cache key']
+
+f_hardware        shard 001  cap ...ABQNRR.0 -> rep ...R782WR.0  [Qwen2.5-1.5B-Instruct, batch-invariant]
+    prompt-fixed own requests: 79/174 exact   (all requests of the pair: 79/187; copied from another arm: 0)
+    in-flight 16 -> 16; prefix cache True -> True; top_k 20 -> 20; rep. penalty 1.1 -> 1.1; GPU H100 80GB HBM3 -> L4; driver 610.57.04 -> 610.57.04; FA 3 -> 2; artifact not logged (-) -> not logged (-); client decoding ['{"max_tokens":256,"temperature":0.0,"top_p":1.0}']
+    completed-record fields that differ: ['GPU class'];  template proxy differs: False;  other logged differences: ['FlashAttention version', 'compile-cache key']
+
+f_hardware_real   shard 000  cap ...ABQNRR.1 -> rep ...R782WR.1  [Qwen2.5-7B-Instruct, batch-invariant]
+    prompt-fixed own requests: 125/229 exact   (all requests of the pair: 125/250; copied from another arm: 0)
+    in-flight 16 -> 16; prefix cache True -> True; top_k 20 -> 20; rep. penalty 1.05 -> 1.05; GPU H100 80GB HBM3 -> L4; driver 610.57.04 -> 610.57.04; FA 3 -> 2; artifact not logged (-) -> not logged (-); client decoding ['{"max_tokens":256,"temperature":0.0,"top_p":1.0}']
+    completed-record fields that differ: ['GPU class'];  template proxy differs: False;  other logged differences: ['FlashAttention version', 'compile-cache key']
+
+f_hardware_real   shard 001  cap ...P6B3CR.1 -> rep ...R782WR.1  [Qwen2.5-7B-Instruct, batch-invariant]
+    prompt-fixed own requests: 125/234 exact   (all requests of the pair: 125/250; copied from another arm: 0)
+    in-flight 16 -> 16; prefix cache True -> True; top_k 20 -> 20; rep. penalty 1.05 -> 1.05; GPU H100 80GB HBM3 -> L4; driver 610.57.04 -> 610.57.04; FA 3 -> 2; artifact not logged (-) -> not logged (-); client decoding ['{"max_tokens":256,"temperature":0.0,"top_p":1.0}']
+    completed-record fields that differ: ['GPU class'];  template proxy differs: False;  other logged differences: ['FlashAttention version', 'compile-cache key']
+
+f_hardware_real   shard 002  cap ...5VQCDR.1 -> rep ...R782WR.1  [Qwen2.5-7B-Instruct, batch-invariant]
+    prompt-fixed own requests: 129/236 exact   (all requests of the pair: 129/250; copied from another arm: 0)
+    in-flight 16 -> 16; prefix cache True -> True; top_k 20 -> 20; rep. penalty 1.05 -> 1.05; GPU H100 80GB HBM3 -> L4; driver 610.57.04 -> 610.57.04; FA 3 -> 2; artifact not logged (-) -> not logged (-); client decoding ['{"max_tokens":256,"temperature":0.0,"top_p":1.0}']
+    completed-record fields that differ: ['GPU class'];  template proxy differs: False;  other logged differences: ['FlashAttention version', 'compile-cache key']
+
+f_hardware_real   shard 003  cap ...ABQNRR.1 -> rep ...R782WR.1  [Qwen2.5-7B-Instruct, batch-invariant]
+    prompt-fixed own requests: 116/234 exact   (all requests of the pair: 116/250; copied from another arm: 0)
+    in-flight 16 -> 16; prefix cache True -> True; top_k 20 -> 20; rep. penalty 1.05 -> 1.05; GPU H100 80GB HBM3 -> L4; driver 610.57.04 -> 610.57.04; FA 3 -> 2; artifact not logged (-) -> not logged (-); client decoding ['{"max_tokens":256,"temperature":0.0,"top_p":1.0}']
+    completed-record fields that differ: ['GPU class'];  template proxy differs: False;  other logged differences: ['FlashAttention version', 'compile-cache key']
+
+f_model           shard 000  cap ...P6B3CR.0 -> rep ...XB205R.2  [Qwen2.5-1.5B-Instruct, batch-invariant]
+    prompt-fixed own requests: 3/108 exact   (all requests of the pair: 3/125; copied from another arm: 0)
+    in-flight 16 -> 16; prefix cache True -> True; top_k 20 -> 20; rep. penalty 1.1 -> engine default (none logged); GPU H100 80GB HBM3 -> H100 80GB HBM3; driver 610.57.04 -> 610.57.04; FA 3 -> 3; artifact not logged (-) -> not logged (-); client decoding ['{"max_tokens":256,"temperature":0.0,"top_p":1.0}']
+    completed-record fields that differ: ['repetition_penalty (engine applied)', 'model repo', 'model revision', 'chat template (model files, proxy)'];  template proxy differs: True;  other logged differences: ['compile-cache key']
+
+f_model           shard 000  cap ...5VQCDR.0 -> rep ...XB205R.2  [Qwen2.5-1.5B-Instruct, batch-invariant]
+    prompt-fixed own requests: 6/176 exact   (all requests of the pair: 6/189; copied from another arm: 0)
+    in-flight 16 -> 16; prefix cache True -> True; top_k 20 -> 20; rep. penalty 1.1 -> engine default (none logged); GPU H100 80GB HBM3 -> H100 80GB HBM3; driver 610.57.04 -> 610.57.04; FA 3 -> 3; artifact not logged (-) -> not logged (-); client decoding ['{"max_tokens":256,"temperature":0.0,"top_p":1.0}']
+    completed-record fields that differ: ['repetition_penalty (engine applied)', 'model repo', 'model revision', 'chat template (model files, proxy)'];  template proxy differs: True;  other logged differences: ['compile-cache key']
+
+f_model           shard 000  cap ...ABQNRR.0 -> rep ...XB205R.2  [Qwen2.5-1.5B-Instruct, batch-invariant]
+    prompt-fixed own requests: 7/168 exact   (all requests of the pair: 7/186; copied from another arm: 0)
+    in-flight 16 -> 16; prefix cache True -> True; top_k 20 -> 20; rep. penalty 1.1 -> engine default (none logged); GPU H100 80GB HBM3 -> H100 80GB HBM3; driver 610.57.04 -> 610.57.04; FA 3 -> 3; artifact not logged (-) -> not logged (-); client decoding ['{"max_tokens":256,"temperature":0.0,"top_p":1.0}']
+    completed-record fields that differ: ['repetition_penalty (engine applied)', 'model repo', 'model revision', 'chat template (model files, proxy)'];  template proxy differs: True;  other logged differences: ['compile-cache key']
+
+f_model           shard 001  cap ...P6B3CR.0 -> rep ...7NDPDR.2  [Qwen2.5-1.5B-Instruct, batch-invariant]
+    prompt-fixed own requests: 1/124 exact   (all requests of the pair: 1/137; copied from another arm: 0)
+    in-flight 16 -> 16; prefix cache True -> True; top_k 20 -> 20; rep. penalty 1.1 -> engine default (none logged); GPU H100 80GB HBM3 -> H100 80GB HBM3; driver 610.57.04 -> 610.57.04; FA 3 -> 3; artifact not logged (-) -> not logged (-); client decoding ['{"max_tokens":256,"temperature":0.0,"top_p":1.0}']
+    completed-record fields that differ: ['repetition_penalty (engine applied)', 'model repo', 'model revision', 'chat template (model files, proxy)'];  template proxy differs: True;  other logged differences: ['compile-cache key']
+
+f_model           shard 001  cap ...5VQCDR.0 -> rep ...7NDPDR.2  [Qwen2.5-1.5B-Instruct, batch-invariant]
+    prompt-fixed own requests: 2/161 exact   (all requests of the pair: 2/176; copied from another arm: 0)
+    in-flight 16 -> 16; prefix cache True -> True; top_k 20 -> 20; rep. penalty 1.1 -> engine default (none logged); GPU H100 80GB HBM3 -> H100 80GB HBM3; driver 610.57.04 -> 610.57.04; FA 3 -> 3; artifact not logged (-) -> not logged (-); client decoding ['{"max_tokens":256,"temperature":0.0,"top_p":1.0}']
+    completed-record fields that differ: ['repetition_penalty (engine applied)', 'model repo', 'model revision', 'chat template (model files, proxy)'];  template proxy differs: True;  other logged differences: ['compile-cache key']
+
+f_model           shard 001  cap ...ABQNRR.0 -> rep ...7NDPDR.2  [Qwen2.5-1.5B-Instruct, batch-invariant]
+    prompt-fixed own requests: 3/172 exact   (all requests of the pair: 3/187; copied from another arm: 0)
+    in-flight 16 -> 16; prefix cache True -> True; top_k 20 -> 20; rep. penalty 1.1 -> engine default (none logged); GPU H100 80GB HBM3 -> H100 80GB HBM3; driver 610.57.04 -> 610.57.04; FA 3 -> 3; artifact not logged (-) -> not logged (-); client decoding ['{"max_tokens":256,"temperature":0.0,"top_p":1.0}']
+    completed-record fields that differ: ['repetition_penalty (engine applied)', 'model repo', 'model revision', 'chat template (model files, proxy)'];  template proxy differs: True;  other logged differences: ['compile-cache key']
+
+f_template        shard 000  cap ...P6B3CR.0 -> rep ...XB205R.3  [Qwen2.5-1.5B-Instruct, batch-invariant]
+    prompt-fixed own requests: 0/0 exact   (all requests of the pair: 25/125; copied from another arm: 0)
+    in-flight 16 -> 16; prefix cache True -> True; top_k 20 -> 20; rep. penalty 1.1 -> 1.1; GPU H100 80GB HBM3 -> H100 80GB HBM3; driver 610.57.04 -> 610.57.04; FA 3 -> 3; artifact not logged (-) -> not logged (-); client decoding ['{"max_tokens":256,"temperature":0.0,"top_p":1.0}']
+    completed-record fields that differ: none;  template proxy differs: False;  other logged differences: none
+
+f_template        shard 000  cap ...5VQCDR.0 -> rep ...XB205R.3  [Qwen2.5-1.5B-Instruct, batch-invariant]
+    prompt-fixed own requests: 0/0 exact   (all requests of the pair: 22/189; copied from another arm: 0)
+    in-flight 16 -> 16; prefix cache True -> True; top_k 20 -> 20; rep. penalty 1.1 -> 1.1; GPU H100 80GB HBM3 -> H100 80GB HBM3; driver 610.57.04 -> 610.57.04; FA 3 -> 3; artifact not logged (-) -> not logged (-); client decoding ['{"max_tokens":256,"temperature":0.0,"top_p":1.0}']
+    completed-record fields that differ: none;  template proxy differs: False;  other logged differences: none
+
+f_template        shard 000  cap ...ABQNRR.0 -> rep ...XB205R.3  [Qwen2.5-1.5B-Instruct, batch-invariant]
+    prompt-fixed own requests: 0/0 exact   (all requests of the pair: 39/186; copied from another arm: 0)
+    in-flight 16 -> 16; prefix cache True -> True; top_k 20 -> 20; rep. penalty 1.1 -> 1.1; GPU H100 80GB HBM3 -> H100 80GB HBM3; driver 610.57.04 -> 610.57.04; FA 3 -> 3; artifact not logged (-) -> not logged (-); client decoding ['{"max_tokens":256,"temperature":0.0,"top_p":1.0}']
+    completed-record fields that differ: none;  template proxy differs: False;  other logged differences: none
+
+f_template        shard 001  cap ...P6B3CR.0 -> rep ...7VGQ6R.2  [Qwen2.5-1.5B-Instruct, batch-invariant]
+    prompt-fixed own requests: 0/0 exact   (all requests of the pair: 31/137; copied from another arm: 0)
+    in-flight 16 -> 16; prefix cache True -> True; top_k 20 -> 20; rep. penalty 1.1 -> 1.1; GPU H100 80GB HBM3 -> H100 80GB HBM3; driver 610.57.04 -> 610.57.04; FA 3 -> 3; artifact not logged (-) -> not logged (-); client decoding ['{"max_tokens":256,"temperature":0.0,"top_p":1.0}']
+    completed-record fields that differ: none;  template proxy differs: False;  other logged differences: none
+
+f_template        shard 001  cap ...5VQCDR.0 -> rep ...7VGQ6R.2  [Qwen2.5-1.5B-Instruct, batch-invariant]
+    prompt-fixed own requests: 0/0 exact   (all requests of the pair: 35/176; copied from another arm: 0)
+    in-flight 16 -> 16; prefix cache True -> True; top_k 20 -> 20; rep. penalty 1.1 -> 1.1; GPU H100 80GB HBM3 -> H100 80GB HBM3; driver 610.57.04 -> 610.57.04; FA 3 -> 3; artifact not logged (-) -> not logged (-); client decoding ['{"max_tokens":256,"temperature":0.0,"top_p":1.0}']
+    completed-record fields that differ: none;  template proxy differs: False;  other logged differences: none
+
+f_template        shard 001  cap ...ABQNRR.0 -> rep ...7VGQ6R.2  [Qwen2.5-1.5B-Instruct, batch-invariant]
+    prompt-fixed own requests: 0/0 exact   (all requests of the pair: 31/187; copied from another arm: 0)
+    in-flight 16 -> 16; prefix cache True -> True; top_k 20 -> 20; rep. penalty 1.1 -> 1.1; GPU H100 80GB HBM3 -> H100 80GB HBM3; driver 610.57.04 -> 610.57.04; FA 3 -> 3; artifact not logged (-) -> not logged (-); client decoding ['{"max_tokens":256,"temperature":0.0,"top_p":1.0}']
+    completed-record fields that differ: none;  template proxy differs: False;  other logged differences: none
+
+main              shard 000  cap ...5VQCDR.0 -> rep ...XB205R.0  [Qwen2.5-1.5B-Instruct, batch-invariant]
+    prompt-fixed own requests: 500/500 exact   (all requests of the pair: 500/500; copied from another arm: 0)
+    in-flight 16 -> 16; prefix cache True -> True; top_k 20 -> 20; rep. penalty 1.1 -> 1.1; GPU H100 80GB HBM3 -> H100 80GB HBM3; driver 610.57.04 -> 610.57.04; FA 3 -> 3; artifact not logged (-) -> not logged (-); client decoding ['{"max_tokens":256,"temperature":0.0,"top_p":1.0}']
+    completed-record fields that differ: none;  template proxy differs: False;  other logged differences: none
+
+main              shard 001  cap ...ABQNRR.0 -> rep ...7NDPDR.0  [Qwen2.5-1.5B-Instruct, batch-invariant]
+    prompt-fixed own requests: 500/500 exact   (all requests of the pair: 500/500; copied from another arm: 0)
+    in-flight 16 -> 16; prefix cache True -> True; top_k 20 -> 20; rep. penalty 1.1 -> 1.1; GPU H100 80GB HBM3 -> H100 80GB HBM3; driver 610.57.04 -> 610.57.04; FA 3 -> 3; artifact not logged (-) -> not logged (-); client decoding ['{"max_tokens":256,"temperature":0.0,"top_p":1.0}']
+    completed-record fields that differ: none;  template proxy differs: False;  other logged differences: none
+
+main              shard 002  cap ...P6B3CR.0 -> rep ...7VGQ6R.0  [Qwen2.5-1.5B-Instruct, batch-invariant]
+    prompt-fixed own requests: 500/500 exact   (all requests of the pair: 500/500; copied from another arm: 0)
+    in-flight 16 -> 16; prefix cache True -> True; top_k 20 -> 20; rep. penalty 1.1 -> 1.1; GPU H100 80GB HBM3 -> H100 80GB HBM3; driver 610.57.04 -> 610.57.04; FA 3 -> 3; artifact not logged (-) -> not logged (-); client decoding ['{"max_tokens":256,"temperature":0.0,"top_p":1.0}']
+    completed-record fields that differ: none;  template proxy differs: False;  other logged differences: none
+
+main              shard 003  cap ...ABQNRR.0 -> rep ...EFDZ0R.0  [Qwen2.5-1.5B-Instruct, batch-invariant]
+    prompt-fixed own requests: 500/500 exact   (all requests of the pair: 500/500; copied from another arm: 0)
+    in-flight 16 -> 16; prefix cache True -> True; top_k 20 -> 20; rep. penalty 1.1 -> 1.1; GPU H100 80GB HBM3 -> H100 80GB HBM3; driver 610.57.04 -> 610.57.04; FA 3 -> 3; artifact not logged (-) -> not logged (-); client decoding ['{"max_tokens":256,"temperature":0.0,"top_p":1.0}']
+    completed-record fields that differ: none;  template proxy differs: False;  other logged differences: none
+
+main              shard 004  cap ...5VQCDR.0 -> rep ...XB205R.0  [Qwen2.5-1.5B-Instruct, batch-invariant]
+    prompt-fixed own requests: 500/500 exact   (all requests of the pair: 500/500; copied from another arm: 0)
+    in-flight 16 -> 16; prefix cache True -> True; top_k 20 -> 20; rep. penalty 1.1 -> 1.1; GPU H100 80GB HBM3 -> H100 80GB HBM3; driver 610.57.04 -> 610.57.04; FA 3 -> 3; artifact not logged (-) -> not logged (-); client decoding ['{"max_tokens":256,"temperature":0.0,"top_p":1.0}']
+    completed-record fields that differ: none;  template proxy differs: False;  other logged differences: none
+
+main              shard 005  cap ...ABQNRR.0 -> rep ...7NDPDR.0  [Qwen2.5-1.5B-Instruct, batch-invariant]
+    prompt-fixed own requests: 500/500 exact   (all requests of the pair: 500/500; copied from another arm: 0)
+    in-flight 16 -> 16; prefix cache True -> True; top_k 20 -> 20; rep. penalty 1.1 -> 1.1; GPU H100 80GB HBM3 -> H100 80GB HBM3; driver 610.57.04 -> 610.57.04; FA 3 -> 3; artifact not logged (-) -> not logged (-); client decoding ['{"max_tokens":256,"temperature":0.0,"top_p":1.0}']
+    completed-record fields that differ: none;  template proxy differs: False;  other logged differences: none
+
+main              shard 006  cap ...P6B3CR.0 -> rep ...7VGQ6R.0  [Qwen2.5-1.5B-Instruct, batch-invariant]
+    prompt-fixed own requests: 500/500 exact   (all requests of the pair: 500/500; copied from another arm: 0)
+    in-flight 16 -> 16; prefix cache True -> True; top_k 20 -> 20; rep. penalty 1.1 -> 1.1; GPU H100 80GB HBM3 -> H100 80GB HBM3; driver 610.57.04 -> 610.57.04; FA 3 -> 3; artifact not logged (-) -> not logged (-); client decoding ['{"max_tokens":256,"temperature":0.0,"top_p":1.0}']
+    completed-record fields that differ: none;  template proxy differs: False;  other logged differences: none
+
+main              shard 007  cap ...5VQCDR.0 -> rep ...EFDZ0R.0  [Qwen2.5-1.5B-Instruct, batch-invariant]
+    prompt-fixed own requests: 500/500 exact   (all requests of the pair: 500/500; copied from another arm: 0)
+    in-flight 16 -> 16; prefix cache True -> True; top_k 20 -> 20; rep. penalty 1.1 -> 1.1; GPU H100 80GB HBM3 -> H100 80GB HBM3; driver 610.57.04 -> 610.57.04; FA 3 -> 3; artifact not logged (-) -> not logged (-); client decoding ['{"max_tokens":256,"temperature":0.0,"top_p":1.0}']
+    completed-record fields that differ: none;  template proxy differs: False;  other logged differences: none
+
+main_real         shard 000  cap ...ABQNRR.1 -> rep ...XB205R.1  [Qwen2.5-7B-Instruct, batch-invariant]
+    prompt-fixed own requests: 250/250 exact   (all requests of the pair: 250/250; copied from another arm: 0)
+    in-flight 16 -> 16; prefix cache True -> True; top_k 20 -> 20; rep. penalty 1.05 -> 1.05; GPU H100 80GB HBM3 -> H100 80GB HBM3; driver 610.57.04 -> 610.57.04; FA 3 -> 3; artifact not logged (-) -> not logged (-); client decoding ['{"max_tokens":256,"temperature":0.0,"top_p":1.0}']
+    completed-record fields that differ: none;  template proxy differs: False;  other logged differences: none
+
+main_real         shard 001  cap ...P6B3CR.1 -> rep ...7NDPDR.1  [Qwen2.5-7B-Instruct, batch-invariant]
+    prompt-fixed own requests: 250/250 exact   (all requests of the pair: 250/250; copied from another arm: 0)
+    in-flight 16 -> 16; prefix cache True -> True; top_k 20 -> 20; rep. penalty 1.05 -> 1.05; GPU H100 80GB HBM3 -> H100 80GB HBM3; driver 610.57.04 -> 610.57.04; FA 3 -> 3; artifact not logged (-) -> not logged (-); client decoding ['{"max_tokens":256,"temperature":0.0,"top_p":1.0}']
+    completed-record fields that differ: none;  template proxy differs: False;  other logged differences: none
+
+main_real         shard 002  cap ...5VQCDR.1 -> rep ...7VGQ6R.1  [Qwen2.5-7B-Instruct, batch-invariant]
+    prompt-fixed own requests: 250/250 exact   (all requests of the pair: 250/250; copied from another arm: 0)
+    in-flight 16 -> 16; prefix cache True -> True; top_k 20 -> 20; rep. penalty 1.05 -> 1.05; GPU H100 80GB HBM3 -> H100 80GB HBM3; driver 610.57.04 -> 610.57.04; FA 3 -> 3; artifact not logged (-) -> not logged (-); client decoding ['{"max_tokens":256,"temperature":0.0,"top_p":1.0}']
+    completed-record fields that differ: none;  template proxy differs: False;  other logged differences: none
+
+main_real         shard 003  cap ...ABQNRR.1 -> rep ...EFDZ0R.1  [Qwen2.5-7B-Instruct, batch-invariant]
+    prompt-fixed own requests: 250/250 exact   (all requests of the pair: 250/250; copied from another arm: 0)
+    in-flight 16 -> 16; prefix cache True -> True; top_k 20 -> 20; rep. penalty 1.05 -> 1.05; GPU H100 80GB HBM3 -> H100 80GB HBM3; driver 610.57.04 -> 610.57.04; FA 3 -> 3; artifact not logged (-) -> not logged (-); client decoding ['{"max_tokens":256,"temperature":0.0,"top_p":1.0}']
+    completed-record fields that differ: none;  template proxy differs: False;  other logged differences: none
+
+r_conc            shard 000  cap ...TWZ40R.0 -> rep ...845Z8R.0  [Qwen2.5-1.5B-Instruct, default]
+    prompt-fixed own requests: 261/500 exact   (all requests of the pair: 261/500; copied from another arm: 0)
+    in-flight 16 -> 1; prefix cache True -> True; top_k 20 -> 20; rep. penalty 1.1 -> 1.1; GPU H100 80GB HBM3 -> H100 80GB HBM3; driver 610.57.04 -> 610.57.04; FA 3 -> 3; artifact single (3952457) -> single (3952459); client decoding ['{"max_tokens":256,"temperature":0.0,"top_p":1.0}']
+    completed-record fields that differ: ['in-flight'];  template proxy differs: False;  other logged differences: none
+
+r_conc            shard 001  cap ...MQF5RR.0 -> rep ...07VXYR.0  [Qwen2.5-1.5B-Instruct, default]
+    prompt-fixed own requests: 293/500 exact   (all requests of the pair: 293/500; copied from another arm: 0)
+    in-flight 16 -> 1; prefix cache True -> True; top_k 20 -> 20; rep. penalty 1.1 -> 1.1; GPU H100 80GB HBM3 -> H100 80GB HBM3; driver 610.57.04 -> 610.57.04; FA 3 -> 3; artifact single (3952457) -> single (3952455); client decoding ['{"max_tokens":256,"temperature":0.0,"top_p":1.0}']
+    completed-record fields that differ: ['in-flight'];  template proxy differs: False;  other logged differences: none
+
+r_conc_real       shard 000  cap ...KF19NR.0 -> rep ...14REFR.0  [Qwen2.5-7B-Instruct, default]
+    prompt-fixed own requests: 152/250 exact   (all requests of the pair: 152/250; copied from another arm: 0)
+    in-flight 16 -> 1; prefix cache True -> True; top_k 20 -> 20; rep. penalty 1.05 -> 1.05; GPU H100 80GB HBM3 -> H100 80GB HBM3; driver 610.57.04 -> 610.57.04; FA 3 -> 3; artifact A (3920562) -> base (3889402); client decoding ['{"max_tokens":256,"temperature":0.0,"top_p":1.0}']
+    completed-record fields that differ: ['in-flight'];  template proxy differs: False;  other logged differences: ['compiled-artifact variant']
+
+r_conc_real       shard 001  cap ...AZPJTR.0 -> rep ...V19CVR.0  [Qwen2.5-7B-Instruct, default]
+    prompt-fixed own requests: 142/250 exact   (all requests of the pair: 142/250; copied from another arm: 0)
+    in-flight 16 -> 1; prefix cache True -> True; top_k 20 -> 20; rep. penalty 1.05 -> 1.05; GPU H100 80GB HBM3 -> H100 80GB HBM3; driver 610.57.04 -> 610.57.04; FA 3 -> 3; artifact base (3889402) -> B (3944878); client decoding ['{"max_tokens":256,"temperature":0.0,"top_p":1.0}']
+    completed-record fields that differ: ['in-flight'];  template proxy differs: False;  other logged differences: ['compiled-artifact variant', 'compiled-artifact component B']
+
+r_conc_real       shard 002  cap ...J6308R.0 -> rep ...Z8T26R.0  [Qwen2.5-7B-Instruct, default]
+    prompt-fixed own requests: 146/250 exact   (all requests of the pair: 146/250; copied from another arm: 0)
+    in-flight 16 -> 1; prefix cache True -> True; top_k 20 -> 20; rep. penalty 1.05 -> 1.05; GPU H100 80GB HBM3 -> H100 80GB HBM3; driver 610.57.04 -> 610.57.04; FA 3 -> 3; artifact A (3920566) -> B (3944878); client decoding ['{"max_tokens":256,"temperature":0.0,"top_p":1.0}']
+    completed-record fields that differ: ['in-flight'];  template proxy differs: False;  other logged differences: ['compiled-artifact variant', 'compiled-artifact component B']
+
+r_conc_real       shard 003  cap ...720Y8R.0 -> rep ...8GT2XR.0  [Qwen2.5-7B-Instruct, default]
+    prompt-fixed own requests: 129/250 exact   (all requests of the pair: 129/250; copied from another arm: 0)
+    in-flight 16 -> 1; prefix cache True -> True; top_k 20 -> 20; rep. penalty 1.05 -> 1.05; GPU H100 80GB HBM3 -> H100 80GB HBM3; driver 610.57.04 -> 610.57.04; FA 3 -> 3; artifact base (3889404) -> base (3889402); client decoding ['{"max_tokens":256,"temperature":0.0,"top_p":1.0}']
+    completed-record fields that differ: ['in-flight'];  template proxy differs: False;  other logged differences: none
+
+r_seed            shard 000  cap ...1646DR.0 -> rep ...A7M27R.0  [Qwen2.5-1.5B-Instruct, batch-invariant]
+    prompt-fixed own requests: 250/250 exact   (all requests of the pair: 250/250; copied from another arm: 0)
+    in-flight 1 -> 1; prefix cache True -> True; top_k 20 -> 20; rep. penalty 1.1 -> 1.1; GPU H100 80GB HBM3 -> H100 80GB HBM3; driver 610.57.04 -> 610.57.04; FA 3 -> 3; artifact not logged (-) -> not logged (-); client decoding ['{"max_tokens":256,"temperature":0.7,"top_p":1.0}']
+    completed-record fields that differ: none;  template proxy differs: False;  other logged differences: none
+
+r_seed            shard 001  cap ...0MV7XR.0 -> rep ...EDMSER.0  [Qwen2.5-1.5B-Instruct, batch-invariant]
+    prompt-fixed own requests: 250/250 exact   (all requests of the pair: 250/250; copied from another arm: 0)
+    in-flight 1 -> 1; prefix cache True -> True; top_k 20 -> 20; rep. penalty 1.1 -> 1.1; GPU H100 80GB HBM3 -> H100 80GB HBM3; driver 610.57.04 -> 610.57.04; FA 3 -> 3; artifact not logged (-) -> not logged (-); client decoding ['{"max_tokens":256,"temperature":0.7,"top_p":1.0}']
+    completed-record fields that differ: none;  template proxy differs: False;  other logged differences: none
+
+r_seed            shard 002  cap ...F822XR.0 -> rep ...XMNJQR.0  [Qwen2.5-1.5B-Instruct, batch-invariant]
+    prompt-fixed own requests: 250/250 exact   (all requests of the pair: 250/250; copied from another arm: 0)
+    in-flight 1 -> 1; prefix cache True -> True; top_k 20 -> 20; rep. penalty 1.1 -> 1.1; GPU H100 80GB HBM3 -> H100 80GB HBM3; driver 610.57.04 -> 610.57.04; FA 3 -> 3; artifact not logged (-) -> not logged (-); client decoding ['{"max_tokens":256,"temperature":0.7,"top_p":1.0}']
+    completed-record fields that differ: none;  template proxy differs: False;  other logged differences: none
+
+r_seed            shard 003  cap ...1646DR.0 -> rep ...ESJQMR.0  [Qwen2.5-1.5B-Instruct, batch-invariant]
+    prompt-fixed own requests: 250/250 exact   (all requests of the pair: 250/250; copied from another arm: 0)
+    in-flight 1 -> 1; prefix cache True -> True; top_k 20 -> 20; rep. penalty 1.1 -> 1.1; GPU H100 80GB HBM3 -> H100 80GB HBM3; driver 610.57.04 -> 610.57.04; FA 3 -> 3; artifact not logged (-) -> not logged (-); client decoding ['{"max_tokens":256,"temperature":0.7,"top_p":1.0}']
+    completed-record fields that differ: none;  template proxy differs: False;  other logged differences: none
+
+seqref            shard 000  cap ...HEARRR.0 -> rep ...K4PMXR.0  [Qwen2.5-1.5B-Instruct, default]
+    prompt-fixed own requests: 250/250 exact   (all requests of the pair: 250/250; copied from another arm: 0)
+    in-flight 1 -> 1; prefix cache True -> True; top_k 20 -> 20; rep. penalty 1.1 -> 1.1; GPU H100 80GB HBM3 -> H100 80GB HBM3; driver 610.57.04 -> 610.57.04; FA 3 -> 3; artifact single (3952459) -> single (3952457); client decoding ['{"max_tokens":256,"temperature":0.0,"top_p":1.0}']
+    completed-record fields that differ: none;  template proxy differs: False;  other logged differences: none
+
+seqref            shard 001  cap ...X6WK3R.0 -> rep ...S25ZTR.0  [Qwen2.5-1.5B-Instruct, default]
+    prompt-fixed own requests: 250/250 exact   (all requests of the pair: 250/250; copied from another arm: 0)
+    in-flight 1 -> 1; prefix cache True -> True; top_k 20 -> 20; rep. penalty 1.1 -> 1.1; GPU H100 80GB HBM3 -> H100 80GB HBM3; driver 610.57.04 -> 610.57.04; FA 3 -> 3; artifact single (3952459) -> single (3952457); client decoding ['{"max_tokens":256,"temperature":0.0,"top_p":1.0}']
+    completed-record fields that differ: none;  template proxy differs: False;  other logged differences: none
+
+seqref            shard 002  cap ...76281R.0 -> rep ...R4VB8R.0  [Qwen2.5-1.5B-Instruct, default]
+    prompt-fixed own requests: 250/250 exact   (all requests of the pair: 250/250; copied from another arm: 0)
+    in-flight 1 -> 1; prefix cache True -> True; top_k 20 -> 20; rep. penalty 1.1 -> 1.1; GPU H100 80GB HBM3 -> H100 80GB HBM3; driver 610.57.04 -> 610.57.04; FA 3 -> 3; artifact single (3952457) -> single (3952459); client decoding ['{"max_tokens":256,"temperature":0.0,"top_p":1.0}']
+    completed-record fields that differ: none;  template proxy differs: False;  other logged differences: none
+
+seqref            shard 003  cap ...S5FAAR.0 -> rep ...V4QP1R.0  [Qwen2.5-1.5B-Instruct, default]
+    prompt-fixed own requests: 250/250 exact   (all requests of the pair: 250/250; copied from another arm: 0)
+    in-flight 1 -> 1; prefix cache True -> True; top_k 20 -> 20; rep. penalty 1.1 -> 1.1; GPU H100 80GB HBM3 -> H100 80GB HBM3; driver 610.57.04 -> 610.57.04; FA 3 -> 3; artifact single (3952455) -> single (3952459); client decoding ['{"max_tokens":256,"temperature":0.0,"top_p":1.0}']
+    completed-record fields that differ: none;  template proxy differs: False;  other logged differences: none
+
+seqref_real       shard 000  cap ...XTEJCR.0 -> rep ...5KAKKR.0  [Qwen2.5-7B-Instruct, default]
+    prompt-fixed own requests: 250/250 exact   (all requests of the pair: 250/250; copied from another arm: 0)
+    in-flight 1 -> 1; prefix cache True -> True; top_k 20 -> 20; rep. penalty 1.05 -> 1.05; GPU H100 80GB HBM3 -> H100 80GB HBM3; driver 610.57.04 -> 610.57.04; FA 3 -> 3; artifact base (3889406) -> base (3889406); client decoding ['{"max_tokens":256,"temperature":0.0,"top_p":1.0}']
+    completed-record fields that differ: none;  template proxy differs: False;  other logged differences: none
+
+seqref_real       shard 001  cap ...MD6HCR.0 -> rep ...0F3W1R.0  [Qwen2.5-7B-Instruct, default]
+    prompt-fixed own requests: 250/250 exact   (all requests of the pair: 250/250; copied from another arm: 0)
+    in-flight 1 -> 1; prefix cache True -> True; top_k 20 -> 20; rep. penalty 1.05 -> 1.05; GPU H100 80GB HBM3 -> H100 80GB HBM3; driver 610.57.04 -> 610.57.04; FA 3 -> 3; artifact base (3889406) -> base (3889402); client decoding ['{"max_tokens":256,"temperature":0.0,"top_p":1.0}']
+    completed-record fields that differ: none;  template proxy differs: False;  other logged differences: none
+
+seqref_real       shard 002  cap ...7Y9BTR.0 -> rep ...WRWJMR.0  [Qwen2.5-7B-Instruct, default]
+    prompt-fixed own requests: 139/250 exact   (all requests of the pair: 139/250; copied from another arm: 0)
+    in-flight 1 -> 1; prefix cache True -> True; top_k 20 -> 20; rep. penalty 1.05 -> 1.05; GPU H100 80GB HBM3 -> H100 80GB HBM3; driver 610.57.04 -> 610.57.04; FA 3 -> 3; artifact A (3920562) -> B (3944878); client decoding ['{"max_tokens":256,"temperature":0.0,"top_p":1.0}']
+    completed-record fields that differ: none;  template proxy differs: False;  other logged differences: ['compiled-artifact variant', 'compiled-artifact component B']
+
+seqref_real       shard 003  cap ...QWCKKR.0 -> rep ...TCAD3R.0  [Qwen2.5-7B-Instruct, default]
+    prompt-fixed own requests: 142/250 exact   (all requests of the pair: 142/250; copied from another arm: 0)
+    in-flight 1 -> 1; prefix cache True -> True; top_k 20 -> 20; rep. penalty 1.05 -> 1.05; GPU H100 80GB HBM3 -> H100 80GB HBM3; driver 610.57.04 -> 610.57.04; FA 3 -> 3; artifact A (3920564) -> A+B (3976038); client decoding ['{"max_tokens":256,"temperature":0.0,"top_p":1.0}']
+    completed-record fields that differ: none;  template proxy differs: False;  other logged differences: ['compiled-artifact variant', 'compiled-artifact component B']
+
+seqref_real_nopc  shard 000  cap ...H29YBR.0 -> rep ...JY3ZNR.0  [Qwen2.5-7B-Instruct, default]
+    prompt-fixed own requests: 250/250 exact   (all requests of the pair: 250/250; copied from another arm: 0)
+    in-flight 1 -> 1; prefix cache False -> False; top_k 20 -> 20; rep. penalty 1.05 -> 1.05; GPU H100 80GB HBM3 -> H100 80GB HBM3; driver 610.57.04 -> 610.57.04; FA 3 -> 3; artifact base (3889406) -> base (3889404); client decoding ['{"max_tokens":256,"temperature":0.0,"top_p":1.0}']
+    completed-record fields that differ: none;  template proxy differs: False;  other logged differences: none
+
+seqref_real_nopc  shard 001  cap ...17AEZR.0 -> rep ...3NVPJR.0  [Qwen2.5-7B-Instruct, default]
+    prompt-fixed own requests: 142/250 exact   (all requests of the pair: 142/250; copied from another arm: 0)
+    in-flight 1 -> 1; prefix cache False -> False; top_k 20 -> 20; rep. penalty 1.05 -> 1.05; GPU H100 80GB HBM3 -> H100 80GB HBM3; driver 610.57.04 -> 610.57.04; FA 3 -> 3; artifact B (3944878) -> base (3889406); client decoding ['{"max_tokens":256,"temperature":0.0,"top_p":1.0}']
+    completed-record fields that differ: none;  template proxy differs: False;  other logged differences: ['compiled-artifact variant', 'compiled-artifact component B']
+
+seqref_real_nopc  shard 002  cap ...4P5JKR.0 -> rep ...D7C5RR.0  [Qwen2.5-7B-Instruct, default]
+    prompt-fixed own requests: 250/250 exact   (all requests of the pair: 250/250; copied from another arm: 0)
+    in-flight 1 -> 1; prefix cache False -> False; top_k 20 -> 20; rep. penalty 1.05 -> 1.05; GPU H100 80GB HBM3 -> H100 80GB HBM3; driver 610.57.04 -> 610.57.04; FA 3 -> 3; artifact A (3920566) -> base (3889402); client decoding ['{"max_tokens":256,"temperature":0.0,"top_p":1.0}']
+    completed-record fields that differ: none;  template proxy differs: False;  other logged differences: ['compiled-artifact variant']
+
+seqref_real_nopc  shard 003  cap ...Q0CXQR.0 -> rep ...EJ8VVR.0  [Qwen2.5-7B-Instruct, default]
+    prompt-fixed own requests: 143/250 exact   (all requests of the pair: 143/250; copied from another arm: 0)
+    in-flight 1 -> 1; prefix cache False -> False; top_k 20 -> 20; rep. penalty 1.05 -> 1.05; GPU H100 80GB HBM3 -> H100 80GB HBM3; driver 610.57.04 -> 610.57.04; FA 3 -> 3; artifact base (3889406) -> A+B (3976038); client decoding ['{"max_tokens":256,"temperature":0.0,"top_p":1.0}']
+    completed-record fields that differ: none;  template proxy differs: False;  other logged differences: ['compiled-artifact variant', 'compiled-artifact component B']
+
+
+== engine pairs per arm (shards merged) ==
+arm | model | mode | capture engine | replay engine | shards | exact/n prompt-fixed | completed-record fields differing | other differences
+f_all | Qwen2.5-1.5B-Instruct | batch-invariant | ...P6B3CR.0 | ...7NDPDR.2 | 001 | 0/0 | repetition_penalty (engine applied), model repo, model revision, chat template (model files, proxy) | compile-cache key
+f_all | Qwen2.5-1.5B-Instruct | batch-invariant | ...P6B3CR.0 | ...EFDZ0R.3 | 000 | 0/0 | repetition_penalty (engine applied), model repo, model revision, chat template (model files, proxy) | compile-cache key
+f_all | Qwen2.5-1.5B-Instruct | batch-invariant | ...5VQCDR.0 | ...7NDPDR.2 | 001 | 0/0 | repetition_penalty (engine applied), model repo, model revision, chat template (model files, proxy) | compile-cache key
+f_all | Qwen2.5-1.5B-Instruct | batch-invariant | ...5VQCDR.0 | ...EFDZ0R.3 | 000 | 0/0 | repetition_penalty (engine applied), model repo, model revision, chat template (model files, proxy) | compile-cache key
+f_all | Qwen2.5-1.5B-Instruct | batch-invariant | ...ABQNRR.0 | ...7NDPDR.2 | 001 | 0/0 | repetition_penalty (engine applied), model repo, model revision, chat template (model files, proxy) | compile-cache key
+f_all | Qwen2.5-1.5B-Instruct | batch-invariant | ...ABQNRR.0 | ...EFDZ0R.3 | 000 | 0/0 | repetition_penalty (engine applied), model repo, model revision, chat template (model files, proxy) | compile-cache key
+f_corpus | Qwen2.5-1.5B-Instruct | batch-invariant | ...P6B3CR.0 | ...7VGQ6R.0 | 000,001 | 0/0 | none | none
+f_corpus | Qwen2.5-1.5B-Instruct | batch-invariant | ...P6B3CR.0 | ...7VGQ6R.2 | 000 | 0/0 | none | none
+f_corpus | Qwen2.5-1.5B-Instruct | batch-invariant | ...P6B3CR.0 | ...EFDZ0R.2 | 001 | 0/0 | none | none
+f_corpus | Qwen2.5-1.5B-Instruct | batch-invariant | ...5VQCDR.0 | ...XB205R.0 | 000,001 | 0/0 | none | none
+f_corpus | Qwen2.5-1.5B-Instruct | batch-invariant | ...5VQCDR.0 | ...7VGQ6R.2 | 000 | 0/0 | none | none
+f_corpus | Qwen2.5-1.5B-Instruct | batch-invariant | ...5VQCDR.0 | ...EFDZ0R.0 | 000,001 | 0/0 | none | none
+f_corpus | Qwen2.5-1.5B-Instruct | batch-invariant | ...5VQCDR.0 | ...EFDZ0R.2 | 001 | 0/0 | none | none
+f_corpus | Qwen2.5-1.5B-Instruct | batch-invariant | ...ABQNRR.0 | ...7VGQ6R.2 | 000 | 0/0 | none | none
+f_corpus | Qwen2.5-1.5B-Instruct | batch-invariant | ...ABQNRR.0 | ...7NDPDR.0 | 000,001 | 0/0 | none | none
+f_corpus | Qwen2.5-1.5B-Instruct | batch-invariant | ...ABQNRR.0 | ...EFDZ0R.0 | 000,001 | 0/0 | none | none
+f_corpus | Qwen2.5-1.5B-Instruct | batch-invariant | ...ABQNRR.0 | ...EFDZ0R.2 | 001 | 0/0 | none | none
+f_hardware | Qwen2.5-1.5B-Instruct | batch-invariant | ...P6B3CR.0 | ...R782WR.0 | 000,001 | 125/237 | GPU class | FlashAttention version, compile-cache key
+f_hardware | Qwen2.5-1.5B-Instruct | batch-invariant | ...5VQCDR.0 | ...R782WR.0 | 000,001 | 163/342 | GPU class | FlashAttention version, compile-cache key
+f_hardware | Qwen2.5-1.5B-Instruct | batch-invariant | ...ABQNRR.0 | ...R782WR.0 | 000,001 | 165/348 | GPU class | FlashAttention version, compile-cache key
+f_hardware_real | Qwen2.5-7B-Instruct | batch-invariant | ...P6B3CR.1 | ...R782WR.1 | 001 | 125/234 | GPU class | FlashAttention version, compile-cache key
+f_hardware_real | Qwen2.5-7B-Instruct | batch-invariant | ...5VQCDR.1 | ...R782WR.1 | 002 | 129/236 | GPU class | FlashAttention version, compile-cache key
+f_hardware_real | Qwen2.5-7B-Instruct | batch-invariant | ...ABQNRR.1 | ...R782WR.1 | 000,003 | 241/463 | GPU class | FlashAttention version, compile-cache key
+f_model | Qwen2.5-1.5B-Instruct | batch-invariant | ...P6B3CR.0 | ...XB205R.2 | 000 | 3/108 | repetition_penalty (engine applied), model repo, model revision, chat template (model files, proxy) | compile-cache key
+f_model | Qwen2.5-1.5B-Instruct | batch-invariant | ...P6B3CR.0 | ...7NDPDR.2 | 001 | 1/124 | repetition_penalty (engine applied), model repo, model revision, chat template (model files, proxy) | compile-cache key
+f_model | Qwen2.5-1.5B-Instruct | batch-invariant | ...5VQCDR.0 | ...XB205R.2 | 000 | 6/176 | repetition_penalty (engine applied), model repo, model revision, chat template (model files, proxy) | compile-cache key
+f_model | Qwen2.5-1.5B-Instruct | batch-invariant | ...5VQCDR.0 | ...7NDPDR.2 | 001 | 2/161 | repetition_penalty (engine applied), model repo, model revision, chat template (model files, proxy) | compile-cache key
+f_model | Qwen2.5-1.5B-Instruct | batch-invariant | ...ABQNRR.0 | ...XB205R.2 | 000 | 7/168 | repetition_penalty (engine applied), model repo, model revision, chat template (model files, proxy) | compile-cache key
+f_model | Qwen2.5-1.5B-Instruct | batch-invariant | ...ABQNRR.0 | ...7NDPDR.2 | 001 | 3/172 | repetition_penalty (engine applied), model repo, model revision, chat template (model files, proxy) | compile-cache key
+f_template | Qwen2.5-1.5B-Instruct | batch-invariant | ...P6B3CR.0 | ...XB205R.3 | 000 | 0/0 | none | none
+f_template | Qwen2.5-1.5B-Instruct | batch-invariant | ...P6B3CR.0 | ...7VGQ6R.2 | 001 | 0/0 | none | none
+f_template | Qwen2.5-1.5B-Instruct | batch-invariant | ...5VQCDR.0 | ...XB205R.3 | 000 | 0/0 | none | none
+f_template | Qwen2.5-1.5B-Instruct | batch-invariant | ...5VQCDR.0 | ...7VGQ6R.2 | 001 | 0/0 | none | none
+f_template | Qwen2.5-1.5B-Instruct | batch-invariant | ...ABQNRR.0 | ...XB205R.3 | 000 | 0/0 | none | none
+f_template | Qwen2.5-1.5B-Instruct | batch-invariant | ...ABQNRR.0 | ...7VGQ6R.2 | 001 | 0/0 | none | none
+main | Qwen2.5-1.5B-Instruct | batch-invariant | ...P6B3CR.0 | ...7VGQ6R.0 | 002,006 | 1000/1000 | none | none
+main | Qwen2.5-1.5B-Instruct | batch-invariant | ...5VQCDR.0 | ...XB205R.0 | 000,004 | 1000/1000 | none | none
+main | Qwen2.5-1.5B-Instruct | batch-invariant | ...5VQCDR.0 | ...EFDZ0R.0 | 007 | 500/500 | none | none
+main | Qwen2.5-1.5B-Instruct | batch-invariant | ...ABQNRR.0 | ...7NDPDR.0 | 001,005 | 1000/1000 | none | none
+main | Qwen2.5-1.5B-Instruct | batch-invariant | ...ABQNRR.0 | ...EFDZ0R.0 | 003 | 500/500 | none | none
+main_real | Qwen2.5-7B-Instruct | batch-invariant | ...P6B3CR.1 | ...7NDPDR.1 | 001 | 250/250 | none | none
+main_real | Qwen2.5-7B-Instruct | batch-invariant | ...5VQCDR.1 | ...7VGQ6R.1 | 002 | 250/250 | none | none
+main_real | Qwen2.5-7B-Instruct | batch-invariant | ...ABQNRR.1 | ...XB205R.1 | 000 | 250/250 | none | none
+main_real | Qwen2.5-7B-Instruct | batch-invariant | ...ABQNRR.1 | ...EFDZ0R.1 | 003 | 250/250 | none | none
+r_conc | Qwen2.5-1.5B-Instruct | default | ...TWZ40R.0 | ...845Z8R.0 | 000 | 261/500 | in-flight | none
+r_conc | Qwen2.5-1.5B-Instruct | default | ...MQF5RR.0 | ...07VXYR.0 | 001 | 293/500 | in-flight | none
+r_conc_real | Qwen2.5-7B-Instruct | default | ...KF19NR.0 | ...14REFR.0 | 000 | 152/250 | in-flight | compiled-artifact variant
+r_conc_real | Qwen2.5-7B-Instruct | default | ...AZPJTR.0 | ...V19CVR.0 | 001 | 142/250 | in-flight | compiled-artifact variant, compiled-artifact component B
+r_conc_real | Qwen2.5-7B-Instruct | default | ...J6308R.0 | ...Z8T26R.0 | 002 | 146/250 | in-flight | compiled-artifact variant, compiled-artifact component B
+r_conc_real | Qwen2.5-7B-Instruct | default | ...720Y8R.0 | ...8GT2XR.0 | 003 | 129/250 | in-flight | none
+r_seed | Qwen2.5-1.5B-Instruct | batch-invariant | ...1646DR.0 | ...A7M27R.0 | 000 | 250/250 | none | none
+r_seed | Qwen2.5-1.5B-Instruct | batch-invariant | ...1646DR.0 | ...ESJQMR.0 | 003 | 250/250 | none | none
+r_seed | Qwen2.5-1.5B-Instruct | batch-invariant | ...0MV7XR.0 | ...EDMSER.0 | 001 | 250/250 | none | none
+r_seed | Qwen2.5-1.5B-Instruct | batch-invariant | ...F822XR.0 | ...XMNJQR.0 | 002 | 250/250 | none | none
+seqref | Qwen2.5-1.5B-Instruct | default | ...HEARRR.0 | ...K4PMXR.0 | 000 | 250/250 | none | none
+seqref | Qwen2.5-1.5B-Instruct | default | ...X6WK3R.0 | ...S25ZTR.0 | 001 | 250/250 | none | none
+seqref | Qwen2.5-1.5B-Instruct | default | ...76281R.0 | ...R4VB8R.0 | 002 | 250/250 | none | none
+seqref | Qwen2.5-1.5B-Instruct | default | ...S5FAAR.0 | ...V4QP1R.0 | 003 | 250/250 | none | none
+seqref_real | Qwen2.5-7B-Instruct | default | ...XTEJCR.0 | ...5KAKKR.0 | 000 | 250/250 | none | none
+seqref_real | Qwen2.5-7B-Instruct | default | ...MD6HCR.0 | ...0F3W1R.0 | 001 | 250/250 | none | none
+seqref_real | Qwen2.5-7B-Instruct | default | ...7Y9BTR.0 | ...WRWJMR.0 | 002 | 139/250 | none | compiled-artifact variant, compiled-artifact component B
+seqref_real | Qwen2.5-7B-Instruct | default | ...QWCKKR.0 | ...TCAD3R.0 | 003 | 142/250 | none | compiled-artifact variant, compiled-artifact component B
+seqref_real_nopc | Qwen2.5-7B-Instruct | default | ...H29YBR.0 | ...JY3ZNR.0 | 000 | 250/250 | none | none
+seqref_real_nopc | Qwen2.5-7B-Instruct | default | ...17AEZR.0 | ...3NVPJR.0 | 001 | 142/250 | none | compiled-artifact variant, compiled-artifact component B
+seqref_real_nopc | Qwen2.5-7B-Instruct | default | ...4P5JKR.0 | ...D7C5RR.0 | 002 | 250/250 | none | compiled-artifact variant
+seqref_real_nopc | Qwen2.5-7B-Instruct | default | ...Q0CXQR.0 | ...EJ8VVR.0 | 003 | 143/250 | none | compiled-artifact variant, compiled-artifact component B
+
+
+== CONTINGENCY over engine pairs with at least one prompt-fixed own request ==
+'completed-record fields' = engine name, engine version, in-flight, prefix-cache flag, top_k, repetition_penalty (group I, six of the eight;
+application version and chat-template digest are not recoverable and are NOT part of this comparison), plus batch-invariant flag,
+temperature, top_p, max_tokens, seed, GPU class, driver, model repo and revision (group II).
+
+-- batch-invariant mode (both sides) --
+  ALL completed-record fields equal
+      engine pairs 13 (fully exact pairs 13); requests 6000; exact 6000 = 1.0000; arms {'main': 5, 'main_real': 4, 'r_seed': 4}
+         of which fields outside the completed record differing = none: pairs 13 (fully exact 13), requests 6000, exact 6000 = 1.0000
+  exactly ONE differs: GPU class
+      engine pairs 6 (fully exact pairs 0); requests 1860; exact 948 = 0.5097; arms {'f_hardware': 3, 'f_hardware_real': 3}
+         of which fields outside the completed record differing = ['FlashAttention version', 'compile-cache key']: pairs 6 (fully exact 0), requests 1860, exact 948 = 0.5097
+  3 differ: chat template (model files, proxy), model (repo, revision), repetition_penalty
+      engine pairs 6 (fully exact pairs 0); requests 909; exact 22 = 0.0242; arms {'f_model': 6}
+         of which fields outside the completed record differing = ['compile-cache key']: pairs 6 (fully exact 0), requests 909, exact 22 = 0.0242
+
+-- default mode (both sides) --
+  ALL completed-record fields equal
+      engine pairs 12 (fully exact pairs 8); requests 3000; exact 2566 = 0.8553; arms {'seqref': 4, 'seqref_real': 4, 'seqref_real_nopc': 4}
+         of which fields outside the completed record differing = none: pairs 7 (fully exact 7), requests 1750, exact 1750 = 1.0000
+         of which fields outside the completed record differing = ['compiled-artifact variant']: pairs 1 (fully exact 1), requests 250, exact 250 = 1.0000
+         of which fields outside the completed record differing = ['compiled-artifact variant', 'compiled-artifact component B']: pairs 4 (fully exact 0), requests 1000, exact 566 = 0.5660
+  exactly ONE differs: in-flight
+      engine pairs 6 (fully exact pairs 0); requests 2000; exact 1123 = 0.5615; arms {'r_conc': 2, 'r_conc_real': 4}
+         of which fields outside the completed record differing = none: pairs 3 (fully exact 0), requests 1250, exact 683 = 0.5464
+         of which fields outside the completed record differing = ['compiled-artifact variant']: pairs 1 (fully exact 0), requests 250, exact 152 = 0.6080
+         of which fields outside the completed record differing = ['compiled-artifact variant', 'compiled-artifact component B']: pairs 2 (fully exact 0), requests 500, exact 288 = 0.5760
+
+batch-invariant: all-equal cell rests on 13 arm-level engine pairs = 13 distinct engine pairs = 12 distinct container pairs, 21 engine starts in 14 containers
+     Qwen2.5-1.5B-Instruct: pairs 9, requests 5000, exact 5000, fully exact pairs 9
+     Qwen2.5-7B-Instruct: pairs 4, requests 1000, exact 1000, fully exact pairs 4
+
+default: all-equal cell rests on 12 arm-level engine pairs = 12 distinct engine pairs = 12 distinct container pairs, 24 engine starts in 24 containers
+     Qwen2.5-1.5B-Instruct: pairs 4, requests 1000, exact 1000, fully exact pairs 4
+     Qwen2.5-7B-Instruct: pairs 8, requests 2000, exact 1566, fully exact pairs 4
+
+== arms not counted above and why ==
+  f_all ...P6B3CR.0 -> ...7NDPDR.2: 0 prompt-fixed own requests (all 137 requests of the pair: 4 exact; prompt changed by design or rows copied from another arm)
+  f_all ...P6B3CR.0 -> ...EFDZ0R.3: 0 prompt-fixed own requests (all 125 requests of the pair: 4 exact; prompt changed by design or rows copied from another arm)
+  f_all ...5VQCDR.0 -> ...7NDPDR.2: 0 prompt-fixed own requests (all 176 requests of the pair: 5 exact; prompt changed by design or rows copied from another arm)
+  f_all ...5VQCDR.0 -> ...EFDZ0R.3: 0 prompt-fixed own requests (all 189 requests of the pair: 6 exact; prompt changed by design or rows copied from another arm)
+  f_all ...ABQNRR.0 -> ...7NDPDR.2: 0 prompt-fixed own requests (all 187 requests of the pair: 4 exact; prompt changed by design or rows copied from another arm)
+  f_all ...ABQNRR.0 -> ...EFDZ0R.3: 0 prompt-fixed own requests (all 186 requests of the pair: 7 exact; prompt changed by design or rows copied from another arm)
+  f_corpus ...P6B3CR.0 -> ...7VGQ6R.0: 0 prompt-fixed own requests (all 238 requests of the pair: 218 exact; prompt changed by design or rows copied from another arm)
+  f_corpus ...P6B3CR.0 -> ...7VGQ6R.2: 0 prompt-fixed own requests (all 11 requests of the pair: 4 exact; prompt changed by design or rows copied from another arm)
+  f_corpus ...P6B3CR.0 -> ...EFDZ0R.2: 0 prompt-fixed own requests (all 13 requests of the pair: 1 exact; prompt changed by design or rows copied from another arm)
+  f_corpus ...5VQCDR.0 -> ...XB205R.0: 0 prompt-fixed own requests (all 217 requests of the pair: 202 exact; prompt changed by design or rows copied from another arm)
+  f_corpus ...5VQCDR.0 -> ...7VGQ6R.2: 0 prompt-fixed own requests (all 7 requests of the pair: 4 exact; prompt changed by design or rows copied from another arm)
+  f_corpus ...5VQCDR.0 -> ...EFDZ0R.0: 0 prompt-fixed own requests (all 121 requests of the pair: 114 exact; prompt changed by design or rows copied from another arm)
+  f_corpus ...5VQCDR.0 -> ...EFDZ0R.2: 0 prompt-fixed own requests (all 20 requests of the pair: 5 exact; prompt changed by design or rows copied from another arm)
+  f_corpus ...ABQNRR.0 -> ...7VGQ6R.2: 0 prompt-fixed own requests (all 22 requests of the pair: 9 exact; prompt changed by design or rows copied from another arm)
+  f_corpus ...ABQNRR.0 -> ...7NDPDR.0: 0 prompt-fixed own requests (all 218 requests of the pair: 203 exact; prompt changed by design or rows copied from another arm)
+  f_corpus ...ABQNRR.0 -> ...EFDZ0R.0: 0 prompt-fixed own requests (all 112 requests of the pair: 102 exact; prompt changed by design or rows copied from another arm)
+  f_corpus ...ABQNRR.0 -> ...EFDZ0R.2: 0 prompt-fixed own requests (all 21 requests of the pair: 9 exact; prompt changed by design or rows copied from another arm)
+  f_template ...P6B3CR.0 -> ...XB205R.3: 0 prompt-fixed own requests (all 125 requests of the pair: 25 exact; prompt changed by design or rows copied from another arm)
+  f_template ...P6B3CR.0 -> ...7VGQ6R.2: 0 prompt-fixed own requests (all 137 requests of the pair: 31 exact; prompt changed by design or rows copied from another arm)
+  f_template ...5VQCDR.0 -> ...XB205R.3: 0 prompt-fixed own requests (all 189 requests of the pair: 22 exact; prompt changed by design or rows copied from another arm)
+  f_template ...5VQCDR.0 -> ...7VGQ6R.2: 0 prompt-fixed own requests (all 176 requests of the pair: 35 exact; prompt changed by design or rows copied from another arm)
+  f_template ...ABQNRR.0 -> ...XB205R.3: 0 prompt-fixed own requests (all 186 requests of the pair: 39 exact; prompt changed by design or rows copied from another arm)
+  f_template ...ABQNRR.0 -> ...7VGQ6R.2: 0 prompt-fixed own requests (all 187 requests of the pair: 31 exact; prompt changed by design or rows copied from another arm)
+  p4: every row is a copy of a main or f_model generation (0 own generations); p3 survivor replays are not in this copy of the run.
+
+markdown table written: out/c10_pair_table.md (50 rows with prompt-fixed own requests; 78 rows in all)
+distinct (capture engine, replay engine) pairs with prompt-fixed own requests: 43; distinct container pairs: 35; requests: 13769; exact: 10659

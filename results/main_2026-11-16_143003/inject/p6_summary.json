@@ -1,0 +1,20 @@
+{
+ "arm": "main",
+ "by_kind": {
+  "payload": {
+   "detected": 334,
+   "n": 334
+  },
+  "payload+chain": {
+   "detected": 333,
+   "n": 333
+  },
+  "payload+digest": {
+   "detected": 333,
+   "n": 333
+  }
+ },
+ "detected": 1000,
+ "n": 1000,
+ "tier": "t0u"
+}

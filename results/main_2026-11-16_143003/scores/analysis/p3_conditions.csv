@@ -1,0 +1,3 @@
+condition,n_requests,n_requests_in_arm,seconds,seconds_scan_surviving_refs,seconds_records_and_content,seconds_other_arms_blobs,seconds_key_destruction,seconds_workload_redaction,seconds_ledger_tombstones,n_ledgers,ledgers_verify_ok,key_destroyed,readability_sampled,readability_ok,metadata_records_removed,unique_blob_bytes_deleted,other_arms_blobs_removed,other_arms_content_bytes_removed,erased_in_generation_arm
+user,436,436,121.887597,119.822896,1.243117,0.060111,0.000014,0.043118,0.718341,8,8,0,,,0,1362175,442,424580,0
+tenant,2000,2000,3.442862,0.000017,3.034451,0.000012,0.000154,0.000006,0.408222,8,8,1,50,0,0,0,0,0,0

@@ -1,0 +1,24 @@
+{
+ "arm": "main",
+ "binary": "lineage-file-linux-amd64",
+ "blob_mismatches": 0,
+ "blobs_compared": 1654,
+ "first_mismatch": null,
+ "mismatches": 0,
+ "note": "",
+ "records_compared": 4500,
+ "records_used": "reference (processor/reference.py)",
+ "shard": "003",
+ "status": "ok",
+ "tiers": [
+  "t0",
+  "t0u",
+  "t0u+v",
+  "t0u+p",
+  "t0u+t",
+  "t0u+vp",
+  "t0u+vpt",
+  "t1",
+  "t2"
+ ]
+}

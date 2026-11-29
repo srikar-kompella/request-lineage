@@ -1,0 +1,14 @@
+{
+ "arm": "main_real",
+ "blob_mismatches": 0,
+ "blobs_compared": 3331,
+ "first_mismatch": null,
+ "mismatches": 0,
+ "notes": [],
+ "records_compared": 9000,
+ "shards": 4,
+ "status": "ok",
+ "statuses": [
+  "ok"
+ ]
+}

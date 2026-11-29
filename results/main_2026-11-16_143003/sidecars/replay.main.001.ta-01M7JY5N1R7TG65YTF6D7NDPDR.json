@@ -1,0 +1,100 @@
+{
+ "arm": "main",
+ "attempt": 1,
+ "container_engines": [
+  {
+   "job": "replay.main.001",
+   "key": [
+    [
+     "qwen2.5-1.5b"
+    ],
+    true,
+    false,
+    []
+   ]
+  }
+ ],
+ "engine_config": {
+  "batch_invariant": true,
+  "engines": [
+   {
+    "argv": [
+     "--revision",
+     "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+     "--served-model-name",
+     "m",
+     "--seed",
+     "0",
+     "--gpu-memory-utilization",
+     "0.9",
+     "--max-model-len",
+     "4096"
+    ],
+    "batch_invariant_actual": true,
+    "flags_dropped": [],
+    "gpu_memory_utilization": 0.9,
+    "healthy": true,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "port": 8000,
+    "prefix_caching_from_log": true,
+    "ran_as_specified": true,
+    "record_name": "engine.ta-01M7JY5N1R7TG65YTF6D7NDPDR.0",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "served_name": "m",
+    "start_seconds": 100.0
+   }
+  ],
+  "flags": {},
+  "gpu": {
+   "driver": "610.57.04",
+   "memory": "81559 MiB",
+   "name": "NVIDIA H100 80GB HBM3",
+   "raw": "NVIDIA H100 80GB HBM3, 610.57.04, 81559 MiB"
+  },
+  "help_read": true,
+  "lazy": false,
+  "vllm": "0.33.0"
+ },
+ "engine_mode": "vllm",
+ "function_gpu": "H100",
+ "job": "replay.main.001",
+ "kind": "replay",
+ "python": "3.11.12",
+ "reset": false,
+ "result": {
+  "engine": {
+   "batch_invariant": true,
+   "batch_invariant_requested": true,
+   "engine": "router",
+   "engine_records": [
+    "engine.ta-01M7JY5N1R7TG65YTF6D7NDPDR.0"
+   ],
+   "flags": {},
+   "prefix_caching_from_log": [
+    true
+   ],
+   "ran_as_specified": true,
+   "routes": {
+    "Qwen/Qwen2.5-1.5B-Instruct@989aa7980e4cf806f80c7fef2b1adb7bc71aa306": {
+     "base_url": "http://127.0.0.1:8000",
+     "engine": "http",
+     "served_name": "m"
+    }
+   }
+  },
+  "n_new": 500,
+  "n_requests": 500,
+  "status": "ok",
+  "task_id": "ta-01M7JY5N1R7TG65YTF6D7NDPDR",
+  "task_ids": [
+   "ta-01M7JY5N1R7TG65YTF6D7NDPDR"
+  ]
+ },
+ "shards": [
+  "001"
+ ],
+ "status": "ok",
+ "t_end": 1794858469.249388,
+ "t_start": 1794858213.065994,
+ "task_id": "ta-01M7JY5N1R7TG65YTF6D7NDPDR"
+}

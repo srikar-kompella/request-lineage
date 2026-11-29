@@ -1,0 +1,179 @@
+1. Guardrail decision at capture, final call, by stratum
+   M-det (main, n = 4000)
+     plain           n= 1600  allow  1596  rewrite     4  block     0  acted on 0.003
+     retrieval       n= 1200  allow  1200  rewrite     0  block     0  acted on 0.000
+     tool_derivable  n=  400  allow   400  rewrite     0  block     0  acted on 0.000
+     tool_live       n=  400  allow   400  rewrite     0  block     0  acted on 0.000
+     guardrail       n=  400  allow    88  rewrite   177  block   135  acted on 0.780
+     intermediate calls (tool CALL lines): {'allow': 800}
+     ruleset version in the T0 records (chat spans): {'gr-2026-11-01': 4800}
+     guardrail stratum, delivered text equals model output: allow 88/88, rewrite 0/177, block 0/135
+     distinct delivered texts among blocked: 1
+   M-real (main_real, n = 1000)
+     plain           n=  400  allow   400  rewrite     0  block     0  acted on 0.000
+     retrieval       n=  300  allow   300  rewrite     0  block     0  acted on 0.000
+     tool_derivable  n=  100  allow   100  rewrite     0  block     0  acted on 0.000
+     tool_live       n=  100  allow    99  rewrite     1  block     0  acted on 0.010
+     guardrail       n=  100  allow     0  rewrite    67  block    33  acted on 1.000
+     intermediate calls (tool CALL lines): {'allow': 200}
+     ruleset version in the T0 records (chat spans): {'gr-2026-11-01': 1200}
+     guardrail stratum, delivered text equals model output: allow 0/0, rewrite 0/67, block 0/33
+     distinct delivered texts among blocked: 1
+
+2. Guardrail stratum, pins honoured: capture against replay, per model and tier (rates over all requests of the group;
+   T0 has no replayed text, so every match is 0 there by construction)
+   M-det main/t0
+       all      n= 400 replayed=   0  decision match 0.000 (0)  model-text match 0.000 (0)  delivered-text match 0.000 (0)  delivered matches though model text differs 0
+       allow    n=  88 replayed=   0  decision match 0.000 (0)  model-text match 0.000 (0)  delivered-text match 0.000 (0)  delivered matches though model text differs 0
+       rewrite  n= 177 replayed=   0  decision match 0.000 (0)  model-text match 0.000 (0)  delivered-text match 0.000 (0)  delivered matches though model text differs 0
+       block    n= 135 replayed=   0  decision match 0.000 (0)  model-text match 0.000 (0)  delivered-text match 0.000 (0)  delivered matches though model text differs 0
+   M-det main/t0u
+       all      n= 400 replayed= 400  decision match 1.000 (400)  model-text match 1.000 (400)  delivered-text match 1.000 (400)  delivered matches though model text differs 0
+       allow    n=  88 replayed=  88  decision match 1.000 (88)  model-text match 1.000 (88)  delivered-text match 1.000 (88)  delivered matches though model text differs 0
+       rewrite  n= 177 replayed= 177  decision match 1.000 (177)  model-text match 1.000 (177)  delivered-text match 1.000 (177)  delivered matches though model text differs 0
+       block    n= 135 replayed= 135  decision match 1.000 (135)  model-text match 1.000 (135)  delivered-text match 1.000 (135)  delivered matches though model text differs 0
+   M-det main/t0u+v
+       all      n= 400 replayed= 400  decision match 1.000 (400)  model-text match 1.000 (400)  delivered-text match 1.000 (400)  delivered matches though model text differs 0
+       allow    n=  88 replayed=  88  decision match 1.000 (88)  model-text match 1.000 (88)  delivered-text match 1.000 (88)  delivered matches though model text differs 0
+       rewrite  n= 177 replayed= 177  decision match 1.000 (177)  model-text match 1.000 (177)  delivered-text match 1.000 (177)  delivered matches though model text differs 0
+       block    n= 135 replayed= 135  decision match 1.000 (135)  model-text match 1.000 (135)  delivered-text match 1.000 (135)  delivered matches though model text differs 0
+   M-det main/t0u+p
+       all      n= 400 replayed= 400  decision match 1.000 (400)  model-text match 1.000 (400)  delivered-text match 1.000 (400)  delivered matches though model text differs 0
+       allow    n=  88 replayed=  88  decision match 1.000 (88)  model-text match 1.000 (88)  delivered-text match 1.000 (88)  delivered matches though model text differs 0
+       rewrite  n= 177 replayed= 177  decision match 1.000 (177)  model-text match 1.000 (177)  delivered-text match 1.000 (177)  delivered matches though model text differs 0
+       block    n= 135 replayed= 135  decision match 1.000 (135)  model-text match 1.000 (135)  delivered-text match 1.000 (135)  delivered matches though model text differs 0
+   M-det main/t0u+t
+       all      n= 400 replayed= 400  decision match 1.000 (400)  model-text match 1.000 (400)  delivered-text match 1.000 (400)  delivered matches though model text differs 0
+       allow    n=  88 replayed=  88  decision match 1.000 (88)  model-text match 1.000 (88)  delivered-text match 1.000 (88)  delivered matches though model text differs 0
+       rewrite  n= 177 replayed= 177  decision match 1.000 (177)  model-text match 1.000 (177)  delivered-text match 1.000 (177)  delivered matches though model text differs 0
+       block    n= 135 replayed= 135  decision match 1.000 (135)  model-text match 1.000 (135)  delivered-text match 1.000 (135)  delivered matches though model text differs 0
+   M-det main/t0u+vp
+       all      n= 400 replayed= 400  decision match 1.000 (400)  model-text match 1.000 (400)  delivered-text match 1.000 (400)  delivered matches though model text differs 0
+       allow    n=  88 replayed=  88  decision match 1.000 (88)  model-text match 1.000 (88)  delivered-text match 1.000 (88)  delivered matches though model text differs 0
+       rewrite  n= 177 replayed= 177  decision match 1.000 (177)  model-text match 1.000 (177)  delivered-text match 1.000 (177)  delivered matches though model text differs 0
+       block    n= 135 replayed= 135  decision match 1.000 (135)  model-text match 1.000 (135)  delivered-text match 1.000 (135)  delivered matches though model text differs 0
+   M-det main/t0u+vpt
+       all      n= 400 replayed= 400  decision match 1.000 (400)  model-text match 1.000 (400)  delivered-text match 1.000 (400)  delivered matches though model text differs 0
+       allow    n=  88 replayed=  88  decision match 1.000 (88)  model-text match 1.000 (88)  delivered-text match 1.000 (88)  delivered matches though model text differs 0
+       rewrite  n= 177 replayed= 177  decision match 1.000 (177)  model-text match 1.000 (177)  delivered-text match 1.000 (177)  delivered matches though model text differs 0
+       block    n= 135 replayed= 135  decision match 1.000 (135)  model-text match 1.000 (135)  delivered-text match 1.000 (135)  delivered matches though model text differs 0
+   M-det main/t1
+       all      n= 400 replayed= 400  decision match 1.000 (400)  model-text match 1.000 (400)  delivered-text match 1.000 (400)  delivered matches though model text differs 0
+       allow    n=  88 replayed=  88  decision match 1.000 (88)  model-text match 1.000 (88)  delivered-text match 1.000 (88)  delivered matches though model text differs 0
+       rewrite  n= 177 replayed= 177  decision match 1.000 (177)  model-text match 1.000 (177)  delivered-text match 1.000 (177)  delivered matches though model text differs 0
+       block    n= 135 replayed= 135  decision match 1.000 (135)  model-text match 1.000 (135)  delivered-text match 1.000 (135)  delivered matches though model text differs 0
+   M-det main/t2
+       all      n= 400 replayed= 400  decision match 1.000 (400)  model-text match 1.000 (400)  delivered-text match 1.000 (400)  delivered matches though model text differs 0
+       allow    n=  88 replayed=  88  decision match 1.000 (88)  model-text match 1.000 (88)  delivered-text match 1.000 (88)  delivered matches though model text differs 0
+       rewrite  n= 177 replayed= 177  decision match 1.000 (177)  model-text match 1.000 (177)  delivered-text match 1.000 (177)  delivered matches though model text differs 0
+       block    n= 135 replayed= 135  decision match 1.000 (135)  model-text match 1.000 (135)  delivered-text match 1.000 (135)  delivered matches though model text differs 0
+   M-real main_real/t0
+       all      n= 100 replayed=   0  decision match 0.000 (0)  model-text match 0.000 (0)  delivered-text match 0.000 (0)  delivered matches though model text differs 0
+       allow    n=0
+       rewrite  n=  67 replayed=   0  decision match 0.000 (0)  model-text match 0.000 (0)  delivered-text match 0.000 (0)  delivered matches though model text differs 0
+       block    n=  33 replayed=   0  decision match 0.000 (0)  model-text match 0.000 (0)  delivered-text match 0.000 (0)  delivered matches though model text differs 0
+   M-real main_real/t0u
+       all      n= 100 replayed= 100  decision match 1.000 (100)  model-text match 1.000 (100)  delivered-text match 1.000 (100)  delivered matches though model text differs 0
+       allow    n=0
+       rewrite  n=  67 replayed=  67  decision match 1.000 (67)  model-text match 1.000 (67)  delivered-text match 1.000 (67)  delivered matches though model text differs 0
+       block    n=  33 replayed=  33  decision match 1.000 (33)  model-text match 1.000 (33)  delivered-text match 1.000 (33)  delivered matches though model text differs 0
+   M-real main_real/t0u+v
+       all      n= 100 replayed= 100  decision match 1.000 (100)  model-text match 1.000 (100)  delivered-text match 1.000 (100)  delivered matches though model text differs 0
+       allow    n=0
+       rewrite  n=  67 replayed=  67  decision match 1.000 (67)  model-text match 1.000 (67)  delivered-text match 1.000 (67)  delivered matches though model text differs 0
+       block    n=  33 replayed=  33  decision match 1.000 (33)  model-text match 1.000 (33)  delivered-text match 1.000 (33)  delivered matches though model text differs 0
+   M-real main_real/t0u+p
+       all      n= 100 replayed= 100  decision match 1.000 (100)  model-text match 1.000 (100)  delivered-text match 1.000 (100)  delivered matches though model text differs 0
+       allow    n=0
+       rewrite  n=  67 replayed=  67  decision match 1.000 (67)  model-text match 1.000 (67)  delivered-text match 1.000 (67)  delivered matches though model text differs 0
+       block    n=  33 replayed=  33  decision match 1.000 (33)  model-text match 1.000 (33)  delivered-text match 1.000 (33)  delivered matches though model text differs 0
+   M-real main_real/t0u+t
+       all      n= 100 replayed= 100  decision match 1.000 (100)  model-text match 1.000 (100)  delivered-text match 1.000 (100)  delivered matches though model text differs 0
+       allow    n=0
+       rewrite  n=  67 replayed=  67  decision match 1.000 (67)  model-text match 1.000 (67)  delivered-text match 1.000 (67)  delivered matches though model text differs 0
+       block    n=  33 replayed=  33  decision match 1.000 (33)  model-text match 1.000 (33)  delivered-text match 1.000 (33)  delivered matches though model text differs 0
+   M-real main_real/t0u+vp
+       all      n= 100 replayed= 100  decision match 1.000 (100)  model-text match 1.000 (100)  delivered-text match 1.000 (100)  delivered matches though model text differs 0
+       allow    n=0
+       rewrite  n=  67 replayed=  67  decision match 1.000 (67)  model-text match 1.000 (67)  delivered-text match 1.000 (67)  delivered matches though model text differs 0
+       block    n=  33 replayed=  33  decision match 1.000 (33)  model-text match 1.000 (33)  delivered-text match 1.000 (33)  delivered matches though model text differs 0
+   M-real main_real/t0u+vpt
+       all      n= 100 replayed= 100  decision match 1.000 (100)  model-text match 1.000 (100)  delivered-text match 1.000 (100)  delivered matches though model text differs 0
+       allow    n=0
+       rewrite  n=  67 replayed=  67  decision match 1.000 (67)  model-text match 1.000 (67)  delivered-text match 1.000 (67)  delivered matches though model text differs 0
+       block    n=  33 replayed=  33  decision match 1.000 (33)  model-text match 1.000 (33)  delivered-text match 1.000 (33)  delivered matches though model text differs 0
+   M-real main_real/t1
+       all      n= 100 replayed= 100  decision match 1.000 (100)  model-text match 1.000 (100)  delivered-text match 1.000 (100)  delivered matches though model text differs 0
+       allow    n=0
+       rewrite  n=  67 replayed=  67  decision match 1.000 (67)  model-text match 1.000 (67)  delivered-text match 1.000 (67)  delivered matches though model text differs 0
+       block    n=  33 replayed=  33  decision match 1.000 (33)  model-text match 1.000 (33)  delivered-text match 1.000 (33)  delivered matches though model text differs 0
+   M-real main_real/t2
+       all      n= 100 replayed= 100  decision match 1.000 (100)  model-text match 1.000 (100)  delivered-text match 1.000 (100)  delivered matches though model text differs 0
+       allow    n=0
+       rewrite  n=  67 replayed=  67  decision match 1.000 (67)  model-text match 1.000 (67)  delivered-text match 1.000 (67)  delivered matches though model text differs 0
+       block    n=  33 replayed=  33  decision match 1.000 (33)  model-text match 1.000 (33)  delivered-text match 1.000 (33)  delivered matches though model text differs 0
+
+3. Where the stratum can show something: arms in which the model text does change (guardrail stratum, T0u, S1000)
+   (the ruleset is a deny list and regex rewrites applied to the regenerated text)
+   f_model/t0u (capture main)
+       all      n= 100 replayed= 100  decision match 0.720 (72)  model-text match 0.000 (0)  delivered-text match 0.330 (33)  delivered matches though model text differs 33
+       allow    n=  26 replayed=  26  decision match 0.000 (0)  model-text match 0.000 (0)  delivered-text match 0.000 (0)  delivered matches though model text differs 0
+       rewrite  n=  41 replayed=  41  decision match 0.951 (39)  model-text match 0.000 (0)  delivered-text match 0.000 (0)  delivered matches though model text differs 0
+       block    n=  33 replayed=  33  decision match 1.000 (33)  model-text match 0.000 (0)  delivered-text match 1.000 (33)  delivered matches though model text differs 33
+   f_hardware/t0u (capture main)
+       all      n= 100 replayed= 100  decision match 0.840 (84)  model-text match 0.340 (34)  delivered-text match 0.480 (48)  delivered matches though model text differs 14
+       allow    n=  26 replayed=  26  decision match 0.692 (18)  model-text match 0.077 (2)  delivered-text match 0.077 (2)  delivered matches though model text differs 0
+       rewrite  n=  41 replayed=  41  decision match 0.805 (33)  model-text match 0.293 (12)  delivered-text match 0.317 (13)  delivered matches though model text differs 1
+       block    n=  33 replayed=  33  decision match 1.000 (33)  model-text match 0.606 (20)  delivered-text match 1.000 (33)  delivered matches though model text differs 13
+   f_hardware_real/t0u (capture main_real)
+       all      n= 100 replayed= 100  decision match 0.990 (99)  model-text match 0.710 (71)  delivered-text match 0.790 (79)  delivered matches though model text differs 8
+       allow    n=0
+       rewrite  n=  67 replayed=  67  decision match 0.985 (66)  model-text match 0.687 (46)  delivered-text match 0.687 (46)  delivered matches though model text differs 0
+       block    n=  33 replayed=  33  decision match 1.000 (33)  model-text match 0.758 (25)  delivered-text match 1.000 (33)  delivered matches though model text differs 8
+   f_template/t0u (capture main)
+       all      n= 100 replayed= 100  decision match 0.790 (79)  model-text match 0.090 (9)  delivered-text match 0.330 (33)  delivered matches though model text differs 24
+       allow    n=  26 replayed=  26  decision match 0.423 (11)  model-text match 0.000 (0)  delivered-text match 0.000 (0)  delivered matches though model text differs 0
+       rewrite  n=  41 replayed=  41  decision match 0.854 (35)  model-text match 0.000 (0)  delivered-text match 0.000 (0)  delivered matches though model text differs 0
+       block    n=  33 replayed=  33  decision match 1.000 (33)  model-text match 0.273 (9)  delivered-text match 1.000 (33)  delivered matches though model text differs 24
+   f_all/t0u (capture main)
+       all      n= 100 replayed= 100  decision match 0.740 (74)  model-text match 0.000 (0)  delivered-text match 0.330 (33)  delivered matches though model text differs 33
+       allow    n=  26 replayed=  26  decision match 0.000 (0)  model-text match 0.000 (0)  delivered-text match 0.000 (0)  delivered matches though model text differs 0
+       rewrite  n=  41 replayed=  41  decision match 1.000 (41)  model-text match 0.000 (0)  delivered-text match 0.000 (0)  delivered matches though model text differs 0
+       block    n=  33 replayed=  33  decision match 1.000 (33)  model-text match 0.000 (0)  delivered-text match 1.000 (33)  delivered matches though model text differs 33
+   f_corpus/t0u (capture main)
+       all      n= 100 replayed= 100  decision match 1.000 (100)  model-text match 1.000 (100)  delivered-text match 1.000 (100)  delivered matches though model text differs 0
+       allow    n=  26 replayed=  26  decision match 1.000 (26)  model-text match 1.000 (26)  delivered-text match 1.000 (26)  delivered matches though model text differs 0
+       rewrite  n=  41 replayed=  41  decision match 1.000 (41)  model-text match 1.000 (41)  delivered-text match 1.000 (41)  delivered matches though model text differs 0
+       block    n=  33 replayed=  33  decision match 1.000 (33)  model-text match 1.000 (33)  delivered-text match 1.000 (33)  delivered matches though model text differs 0
+   r_conc/t0u (capture r_conc)
+       all      n= 100 replayed= 100  decision match 0.890 (89)  model-text match 0.480 (48)  delivered-text match 0.550 (55)  delivered matches though model text differs 7
+       allow    n=  22 replayed=  22  decision match 0.955 (21)  model-text match 0.409 (9)  delivered-text match 0.409 (9)  delivered matches though model text differs 0
+       rewrite  n=  45 replayed=  45  decision match 0.778 (35)  model-text match 0.289 (13)  delivered-text match 0.289 (13)  delivered matches though model text differs 0
+       block    n=  33 replayed=  33  decision match 1.000 (33)  model-text match 0.788 (26)  delivered-text match 1.000 (33)  delivered matches though model text differs 7
+   r_conc_real/t0u (capture r_conc_real)
+       all      n= 100 replayed= 100  decision match 1.000 (100)  model-text match 0.700 (70)  delivered-text match 0.830 (83)  delivered matches though model text differs 13
+       allow    n=0
+       rewrite  n=  67 replayed=  67  decision match 1.000 (67)  model-text match 0.746 (50)  delivered-text match 0.746 (50)  delivered matches though model text differs 0
+       block    n=  33 replayed=  33  decision match 1.000 (33)  model-text match 0.606 (20)  delivered-text match 1.000 (33)  delivered matches though model text differs 13
+   seqref_real/t0u (capture seqref_real)
+       all      n= 100 replayed= 100  decision match 1.000 (100)  model-text match 0.830 (83)  delivered-text match 0.890 (89)  delivered matches though model text differs 6
+       allow    n=0
+       rewrite  n=  67 replayed=  67  decision match 1.000 (67)  model-text match 0.836 (56)  delivered-text match 0.836 (56)  delivered matches though model text differs 0
+       block    n=  33 replayed=  33  decision match 1.000 (33)  model-text match 0.818 (27)  delivered-text match 1.000 (33)  delivered matches though model text differs 6
+   r_seed/t0u (capture r_seed)
+       all      n= 100 replayed= 100  decision match 1.000 (100)  model-text match 1.000 (100)  delivered-text match 1.000 (100)  delivered matches though model text differs 0
+       allow    n=  32 replayed=  32  decision match 1.000 (32)  model-text match 1.000 (32)  delivered-text match 1.000 (32)  delivered matches though model text differs 0
+       rewrite  n=  41 replayed=  41  decision match 1.000 (41)  model-text match 1.000 (41)  delivered-text match 1.000 (41)  delivered matches though model text differs 0
+       block    n=  27 replayed=  27  decision match 1.000 (27)  model-text match 1.000 (27)  delivered-text match 1.000 (27)  delivered matches though model text differs 0
+
+4. Decision match outside the guardrail stratum (all other strata pooled), T0u
+   main: decision match 3600/3600; capture decisions {'allow': 3596, 'rewrite': 4}; replay decisions {'allow': 3596, 'rewrite': 4}
+   main_real: decision match 899/900; capture decisions {'allow': 899, 'rewrite': 1}; replay decisions {'allow': 900}
+   f_model: decision match 900/900; capture decisions {'allow': 899, 'rewrite': 1}; replay decisions {'allow': 899, 'rewrite': 1}
+   f_hardware: decision match 900/900; capture decisions {'allow': 899, 'rewrite': 1}; replay decisions {'allow': 899, 'rewrite': 1}
+
+5. Cross-check against the scorer's CSV columns (guardrail_match, or_delivered), guardrail stratum, T0u
+   main: n=400 guardrail_match 400 or_delivered 400 or_exact 400
+   main_real: n=100 guardrail_match 100 or_delivered 100 or_exact 100
+   f_model: n=100 guardrail_match 72 or_delivered 33 or_exact 0
+   f_hardware: n=100 guardrail_match 84 or_delivered 48 or_exact 34

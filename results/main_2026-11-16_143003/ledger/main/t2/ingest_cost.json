@@ -1,0 +1,21 @@
+{
+ "arm": "main",
+ "commitment_bytes": 32,
+ "merkle_every": 1000,
+ "n_appends": 4000,
+ "t_end": 1794858100.827401,
+ "t_start": 1794858096.145444,
+ "tenants": {
+  "A": {
+   "db_bytes": 10735616,
+   "records": 2000,
+   "witness_bytes": 391
+  },
+  "B": {
+   "db_bytes": 10870784,
+   "records": 2000,
+   "witness_bytes": 391
+  }
+ },
+ "tier": "t2"
+}

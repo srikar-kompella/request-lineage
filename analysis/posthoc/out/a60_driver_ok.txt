@@ -1,0 +1,19 @@
+driver_done.json: {'ok': 137, 'done': 138, 'total': 138, 'failed': {}, 'blocked': [], 'pending': [], 'halted': None, 'status': 'complete'}
+journal events: {'run_start': 1, 'stage_start': 6, 'job_submit': 138, 'stage_end': 6, 'job_ok': 138, 'run_end': 1}
+job_submit 138 (distinct 138); job_ok 138 (distinct 138); attempts > 1: 0; job_failed/job_retry/job_refused/job_blocked: 0/0/0/0
+done markers: 138; status values: {'ok': 138}
+jobs with job_ok before the first stage_start other than prepare (journal line 6): ['prepare']
+plan.json jobs: 138; first job: prepare; plan.json 'estimated': False
+orchestrate.py:202: done = {jid for jid in by_id if state.is_done(jid)}
+orchestrate.py:216: n_ok = 0
+orchestrate.py:312: n_ok += 1
+orchestrate.py:352: return {"ok": n_ok, "done": len(done), "total": len(by_id), "failed": failed, "blocked": sorted(blocked),
+orchestrate.py:430: first = run_jobs([plan.job("prepare")], executor, state, ctx_base, **kw)
+orchestrate.py:431: if first["done"] < 1:
+orchestrate.py:434: plan = plan.resolve(executor.shard_lists())
+orchestrate.py:436: out = run_jobs(plan.jobs, executor, state, ctx_base, **kw)
+orchestrate.py:437: except KillRun:
+Reading: orchestrate() first runs the prepare job alone (run_jobs([plan.job('prepare')]), ok = 1 in that call), rebuilds the plan
+from the shards prepare wrote, then calls run_jobs() on all 138 jobs. In that second call prepare is already marked done,
+so it starts inside `done` and is never counted by n_ok, which only counts jobs completed in that call. The summary written
+to driver_done.json is the second call's: done = 138, ok = 137. The job is `prepare`. No job failed, retried or was refused.

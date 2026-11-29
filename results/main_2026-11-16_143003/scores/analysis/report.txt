@@ -1,0 +1,224 @@
+ARTICLE 3 LINEAGE ANALYSIS (pre-registered rules P0 to P6, PREREGISTRATION.md section 4, amendments A1 to A12)
+run: main_2026-11-16_143003   embedder: BAAI/bge-base-en-v1.5@a5beb1e3e68b9ab74eb54cfd186867f64f240e1a
+
+== P0 engine consistency (gate, applied first)
+Rule: 'If `c_det` < 0.99 the determinism setup is wrong: every M-det result of that run is void [...] If `c_real` < 0.90, M-real is reported on OR-sem only and the abstract says so.'
+P0 gate passed: c_det = 1.000 (k = 1500 of n = 1500 pair comparisons; pooled, no interval: A10 D5) >= 0.99 (mean pairwise exact match over the A1-B1, A1-C1 and B1-C1 pairs). The paper may interpret M-det results; every exact-match claim on M-det is bounded by c_det = 1.000.
+c_real = 1.000 (k = 1500 of n = 1500 pair comparisons; pooled, no interval: A10 D5) >= 0.9: M-real is reported on OR-exact and OR-sem; every exact-match claim on M-real is bounded by c_real = 1.000.
+P0 measures the first model call of each request (A8 (6)); for two-call (tool) requests exact-match claims are bounded by c per call, not by c for the whole request (A10 D5).
+  p0_det: c = 1.000 (k = 1500 of n = 1500 pair comparisons; pooled, no interval: A10 D5); per container pair, each with its own interval: a1_b1 1.000 [0.992, 1.000; n=500], a1_c1 1.000 [0.992, 1.000; n=500], b1_c1 1.000 [0.992, 1.000; n=500]; within container A: c_within = 1.000 (95% CI 0.997 to 1.000, n = 1500), a1_a2 1.000 [0.992, 1.000; n=500], a1_a3 1.000 [0.992, 1.000; n=500], a2_a3 1.000 [0.992, 1.000; n=500]
+  p0_real: c = 1.000 (k = 1500 of n = 1500 pair comparisons; pooled, no interval: A10 D5); per container pair, each with its own interval: a1_b1 1.000 [0.992, 1.000; n=500], a1_c1 1.000 [0.992, 1.000; n=500], b1_c1 1.000 [0.992, 1.000; n=500]; within container A: c_within = 1.000 (95% CI 0.997 to 1.000, n = 1500), a1_a2 1.000 [0.992, 1.000; n=500], a1_a3 1.000 [0.992, 1.000; n=500], a2_a3 1.000 [0.992, 1.000; n=500]
+  p0_real by container group: a1_b1@g1 1.000 [0.985, 1.000; n=250], a1_c1@g1 1.000 [0.985, 1.000; n=250], b1_c1@g1 1.000 [0.985, 1.000; n=250], a1_b1@g2 1.000 [0.985, 1.000; n=250], a1_c1@g2 1.000 [0.985, 1.000; n=250], b1_c1@g2 1.000 [0.985, 1.000; n=250]
+
+== P1 reconstruction (M-det, main arm)
+Rule: 'The claim "identifiers and versions plus the user's turn reconstruct the output" is made for a stratum only if its OR-exact on T0u is at least 0.9 x `c_det`.' Ladder: 'its minimal content is the first rung at which OR-exact reaches 0.9 x `c_det`. [Amendment A10, D3: minimal content is not cumulative; it is the tested tier with the smallest mean stored bytes (record plus encrypted content) whose OR-exact reaches 0.9 x c_det, and the headline is the union of the minimal element sets.]'
+P1 [plain]: the claim holds. OR-exact on T0u = 1.000 (95% CI 0.998 to 1.000, n = 1600) >= 0.9 x c_det = 0.900. The paper may state that identifiers and versions plus the user's turn reconstruct the output for plain requests.
+P1 [retrieval]: the claim holds. OR-exact on T0u = 1.000 (95% CI 0.997 to 1.000, n = 1200) >= 0.9 x c_det = 0.900. The paper may state that identifiers and versions plus the user's turn reconstruct the output for retrieval requests.
+P1 [tool_derivable]: the claim holds. OR-exact on T0u = 1.000 (95% CI 0.990 to 1.000, n = 400) >= 0.9 x c_det = 0.900. Judged on the 400 of 400 requests that called a tool at capture (A11 D2). The paper may state that identifiers and versions plus the user's turn reconstruct the output for tool_derivable requests that called a tool.
+P1 [tool_derivable, no tool call at capture]: 0 requests; OR-exact on T0u = n/a. Reported on its own line; not part of the stratum's verdict (A11 D2).
+P1 [tool_live]: the claim fails. OR-exact on T0u = 0.338 (95% CI 0.293 to 0.385, n = 400) < 0.9 x c_det = 0.900. Judged on the 400 of 400 requests that called a tool at capture (A11 D2). The paper may not state that identifiers and versions plus the user's turn reconstruct the output for tool_live requests. It must name tool results as the element that had to be held as content: the minimal content is tier t0u+t (user_turn+tool_result), the tested tier with the smallest mean stored bytes (3037 per request in this stratum) whose OR-exact reaches the threshold (1.000 (95% CI 0.990 to 1.000, n = 400)).
+P1 [tool_live, no tool call at capture]: 0 requests; OR-exact on T0u = n/a. Reported on its own line; not part of the stratum's verdict (A11 D2).
+P1 [guardrail]: the claim holds. OR-exact on T0u = 1.000 (95% CI 0.990 to 1.000, n = 400) >= 0.9 x c_det = 0.900. The paper may state that identifiers and versions plus the user's turn reconstruct the output for guardrail requests.
+P1 headline: the union of the minimal sets is user_turn+tool_result (held exactly by tier t0u+t), 2076 bytes per request stored (record plus encrypted content) against 4253 for T2 (ratio 0.488, n = 4000).
+Rule: 'For single-call strata, OR-exact should equal PR x `c_det` within 2 points. If it does not, the paper does not present reconstruction as "lineage times engine consistency" and reports measured OR only.'
+P1 decomposition check passed on every single-call stratum (|OR-exact - PR x c_det| <= 0.02): the paper may present reconstruction as lineage times engine consistency for single-call strata. plain diff +0.000; retrieval diff +0.000; guardrail diff +0.000
+P1 T1 and T2 output reproduction, reported both ways (A10 D4): T1: c from P0 = 1.000, measured OR-exact of the t1 replay = 1.000 (n = 4000), difference +0.000; T2: c from P0 = 1.000, measured OR-exact of the t2 replay = 1.000 (n = 4000), difference +0.000.
+  tier t0: stratum / split: PR; OR-exact; OR-sem 0.80 / 0.90 / 0.95; edit sim; capped share (tool splits in the CSV)
+    all                                    PR 0.000 [0.000, 0.001; n=4000]; OR-exact 0.000 [0.000, 0.001; n=4000]; OR-sem 0.000 [0.000, 0.001; n=4000] / 0.000 [0.000, 0.001; n=4000] / 0.000 [0.000, 0.001; n=4000]; edit n/a; capped 0.232 [0.219, 0.246; n=4000]
+    plain                                  PR 0.000 [0.000, 0.002; n=1600]; OR-exact 0.000 [0.000, 0.002; n=1600]; OR-sem 0.000 [0.000, 0.002; n=1600] / 0.000 [0.000, 0.002; n=1600] / 0.000 [0.000, 0.002; n=1600]; edit n/a; capped 0.568 [0.543, 0.592; n=1600]
+    retrieval                              PR 0.000 [0.000, 0.003; n=1200]; OR-exact 0.000 [0.000, 0.003; n=1200]; OR-sem 0.000 [0.000, 0.003; n=1200] / 0.000 [0.000, 0.003; n=1200] / 0.000 [0.000, 0.003; n=1200]; edit n/a; capped 0.018 [0.011, 0.027; n=1200]
+    tool_derivable                         PR 0.000 [0.000, 0.010; n=400]; OR-exact 0.000 [0.000, 0.010; n=400]; OR-sem 0.000 [0.000, 0.010; n=400] / 0.000 [0.000, 0.010; n=400] / 0.000 [0.000, 0.010; n=400]; edit n/a; capped 0.000 [0.000, 0.010; n=400]
+    tool_live                              PR 0.000 [0.000, 0.010; n=400]; OR-exact 0.000 [0.000, 0.010; n=400]; OR-sem 0.000 [0.000, 0.010; n=400] / 0.000 [0.000, 0.010; n=400] / 0.000 [0.000, 0.010; n=400]; edit n/a; capped 0.000 [0.000, 0.010; n=400]
+    guardrail                              PR 0.000 [0.000, 0.010; n=400]; OR-exact 0.000 [0.000, 0.010; n=400]; OR-sem 0.000 [0.000, 0.010; n=400] / 0.000 [0.000, 0.010; n=400] / 0.000 [0.000, 0.010; n=400]; edit n/a; capped 0.000 [0.000, 0.010; n=400]
+  tier t0u: stratum / split: PR; OR-exact; OR-sem 0.80 / 0.90 / 0.95; edit sim; capped share
+    all                                    PR 0.934 [0.926, 0.941; n=4000]; OR-exact 0.934 [0.926, 0.941; n=4000]; OR-sem 0.998 [0.995, 0.999; n=4000] / 0.979 [0.974, 0.983; n=4000] / 0.961 [0.954, 0.966; n=4000]; edit 0.989; capped 0.232 [0.219, 0.246; n=4000]
+    plain                                  PR 1.000 [0.998, 1.000; n=1600]; OR-exact 1.000 [0.998, 1.000; n=1600]; OR-sem 1.000 [0.998, 1.000; n=1600] / 1.000 [0.998, 1.000; n=1600] / 1.000 [0.998, 1.000; n=1600]; edit 1.000; capped 0.568 [0.543, 0.592; n=1600]
+    retrieval                              PR 1.000 [0.997, 1.000; n=1200]; OR-exact 1.000 [0.997, 1.000; n=1200]; OR-sem 1.000 [0.997, 1.000; n=1200] / 1.000 [0.997, 1.000; n=1200] / 1.000 [0.997, 1.000; n=1200]; edit 1.000; capped 0.018 [0.011, 0.027; n=1200]
+    tool_derivable                         PR 1.000 [0.990, 1.000; n=400]; OR-exact 1.000 [0.990, 1.000; n=400]; OR-sem 1.000 [0.990, 1.000; n=400] / 1.000 [0.990, 1.000; n=400] / 1.000 [0.990, 1.000; n=400]; edit 1.000; capped 0.000 [0.000, 0.010; n=400]
+    tool_derivable [called=1]              PR 1.000 [0.990, 1.000; n=400]; OR-exact 1.000 [0.990, 1.000; n=400]; OR-sem 1.000 [0.990, 1.000; n=400] / 1.000 [0.990, 1.000; n=400] / 1.000 [0.990, 1.000; n=400]; edit 1.000; capped 0.000 [0.000, 0.010; n=400]
+    tool_derivable [tool_kind=calculator]  PR 1.000 [0.981, 1.000; n=200]; OR-exact 1.000 [0.981, 1.000; n=200]; OR-sem 1.000 [0.981, 1.000; n=200] / 1.000 [0.981, 1.000; n=200] / 1.000 [0.981, 1.000; n=200]; edit 1.000; capped 0.000 [0.000, 0.019; n=200]
+    tool_derivable [tool_kind=versioned_lookup] PR 1.000 [0.981, 1.000; n=200]; OR-exact 1.000 [0.981, 1.000; n=200]; OR-sem 1.000 [0.981, 1.000; n=200] / 1.000 [0.981, 1.000; n=200] / 1.000 [0.981, 1.000; n=200]; edit 1.000; capped 0.000 [0.000, 0.019; n=200]
+    tool_derivable [sub=calculator]        PR 1.000 [0.981, 1.000; n=200]; OR-exact 1.000 [0.981, 1.000; n=200]; OR-sem 1.000 [0.981, 1.000; n=200] / 1.000 [0.981, 1.000; n=200] / 1.000 [0.981, 1.000; n=200]; edit 1.000; capped 0.000 [0.000, 0.019; n=200]
+    tool_derivable [sub=catalog_lookup]    PR 1.000 [0.981, 1.000; n=200]; OR-exact 1.000 [0.981, 1.000; n=200]; OR-sem 1.000 [0.981, 1.000; n=200] / 1.000 [0.981, 1.000; n=200] / 1.000 [0.981, 1.000; n=200]; edit 1.000; capped 0.000 [0.000, 0.019; n=200]
+    tool_live                              PR 0.338 [0.293, 0.385; n=400]; OR-exact 0.338 [0.293, 0.385; n=400]; OR-sem 0.975 [0.955, 0.986; n=400] / 0.790 [0.747, 0.827; n=400] / 0.605 [0.556, 0.652; n=400]; edit 0.889; capped 0.000 [0.000, 0.010; n=400]
+    tool_live [called=1]                   PR 0.338 [0.293, 0.385; n=400]; OR-exact 0.338 [0.293, 0.385; n=400]; OR-sem 0.975 [0.955, 0.986; n=400] / 0.790 [0.747, 0.827; n=400] / 0.605 [0.556, 0.652; n=400]; edit 0.889; capped 0.000 [0.000, 0.010; n=400]
+    tool_live [tool_kind=clock]            PR 0.000 [0.000, 0.019; n=200]; OR-exact 0.000 [0.000, 0.019; n=200]; OR-sem 0.950 [0.910, 0.973; n=200] / 0.595 [0.526, 0.661; n=200] / 0.420 [0.354, 0.489; n=200]; edit 0.792; capped 0.000 [0.000, 0.019; n=200]
+    tool_live [tool_kind=live_lookup]      PR 0.675 [0.607, 0.736; n=200]; OR-exact 0.675 [0.607, 0.736; n=200]; OR-sem 1.000 [0.981, 1.000; n=200] / 0.985 [0.957, 0.995; n=200] / 0.790 [0.728, 0.841; n=200]; edit 0.986; capped 0.000 [0.000, 0.019; n=200]
+    tool_live [sub=clock]                  PR 0.000 [0.000, 0.019; n=200]; OR-exact 0.000 [0.000, 0.019; n=200]; OR-sem 0.950 [0.910, 0.973; n=200] / 0.595 [0.526, 0.661; n=200] / 0.420 [0.354, 0.489; n=200]; edit 0.792; capped 0.000 [0.000, 0.019; n=200]
+    tool_live [sub=stock_lookup]           PR 0.675 [0.607, 0.736; n=200]; OR-exact 0.675 [0.607, 0.736; n=200]; OR-sem 1.000 [0.981, 1.000; n=200] / 0.985 [0.957, 0.995; n=200] / 0.790 [0.728, 0.841; n=200]; edit 0.986; capped 0.000 [0.000, 0.019; n=200]
+    guardrail                              PR 1.000 [0.990, 1.000; n=400]; OR-exact 1.000 [0.990, 1.000; n=400]; OR-sem 1.000 [0.990, 1.000; n=400] / 1.000 [0.990, 1.000; n=400] / 1.000 [0.990, 1.000; n=400]; edit 1.000; capped 0.000 [0.000, 0.010; n=400]
+  T0: text replay is zero by construction (OR-exact 0.000); share of prompt words the record regenerates 0.751 (word-count based); decision-path completeness 1.000 (by construction).
+  Tested tiers, OR-exact by stratum (A10 D3): plain: t0u 1.000, t0u+v 1.000, t0u+p 1.000, t0u+t 1.000, t0u+vp 1.000, t0u+vpt 1.000, t1 1.000; retrieval: t0u 1.000, t0u+v 1.000, t0u+p 1.000, t0u+t 1.000, t0u+vp 1.000, t0u+vpt 1.000, t1 1.000; tool_derivable: t0u 1.000, t0u+v 1.000, t0u+p 1.000, t0u+t 1.000, t0u+vp 1.000, t0u+vpt 1.000, t1 1.000; tool_live: t0u 0.338, t0u+v 0.338, t0u+p 0.338, t0u+t 1.000, t0u+vp 0.338, t0u+vpt 1.000, t1 1.000; guardrail: t0u 1.000, t0u+v 1.000, t0u+p 1.000, t0u+t 1.000, t0u+vp 1.000, t0u+vpt 1.000, t1 1.000
+  T0u failure attribution (first differing element): tool_live tool_result 265/265
+
+== P2 cost
+Rule: '"The metadata tier is small enough to keep for the statutory period" is written only if T0's mean is at most 4 KB per request. Otherwise the measured figure is stated without the sentence. [Amendment A10, D1: 4 KB is 4,096 bytes, and both sizes of the T0 record, the canonical-JSON stored row and the OTLP-protobuf form from the Go processor, must have a mean of at most 4,096.]'
+P2: T0 per request: canonical JSON mean 1678.2 bytes (median 1524, p99 2532, n = 4000); OTLP protobuf mean 1797.0 bytes (median 1638, p99 2678, n = 4000); both means at most 4096 bytes (4 KB): the paper may write "The metadata tier is small enough to keep for the statutory period." Note: the OTLP-protobuf size is the record as the Go processor emits it (an ExportTraceServiceRequest), which includes trace and span ids, the instrumentation scope and service.name (A10 D7).
+  bytes per request (main; canonical JSON records plus encrypted content blobs): tier: stored mean / median / p99; per million requests
+    t0          1678.2 /    1524.5 /    2532.0; 1.678 GB per million
+    t0u         2022.0 /    2013.0 /    2843.0; 2.022 GB per million
+    t0u+v       2328.6 /    2277.0 /    3320.0; 2.329 GB per million
+    t0u+p       2594.4 /    2671.0 /    5411.0; 2.594 GB per million
+    t0u+t       2075.5 /    2015.0 /    3104.0; 2.076 GB per million
+    t0u+vp      2900.0 /    2934.0 /    5674.0; 2.900 GB per million
+    t0u+vpt     2952.5 /    2935.0 /    5675.0; 2.953 GB per million
+    t1          5455.8 /    4565.5 /    9991.0; 5.456 GB per million
+    t2          4252.9 /    3588.5 /    8848.0; 4.253 GB per million
+  record as OTLP protobuf (the OTLP-protobuf size is the record as the Go processor emits it (an ExportTraceServiceRequest), which includes trace and span ids, the instrumentation scope and service.name (A10 D7)): tier: mean / median / p99 (n)
+    t0          1797.0 /    1637.5 /    2678.0 (n = 4000)
+    t0u         2050.0 /    1890.5 /    2931.0 (n = 4000)
+    t0u+v       2325.6 /    2120.5 /    3389.0 (n = 4000)
+    t0u+p       2119.5 /    2005.0 /    2933.0 (n = 4000)
+    t0u+t       2097.6 /    1892.5 /    3161.0 (n = 4000)
+    t0u+vp      2394.1 /    2234.0 /    3390.0 (n = 4000)
+    t0u+vpt     2440.7 /    2235.0 /    3619.0 (n = 4000)
+    t1          3036.5 /    2693.0 /    4766.0 (n = 4000)
+    t2          4392.7 /    3720.0 /    8980.0 (n = 4000)
+  hash chain t0: 0.334 ms per append (wall time incl. SQLite insert, n = 4000), 32 bytes per commitment, one per 1000 records
+  hash chain t0u: 0.445 ms per append (wall time incl. SQLite insert, n = 4000), 32 bytes per commitment, one per 1000 records
+  hash chain t1: 0.965 ms per append (wall time incl. SQLite insert, n = 4000), 32 bytes per commitment, one per 1000 records
+  hash chain t2: 1.170 ms per append (wall time incl. SQLite insert, n = 4000), 32 bytes per commitment, one per 1000 records
+  retained artifact stores (bytes): corpus 363594639, guardrail 476, templates 6231, tools 12543
+  Go processor parity (main): ok; 36000 records compared, 0 mismatched; 13016 blobs compared, 0 mismatched.
+
+== P3 erasure
+Rule: 'Paired on request ids: PR and OR-exact of the surviving requests must be unchanged from their own pre-erasure values. [...] A failure is reported as a defect of the design.'
+P3: the check passed as designed. PR and OR-exact of every surviving request are unchanged from their own pre-erasure values (user: 10692 survivor rows checked on PR, 893 survivors replayed with generation, 0 changed or unpaired; tenant: 6000 survivor rows checked on PR, 490 survivors replayed with generation, 0 changed or unpaired). The paper may state that erasure leaves the surviving requests' reconstruction unchanged. The erased requests lose text replay under T0u (user: PR 0.000 on 436 erased requests; tenant: PR 0.000 on 2000 erased requests): this is by construction and is stated as the cost of erasure. Content left in clear inside T2 records after erasure: tenant 5184710 bytes. T2 is not erased by key destruction; the paper states this as a result.
+  user: 436 requests erased (436 in the main capture), 121.888 s to complete (from the scan for references survivors hold to the last ledger tombstone; excludes building the copy and the verification; scan surviving refs 119.823 s, records and content 1.243 s, other arms blobs 0.060 s, key destruction 0.000 s, workload redaction 0.043 s, ledger tombstones 0.718 s), ledgers verifying 8/8, key destroyed False, metadata records removed 0
+  tenant: 2000 requests erased (2000 in the main capture), 3.443 s to complete (from the scan for references survivors hold to the last ledger tombstone; excludes building the copy and the verification; scan surviving refs 0.000 s, records and content 3.034 s, other arms blobs 0.000 s, key destruction 0.000 s, workload redaction 0.000 s, ledger tombstones 0.408 s), ledgers verifying 8/8, key destroyed True, metadata records removed 0, content readable after key destruction 0/50 sampled
+  user generation survivors paired_pr_equal: 1.000 (95% CI 0.996 to 1.000, n = 893)
+  user generation survivors paired_or_equal: 1.000 (95% CI 0.996 to 1.000, n = 893)
+  tenant generation survivors paired_pr_equal: 1.000 (95% CI 0.992 to 1.000, n = 490)
+  tenant generation survivors paired_or_equal: 1.000 (95% CI 0.992 to 1.000, n = 490)
+  user erased requests, t0: PR 0.000 [0.000, 0.009; n=436], decision-path completeness 1.000
+  user erased requests, t0u: PR 0.000 [0.000, 0.009; n=436], decision-path completeness 1.000
+  user erased requests, t1: PR 0.000 [0.000, 0.009; n=436], decision-path completeness 1.000
+  tenant erased requests, t0: PR 0.000 [0.000, 0.002; n=2000], decision-path completeness 1.000
+  tenant erased requests, t0u: PR 0.000 [0.000, 0.002; n=2000], decision-path completeness 1.000
+  tenant erased requests, t1: PR 0.000 [0.000, 0.002; n=2000], decision-path completeness 1.000
+  free-text share of each tier's leaf bytes: t0 0.072, t0u 0.156, t0u+v 0.125, t0u+p 0.445, t0u+t 0.151, t0u+vp 0.386, t0u+vpt 0.379, t1 0.585, t2 0.771
+
+== P4 control split
+Rule: 'All figures reported for both partitions. No threshold.'
+P4 (no threshold; all figures reported for both partitions): G-keep: provider alone PR 1.000 [0.996, 1.000; n=1000], OR-exact 1.000 [0.996, 1.000; n=1000], OR-sem 1.000 [0.996, 1.000; n=1000]; deployer alone PR 0.000 [0.000, 0.004; n=1000], OR-exact 0.000 [0.000, 0.004; n=1000], OR-sem 0.000 [0.000, 0.004; n=1000]; joined PR 1.000 [0.996, 1.000; n=1000], OR-exact 1.000 [0.996, 1.000; n=1000], OR-sem 1.000 [0.996, 1.000; n=1000]. G-digest: provider alone PR 0.000 [0.000, 0.004; n=1000], OR-exact 0.000 [0.000, 0.004; n=1000], OR-sem 0.000 [0.000, 0.004; n=1000]; deployer alone PR 0.909 [0.890, 0.925; n=1000], OR-exact 0.022 [0.015, 0.033; n=1000], OR-sem 0.438 [0.408, 0.469; n=1000]; joined PR 0.933 [0.916, 0.947; n=1000], OR-exact 0.933 [0.916, 0.947; n=1000], OR-sem 0.985 [0.975, 0.991; n=1000]. Handoff record 494 bytes per request; content bytes per request held by each side: prov_gkeep 2044, prov_gdigest 0, dep_gkeep 0, dep_gdigest 119. Deployer-alone replay uses the floating replacement model.
+
+== P5 drift (pins floating)
+Rule: 'No threshold. The template and corpus edits are author-chosen and the arm is labelled illustrative of direction.'
+P5 f_model/t0u (no threshold; exact match near zero is expected; the informative figure is OR-sem): gap to pins honoured (main/t0u, n = 1000 paired): PR 0.909 [0.890, 0.925; n=1000] vs 0.933 [0.916, 0.947; n=1000] (gap -0.024), OR-exact 0.022 [0.015, 0.033; n=1000] vs 0.933 [0.916, 0.947; n=1000] (gap -0.911), OR-sem 0.438 [0.408, 0.469; n=1000] vs 0.985 [0.975, 0.991; n=1000] (gap -0.547).
+P5 f_corpus/t0u (no threshold; illustrative of direction (author-chosen edits)): gap to pins honoured (main/t0u, n = 1000 paired): PR 0.839 [0.815, 0.860; n=1000] vs 0.933 [0.916, 0.947; n=1000] (gap -0.094), OR-exact 0.871 [0.849, 0.890; n=1000] vs 0.933 [0.916, 0.947; n=1000] (gap -0.062), OR-sem 0.962 [0.948, 0.972; n=1000] vs 0.985 [0.975, 0.991; n=1000] (gap -0.023).
+P5 f_corpus/t0u@e05 (no threshold; illustrative of direction (author-chosen edits); PR only): gap to pins honoured (main/t0u, n = 1000 paired): PR 0.881 [0.859, 0.900; n=1000] vs 0.933 [0.916, 0.947; n=1000] (gap -0.052).
+P5 f_corpus/t0u@e20 (no threshold; illustrative of direction (author-chosen edits); PR only): gap to pins honoured (main/t0u, n = 1000 paired): PR 0.773 [0.746, 0.798; n=1000] vs 0.933 [0.916, 0.947; n=1000] (gap -0.160).
+P5 f_template/t0u (no threshold; illustrative of direction (author-chosen edits); PR of zero under F-template holds by construction (A8 (10))): gap to pins honoured (main/t0u, n = 1000 paired): PR 0.000 [0.000, 0.004; n=1000] vs 0.933 [0.916, 0.947; n=1000] (gap -0.933), OR-exact 0.183 [0.160, 0.208; n=1000] vs 0.933 [0.916, 0.947; n=1000] (gap -0.750), OR-sem 0.591 [0.560, 0.621; n=1000] vs 0.985 [0.975, 0.991; n=1000] (gap -0.394).
+P5 f_all/t0u (no threshold; illustrative of direction (author-chosen edits); PR of zero under F-template holds by construction (A8 (10))): gap to pins honoured (main/t0u, n = 1000 paired): PR 0.000 [0.000, 0.004; n=1000] vs 0.933 [0.916, 0.947; n=1000] (gap -0.933), OR-exact 0.030 [0.021, 0.043; n=1000] vs 0.933 [0.916, 0.947; n=1000] (gap -0.903), OR-sem 0.393 [0.363, 0.424; n=1000] vs 0.985 [0.975, 0.991; n=1000] (gap -0.592).
+P5 f_hardware/t0u (no threshold): gap to pins honoured (main/t0u, n = 1000 paired): PR 0.927 [0.909, 0.942; n=1000] vs 0.933 [0.916, 0.947; n=1000] (gap -0.006), OR-exact 0.454 [0.423, 0.485; n=1000] vs 0.933 [0.916, 0.947; n=1000] (gap -0.479), OR-sem 0.929 [0.911, 0.943; n=1000] vs 0.985 [0.975, 0.991; n=1000] (gap -0.056).
+P5 f_hardware_real/t0u (no threshold): gap to pins honoured (main_real/t0u, n = 1000 paired): PR 0.933 [0.916, 0.947; n=1000] vs 0.933 [0.916, 0.947; n=1000] (gap +0.000), OR-exact 0.495 [0.464, 0.526; n=1000] vs 0.933 [0.916, 0.947; n=1000] (gap -0.438), OR-sem 0.953 [0.938, 0.964; n=1000] vs 0.985 [0.975, 0.991; n=1000] (gap -0.032).
+
+== P5b realism arms
+Rule: 'If R-conc's OR-exact is below 0.9 x `c_det`, the paper states that exact replay of production traffic needs the batching condition recorded or controlled, and the abstract's exact-match figure is scoped to sequential capture. [Amendment A10, D2: each model's R-conc is judged against 0.9 x that model's own c (c_det for M-det, c_real for M-real); the scope sentence reads "one-at-a-time or batch-invariant capture". Amendment A11, D5: evaluated on T1 rows; the failure is attributed to batching only if the one-at-a-time reference of the same model reaches 0.9 x c on T1; if the reference is itself below it, the report states that default mode did not reproduce across containers even one request at a time, that exact replay was obtained only in batch-invariant mode, and that the failure is not attributed to batching. Amendment A12, D1: batching is named only if every one-at-a-time control of the same model reaches 0.9 x c on T1: the reference, the order control (first-call outputs of the reference's capture against the R-conc one-at-a-time replay, equal prompts) and, for M-real, the reference with prefix caching off. Otherwise the report states that default-mode serving was not exactly reproducible across request order and cache state, attributes nothing to batching, and scopes the exact-match figure to batch-invariant capture. The control figures are reported in every case.]'
+P5b scope rule triggered for r_conc, not attributed to batching: R-conc OR-exact on T1 is below 0.9 x c_det (r_conc/t1 0.554 (95% CI 0.523 to 0.585, n = 1000) (0.9 x c_det = 0.900)), and a one-at-a-time control is itself below it: the order control (0.696 (95% CI 0.667 to 0.724, n = 1000)). Default-mode serving was not exactly reproducible across request order and cache state, even one request at a time; exact replay was obtained only in batch-invariant mode; the failure is not attributed to batching. P5b scope rule triggered for r_conc_real, not attributed to batching: R-conc OR-exact on T1 is below 0.9 x c_real (r_conc_real/t1 0.569 (95% CI 0.538 to 0.599, n = 1000) (0.9 x c_real = 0.900)), and a one-at-a-time control is itself below it: the one-at-a-time reference in the same request order (seqref_real/t1 0.781 (95% CI 0.754 to 0.806, n = 1000)) and the order control (0.581 (95% CI 0.550 to 0.611, n = 1000)) and the reference with prefix caching off (seqref_real_nopc/t1 0.785 (95% CI 0.758 to 0.809, n = 1000)). Default-mode serving was not exactly reproducible across request order and cache state, even one request at a time; exact replay was obtained only in batch-invariant mode; the failure is not attributed to batching. The abstract's exact-match figure is scoped to batch-invariant capture. Controls for r_conc (A12 D1), T1, against 0.9 x c_det: (i) one-at-a-time reference, same request order and shard boundaries, prefix caching on: seqref/t1 1.000 (95% CI 0.996 to 1.000, n = 1000), reaches the threshold; (ii) order control, first-call outputs of the seqref capture against the r_conc one-at-a-time replay on equal prompts: 0.696 (95% CI 0.667 to 0.724, n = 1000), below the threshold; (iii) prefix caching off: no such arm for this model (seqref_real_nopc is M-real only). Controls for r_conc_real (A12 D1), T1, against 0.9 x c_real: (i) one-at-a-time reference, same request order and shard boundaries, prefix caching on: seqref_real/t1 0.781 (95% CI 0.754 to 0.806, n = 1000), below the threshold; (ii) order control, first-call outputs of the seqref_real capture against the r_conc_real one-at-a-time replay on equal prompts: 0.581 (95% CI 0.550 to 0.611, n = 1000), below the threshold; (iii) prefix caching off, seqref_real_nopc/t1: 0.785 (95% CI 0.758 to 0.809, n = 1000), below the threshold.
+P5b r_conc/t0u against seqref/t0u (n = 1000 paired): OR-exact 0.483 [0.452, 0.514; n=1000] vs 0.933 [0.916, 0.947; n=1000] (gap -0.450), OR-sem 0.950 [0.935, 0.962; n=1000] vs 0.985 [0.975, 0.991; n=1000] (gap -0.035).
+P5b r_conc/t1 against seqref/t1 (n = 1000 paired): OR-exact 0.554 [0.523, 0.585; n=1000] vs 1.000 [0.996, 1.000; n=1000] (gap -0.446), OR-sem 0.967 [0.954, 0.976; n=1000] vs 1.000 [0.996, 1.000; n=1000] (gap -0.033).
+P5b r_conc_real/t0u against seqref_real/t0u (n = 1000 paired): OR-exact 0.502 [0.471, 0.533; n=1000] vs 0.714 [0.685, 0.741; n=1000] (gap -0.212), OR-sem 0.963 [0.949, 0.973; n=1000] vs 0.974 [0.962, 0.982; n=1000] (gap -0.011).
+P5b r_conc_real/t1 against seqref_real/t1 (n = 1000 paired): OR-exact 0.569 [0.538, 0.599; n=1000] vs 0.781 [0.754, 0.806; n=1000] (gap -0.212), OR-sem 0.978 [0.967, 0.985; n=1000] vs 0.989 [0.980, 0.994; n=1000] (gap -0.011).
+P5b r_seed/t0u against seqref/t0u (n = 1000 paired): OR-exact 0.933 [0.916, 0.947; n=1000] vs 0.933 [0.916, 0.947; n=1000] (gap +0.000), OR-sem 0.978 [0.967, 0.985; n=1000] vs 0.985 [0.975, 0.991; n=1000] (gap -0.007).
+P5b r_seed/t1 against seqref/t1 (n = 1000 paired): OR-exact 1.000 [0.996, 1.000; n=1000] vs 1.000 [0.996, 1.000; n=1000] (gap +0.000), OR-sem 1.000 [0.996, 1.000; n=1000] vs 1.000 [0.996, 1.000; n=1000] (gap +0.000).
+Diagnostic (A11 D6; its T1 figure is the cache-state control of the P5b attribution, A12 D1): P5b seqref_real_nopc/t0u against seqref_real/t0u (n = 1000 paired): OR-exact 0.718 [0.689, 0.745; n=1000] vs 0.714 [0.685, 0.741; n=1000] (gap +0.004), OR-sem 0.973 [0.961, 0.981; n=1000] vs 0.974 [0.962, 0.982; n=1000] (gap -0.001). seqref_real_nopc is seqref_real with the engine's prefix caching disabled; whether the engine ran as specified is in the engine records (sidecars/engine.*.json, ran_as_specified).
+Diagnostic (A11 D6; its T1 figure is the cache-state control of the P5b attribution, A12 D1): P5b seqref_real_nopc/t1 against seqref_real/t1 (n = 1000 paired): OR-exact 0.785 [0.758, 0.809; n=1000] vs 0.781 [0.754, 0.806; n=1000] (gap +0.004), OR-sem 0.988 [0.979, 0.993; n=1000] vs 0.989 [0.980, 0.994; n=1000] (gap -0.001). seqref_real_nopc is seqref_real with the engine's prefix caching disabled; whether the engine ran as specified is in the engine records (sidecars/engine.*.json, ran_as_specified).
+R-seed has no threshold: the only question is whether a recorded seed reproduces the output; see r_seed/t1 above.
+
+== P6 tamper evidence
+Rule: '1,000 seeded in-place edits to stored records; detection rate by the commitments. Expected 100 %. Reported as a check.'
+P6 check passed: the commitments detected all 1000 seeded in-place edits (1.000 (95% CI 0.996 to 1.000, n = 1000)). The paper reports this as a check.
+
+== M-real
+M-real: T0u PR 0.933, OR-exact 0.933 (95% CI 0.916 to 0.947, n = 1000) (bounded by c_real = 1.000), OR-sem 0.985 (95% CI 0.975 to 0.991, n = 1000).
+M-real [tool_derivable], reported beside P1's split (A11 D2, no rule): 100 of 100 requests called a tool at capture. Called a tool: OR-exact on T0u 1.000 (95% CI 0.963 to 1.000, n = 100), on T0u+t 1.000 (95% CI 0.963 to 1.000, n = 100). No tool call: OR-exact on T0u n/a.
+M-real [tool_live], reported beside P1's split (A11 D2, no rule): 100 of 100 requests called a tool at capture. Called a tool: OR-exact on T0u 0.330 (95% CI 0.246 to 0.427, n = 100), on T0u+t 1.000 (95% CI 0.963 to 1.000, n = 100). No tool call: OR-exact on T0u n/a.
+  tier t0u: stratum / split: PR; OR-exact; OR-sem 0.80 / 0.90 / 0.95; edit sim; capped share
+    all                                    PR 0.933 [0.916, 0.947; n=1000]; OR-exact 0.933 [0.916, 0.947; n=1000]; OR-sem 1.000 [0.996, 1.000; n=1000] / 0.985 [0.975, 0.991; n=1000] / 0.965 [0.952, 0.975; n=1000]; edit 0.993; capped 0.276 [0.249, 0.305; n=1000]
+    plain                                  PR 1.000 [0.990, 1.000; n=400]; OR-exact 1.000 [0.990, 1.000; n=400]; OR-sem 1.000 [0.990, 1.000; n=400] / 1.000 [0.990, 1.000; n=400] / 1.000 [0.990, 1.000; n=400]; edit 1.000; capped 0.680 [0.633, 0.724; n=400]
+    retrieval                              PR 1.000 [0.987, 1.000; n=300]; OR-exact 1.000 [0.987, 1.000; n=300]; OR-sem 1.000 [0.987, 1.000; n=300] / 1.000 [0.987, 1.000; n=300] / 1.000 [0.987, 1.000; n=300]; edit 1.000; capped 0.013 [0.005, 0.034; n=300]
+    tool_derivable                         PR 1.000 [0.963, 1.000; n=100]; OR-exact 1.000 [0.963, 1.000; n=100]; OR-sem 1.000 [0.963, 1.000; n=100] / 1.000 [0.963, 1.000; n=100] / 1.000 [0.963, 1.000; n=100]; edit 1.000; capped 0.000 [0.000, 0.037; n=100]
+    tool_derivable [called=1]              PR 1.000 [0.963, 1.000; n=100]; OR-exact 1.000 [0.963, 1.000; n=100]; OR-sem 1.000 [0.963, 1.000; n=100] / 1.000 [0.963, 1.000; n=100] / 1.000 [0.963, 1.000; n=100]; edit 1.000; capped 0.000 [0.000, 0.037; n=100]
+    tool_derivable [tool_kind=calculator]  PR 1.000 [0.929, 1.000; n=50]; OR-exact 1.000 [0.929, 1.000; n=50]; OR-sem 1.000 [0.929, 1.000; n=50] / 1.000 [0.929, 1.000; n=50] / 1.000 [0.929, 1.000; n=50]; edit 1.000; capped 0.000 [0.000, 0.071; n=50]
+    tool_derivable [tool_kind=versioned_lookup] PR 1.000 [0.929, 1.000; n=50]; OR-exact 1.000 [0.929, 1.000; n=50]; OR-sem 1.000 [0.929, 1.000; n=50] / 1.000 [0.929, 1.000; n=50] / 1.000 [0.929, 1.000; n=50]; edit 1.000; capped 0.000 [0.000, 0.071; n=50]
+    tool_derivable [sub=calculator]        PR 1.000 [0.929, 1.000; n=50]; OR-exact 1.000 [0.929, 1.000; n=50]; OR-sem 1.000 [0.929, 1.000; n=50] / 1.000 [0.929, 1.000; n=50] / 1.000 [0.929, 1.000; n=50]; edit 1.000; capped 0.000 [0.000, 0.071; n=50]
+    tool_derivable [sub=catalog_lookup]    PR 1.000 [0.929, 1.000; n=50]; OR-exact 1.000 [0.929, 1.000; n=50]; OR-sem 1.000 [0.929, 1.000; n=50] / 1.000 [0.929, 1.000; n=50] / 1.000 [0.929, 1.000; n=50]; edit 1.000; capped 0.000 [0.000, 0.071; n=50]
+    tool_live                              PR 0.330 [0.246, 0.427; n=100]; OR-exact 0.330 [0.246, 0.427; n=100]; OR-sem 1.000 [0.963, 1.000; n=100] / 0.850 [0.767, 0.907; n=100] / 0.650 [0.553, 0.736; n=100]; edit 0.925; capped 0.000 [0.000, 0.037; n=100]
+    tool_live [called=1]                   PR 0.330 [0.246, 0.427; n=100]; OR-exact 0.330 [0.246, 0.427; n=100]; OR-sem 1.000 [0.963, 1.000; n=100] / 0.850 [0.767, 0.907; n=100] / 0.650 [0.553, 0.736; n=100]; edit 0.925; capped 0.000 [0.000, 0.037; n=100]
+    tool_live [tool_kind=clock]            PR 0.000 [0.000, 0.071; n=50]; OR-exact 0.000 [0.000, 0.071; n=50]; OR-sem 1.000 [0.929, 1.000; n=50] / 0.720 [0.583, 0.825; n=50] / 0.540 [0.404, 0.670; n=50]; edit 0.867; capped 0.000 [0.000, 0.071; n=50]
+    tool_live [tool_kind=live_lookup]      PR 0.660 [0.522, 0.776; n=50]; OR-exact 0.660 [0.522, 0.776; n=50]; OR-sem 1.000 [0.929, 1.000; n=50] / 0.980 [0.895, 0.996; n=50] / 0.760 [0.626, 0.857; n=50]; edit 0.984; capped 0.000 [0.000, 0.071; n=50]
+    tool_live [sub=clock]                  PR 0.000 [0.000, 0.071; n=50]; OR-exact 0.000 [0.000, 0.071; n=50]; OR-sem 1.000 [0.929, 1.000; n=50] / 0.720 [0.583, 0.825; n=50] / 0.540 [0.404, 0.670; n=50]; edit 0.867; capped 0.000 [0.000, 0.071; n=50]
+    tool_live [sub=stock_lookup]           PR 0.660 [0.522, 0.776; n=50]; OR-exact 0.660 [0.522, 0.776; n=50]; OR-sem 1.000 [0.929, 1.000; n=50] / 0.980 [0.895, 0.996; n=50] / 0.760 [0.626, 0.857; n=50]; edit 0.984; capped 0.000 [0.000, 0.071; n=50]
+    guardrail                              PR 1.000 [0.963, 1.000; n=100]; OR-exact 1.000 [0.963, 1.000; n=100]; OR-sem 1.000 [0.963, 1.000; n=100] / 1.000 [0.963, 1.000; n=100] / 1.000 [0.963, 1.000; n=100]; edit 1.000; capped 0.000 [0.000, 0.037; n=100]
+
+== OR-sem chance baseline: random pairs of capture outputs from the same stratum pass each threshold
+  main       plain           cos >= 0.80: 0.002 (95% CI 0.001 to 0.007, n = 1000)
+  main       plain           cos >= 0.90: 0.000 (95% CI 0.000 to 0.004, n = 1000)
+  main       plain           cos >= 0.95: 0.000 (95% CI 0.000 to 0.004, n = 1000)
+  main       retrieval       cos >= 0.80: 0.000 (95% CI 0.000 to 0.004, n = 1000)
+  main       retrieval       cos >= 0.90: 0.000 (95% CI 0.000 to 0.004, n = 1000)
+  main       retrieval       cos >= 0.95: 0.000 (95% CI 0.000 to 0.004, n = 1000)
+  main       tool_derivable  cos >= 0.80: 0.109 (95% CI 0.091 to 0.130, n = 1000)
+  main       tool_derivable  cos >= 0.90: 0.004 (95% CI 0.002 to 0.010, n = 1000)
+  main       tool_derivable  cos >= 0.95: 0.001 (95% CI 0.000 to 0.006, n = 1000)
+  main       tool_live       cos >= 0.80: 0.272 (95% CI 0.245 to 0.300, n = 1000)
+  main       tool_live       cos >= 0.90: 0.049 (95% CI 0.037 to 0.064, n = 1000)
+  main       tool_live       cos >= 0.95: 0.040 (95% CI 0.030 to 0.054, n = 1000)
+  main       guardrail       cos >= 0.80: 0.203 (95% CI 0.179 to 0.229, n = 1000)
+  main       guardrail       cos >= 0.90: 0.092 (95% CI 0.076 to 0.112, n = 1000)
+  main       guardrail       cos >= 0.95: 0.025 (95% CI 0.017 to 0.037, n = 1000)
+  main_real  plain           cos >= 0.80: 0.000 (95% CI 0.000 to 0.004, n = 1000)
+  main_real  plain           cos >= 0.90: 0.000 (95% CI 0.000 to 0.004, n = 1000)
+  main_real  plain           cos >= 0.95: 0.000 (95% CI 0.000 to 0.004, n = 1000)
+  main_real  retrieval       cos >= 0.80: 0.000 (95% CI 0.000 to 0.004, n = 1000)
+  main_real  retrieval       cos >= 0.90: 0.000 (95% CI 0.000 to 0.004, n = 1000)
+  main_real  retrieval       cos >= 0.95: 0.000 (95% CI 0.000 to 0.004, n = 1000)
+  main_real  tool_derivable  cos >= 0.80: 0.087 (95% CI 0.071 to 0.106, n = 1000)
+  main_real  tool_derivable  cos >= 0.90: 0.004 (95% CI 0.002 to 0.010, n = 1000)
+  main_real  tool_derivable  cos >= 0.95: 0.001 (95% CI 0.000 to 0.006, n = 1000)
+  main_real  tool_live       cos >= 0.80: 0.266 (95% CI 0.240 to 0.294, n = 1000)
+  main_real  tool_live       cos >= 0.90: 0.108 (95% CI 0.090 to 0.129, n = 1000)
+  main_real  tool_live       cos >= 0.95: 0.086 (95% CI 0.070 to 0.105, n = 1000)
+  main_real  guardrail       cos >= 0.80: 0.242 (95% CI 0.216 to 0.270, n = 1000)
+  main_real  guardrail       cos >= 0.90: 0.193 (95% CI 0.170 to 0.219, n = 1000)
+  main_real  guardrail       cos >= 0.95: 0.102 (95% CI 0.085 to 0.122, n = 1000)
+
+== Shared replays (from the share logs): figures in 'to' reuse the replay generated for 'from'
+  f_corpus/t0u           <- main/t0u         906 requests (1106 model calls)
+  f_corpus/t0u@e05       <- f_corpus/t0u     47 requests (47 model calls)
+  f_corpus/t0u@e05       <- main/t0u         948 requests (1148 model calls)
+  f_corpus/t0u@e20       <- f_corpus/t0u     83 requests (83 model calls)
+  f_corpus/t0u@e20       <- main/t0u         840 requests (1040 model calls)
+  main/t0u+p             <- main/t0u         4000 requests (4800 model calls)
+  main/t0u+t             <- main/t0u         4000 requests (4535 model calls)
+  main/t0u+v             <- main/t0u         4000 requests (4800 model calls)
+  main/t0u+vp            <- main/t0u         4000 requests (4800 model calls)
+  main/t0u+vpt           <- main/t0u         4000 requests (4535 model calls)
+  main/t0u+vpt           <- main/t0u+t       265 requests (265 model calls)
+  main/t1                <- main/t0u         4000 requests (4535 model calls)
+  main/t1                <- main/t0u+t       265 requests (265 model calls)
+  main/t2                <- main/t0u         4000 requests (4535 model calls)
+  main/t2                <- main/t0u+t       265 requests (265 model calls)
+  main_real/t0u+p        <- main_real/t0u    1000 requests (1200 model calls)
+  main_real/t0u+t        <- main_real/t0u    1000 requests (1133 model calls)
+  main_real/t0u+v        <- main_real/t0u    1000 requests (1200 model calls)
+  main_real/t0u+vp       <- main_real/t0u    1000 requests (1200 model calls)
+  main_real/t0u+vpt      <- main_real/t0u    1000 requests (1133 model calls)
+  main_real/t0u+vpt      <- main_real/t0u+t  67 requests (67 model calls)
+  main_real/t1           <- main_real/t0u    1000 requests (1133 model calls)
+  main_real/t1           <- main_real/t0u+t  67 requests (67 model calls)
+  main_real/t2           <- main_real/t0u    1000 requests (1133 model calls)
+  main_real/t2           <- main_real/t0u+t  67 requests (67 model calls)
+  p4/dep_gdigest         <- f_model/t0u      1000 requests (1200 model calls)
+  p4/joint_gdigest       <- main/t0u         1000 requests (1200 model calls)
+  p4/joint_gkeep         <- main/t0u         1000 requests (1133 model calls)
+  p4/joint_gkeep         <- main/t0u+t       67 requests (67 model calls)
+  p4/prov_gkeep          <- main/t0u         1000 requests (1133 model calls)
+  p4/prov_gkeep          <- main/t0u+t       67 requests (67 model calls)
+  r_conc/t1              <- r_conc/t0u       1000 requests (1124 model calls)
+  r_conc_real/t1         <- r_conc_real/t0u  1000 requests (1133 model calls)
+  r_seed/t1              <- r_seed/t0u       1000 requests (1109 model calls)
+  seqref/t1              <- seqref/t0u       1000 requests (1133 model calls)
+  seqref_real/t1         <- seqref_real/t0u  1000 requests (1133 model calls)
+  seqref_real_nopc/t1    <- seqref_real_nopc/t0u 1000 requests (1133 model calls)

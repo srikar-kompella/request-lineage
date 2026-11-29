@@ -1,0 +1,32 @@
+PASS T0 canonical JSON mean from the record files (1678.2), n | got (1678.2, 4000) | report (1678.2, 4000)
+PASS t0u+t stored mean (2075.5) | got 2075.5 | report 2075.5
+PASS T2 stored mean (4252.9, the 4253 headline) | got 4252.9 | report 4252.9
+PASS T1 stored mean (5455.8) | got 5455.8 | report 5455.8
+PASS headline ratio t0u+t / T2 (0.488) | got 0.488 | report 0.488
+PASS T0 OTLP protobuf mean (1797.0) | got 1797.0 | report 1797.0
+PASS T0 free-text share of leaf bytes (0.072) | got 0.072 | report 0.072
+PASS tool_live T0u PR, OR-exact, n (0.338 = 135/400) | got (135, 135, 400) | report (135, 135, 400)
+PASS main T0u all (0.934 = 3735/4000) | got (3735, 3735, 4000) | report (3735, 3735, 4000)
+PASS f_corpus T0u PR, OR-exact (0.839, 0.871) | got (839, 871, 1000) | report (839, 871, 1000)
+PASS f_hardware T0u PR, OR-exact (0.927, 0.454) | got (927, 454, 1000) | report (927, 454, 1000)
+PASS f_model T0u PR, OR-exact (0.909, 0.022) | got (909, 22, 1000) | report (909, 22, 1000)
+PASS f_corpus T0u@e05 / @e20 PR (0.881, 0.773) | got (881, 773) | report (881, 773)
+PASS guardrail stratum M-det decisions at capture (audit F2: 88 allow, 135 block, 177 rewrite) | got (88, 135, 177) | report (88, 135, 177)
+PASS tool_live T0u OR-sem 0.80/0.90/0.95 (0.975, 0.790, 0.605) | got (0.975, 0.79, 0.605) | report (0.975, 0.79, 0.605)
+PASS T1 records whose references (element, index, sha256) differ from the re-derived plaintext | got 0 | report 0
+PASS T1 requests whose blob bytes (plaintext + 28 per distinct id) differ from the bytes CSV | got 0 | report 0
+     (21200 references checked over 4000 T1 records)
+PASS t0u: requests whose blob bytes differ from the bytes CSV | got 0 | report 0
+PASS t0u+t: requests whose blob bytes differ from the bytes CSV | got 0 | report 0
+PASS t0u+vpt: requests whose blob bytes differ from the bytes CSV | got 0 | report 0
+PASS OTLP estimator, tier t0: records where estimate != measured | got 0 | report 0
+PASS OTLP estimator, tier t0u: records where estimate != measured | got 0 | report 0
+PASS OTLP estimator, tier t0u+v: records where estimate != measured | got 0 | report 0
+PASS OTLP estimator, tier t0u+p: records where estimate != measured | got 0 | report 0
+PASS OTLP estimator, tier t0u+t: records where estimate != measured | got 0 | report 0
+PASS OTLP estimator, tier t0u+vp: records where estimate != measured | got 0 | report 0
+PASS OTLP estimator, tier t0u+vpt: records where estimate != measured | got 0 | report 0
+PASS OTLP estimator, tier t1: records where estimate != measured | got 0 | report 0
+PASS OTLP estimator, tier t2: records where estimate != measured | got 0 | report 0
+
+29 of 29 checks passed

@@ -1,0 +1,774 @@
+== (a) default-mode same-order pair table (T1 request-level, last call output, as in the report) ==
+arm shard capture_task replay_task exact n rate | calls: exact n
+seqref            000 ta-01M7JZBEC33QTPVJFGM6HEARRR ta-01M7K03NN18V33TPMD84K4PMXR 250/250 1.000 | 295/295
+seqref            001 ta-01M7JZF0NHDDW1X84S9TX6WK3R ta-01M7K08Y5FSZSHVH0S2DS25ZTR 250/250 1.000 | 307/307
+seqref            002 ta-01M7JZG6X1DJD41M1Z4V76281R ta-01M7K0AZ1TA758ZMMFF3R4VB8R 250/250 1.000 | 302/302
+seqref            003 ta-01M7JZK8J3AWHZKDE0DZS5FAAR ta-01M7K0BG0B2AFW6Z0M7ZV4QP1R 250/250 1.000 | 296/296
+seqref_real       000 ta-01M7JZNX1JPMFYT0MV9SXTEJCR ta-01M7K1KT93KDH9DH2Z3T5KAKKR 250/250 1.000 | 315/315
+seqref_real       001 ta-01M7JZP0G4D46K754JHXMD6HCR ta-01M7K1TNX9VG620VN7M60F3W1R 250/250 1.000 | 297/297
+seqref_real       002 ta-01M7JZRPFRC5EG968ZBT7Y9BTR ta-01M7K1W8R8XMCBMQ485WWRWJMR 139/250 0.556 | 181/292
+seqref_real       003 ta-01M7JZZ23EH2K80WPW2QQWCKKR ta-01M7K1ZSVQ49DDZBFS56TCAD3R 142/250 0.568 | 188/296
+seqref_real_nopc  000 ta-01M7K00YZ0DKRGB3TFS4H29YBR ta-01M7K25GK70HXERQPS2CJY3ZNR 250/250 1.000 | 315/315
+seqref_real_nopc  001 ta-01M7K02GS3XFQ2DVSCCW17AEZR ta-01M7K28R8D8VDQD1EQ3V3NVPJR 142/250 0.568 | 189/297
+seqref_real_nopc  002 ta-01M7K08WWKGJWV8J19T74P5JKR ta-01M7K2DERJ1BT81CS2KMD7C5RR 250/250 1.000 | 292/292
+seqref_real_nopc  003 ta-01M7K0BHFQ4NQ9120TEGQ0CXQR ta-01M7K2H4RGMW6E51G01ZEJ8VVR 143/250 0.572 | 189/296
+
+containers with generation events: 71
+
+== 7B default mode, one in flight (layout a): 20 containers ==
+ class 0 (2 containers):
+     ...XTEJCR seqref_real:cap sh=000 L=a calls=315 repeated_prompts=10 of_which_different_output=1
+     ...5KAKKR seqref_real:rep sh=000 L=a calls=339 repeated_prompts=10 of_which_different_output=1
+ class 1 (2 containers):
+     ...MD6HCR seqref_real:cap sh=001 L=a calls=297 repeated_prompts=6 of_which_different_output=2
+     ...0F3W1R seqref_real:rep sh=001 L=a calls=314 repeated_prompts=6 of_which_different_output=2
+ class 2 (2 containers):
+     ...H29YBR seqref_real_nopc:cap sh=000 L=a calls=315 repeated_prompts=10 of_which_different_output=0
+     ...JY3ZNR seqref_real_nopc:rep sh=000 L=a calls=339 repeated_prompts=10 of_which_different_output=0
+ class 3 (2 containers):
+     ...4P5JKR seqref_real_nopc:cap sh=002 L=a calls=292 repeated_prompts=7 of_which_different_output=0
+     ...D7C5RR seqref_real_nopc:rep sh=002 L=a calls=306 repeated_prompts=7 of_which_different_output=0
+ class 4 (1 containers):
+     ...7Y9BTR seqref_real:cap sh=002 L=a calls=292 repeated_prompts=7 of_which_different_output=0
+ class 5 (1 containers):
+     ...QWCKKR seqref_real:cap sh=003 L=a calls=296 repeated_prompts=4 of_which_different_output=1
+ class 6 (1 containers):
+     ...17AEZR seqref_real_nopc:cap sh=001 L=a calls=297 repeated_prompts=6 of_which_different_output=0
+ class 7 (1 containers):
+     ...Q0CXQR seqref_real_nopc:cap sh=003 L=a calls=296 repeated_prompts=4 of_which_different_output=0
+ class 8 (1 containers):
+     ...14REFR r_conc_real:rep sh=000 L=a calls=321 repeated_prompts=9 of_which_different_output=0
+ class 9 (1 containers):
+     ...V19CVR r_conc_real:rep sh=001 L=a calls=320 repeated_prompts=5 of_which_different_output=1
+ class 10 (1 containers):
+     ...Z8T26R r_conc_real:rep sh=002 L=a calls=315 repeated_prompts=2 of_which_different_output=0
+ class 11 (1 containers):
+     ...8GT2XR r_conc_real:rep sh=003 L=a calls=311 repeated_prompts=7 of_which_different_output=2
+ class 12 (1 containers):
+     ...WRWJMR seqref_real:rep sh=002 L=a calls=306 repeated_prompts=7 of_which_different_output=0
+ class 13 (1 containers):
+     ...TCAD3R seqref_real:rep sh=003 L=a calls=308 repeated_prompts=4 of_which_different_output=2
+ class 14 (1 containers):
+     ...3NVPJR seqref_real_nopc:rep sh=001 L=a calls=314 repeated_prompts=6 of_which_different_output=0
+ class 15 (1 containers):
+     ...EJ8VVR seqref_real_nopc:rep sh=003 L=a calls=308 repeated_prompts=4 of_which_different_output=0
+ within-class pairs compared: 4; all exact: True; prompts 1186/1186
+ cross-class pairs compared: 84; exact pairs among them: 0; agreement rate min 0.551 median 0.679 max 0.893; pooled 7503/11109 = 0.675
+ class-by-class pooled agreement (k/n over container pairs with >= 20 shared prompts):
+    class 0 x class 0: 305/305 = 1.000 over 1 container pairs
+    class 0 x class 2: 932/1244 = 0.749 over 4 container pairs
+    class 0 x class 8: 115/163 = 0.706 over 2 container pairs
+    class 0 x class 9: 106/159 = 0.667 over 2 container pairs
+    class 0 x class 10: 136/204 = 0.667 over 2 container pairs
+    class 0 x class 11: 128/168 = 0.762 over 2 container pairs
+    class 1 x class 1: 291/291 = 1.000 over 1 container pairs
+    class 1 x class 6: 362/582 = 0.622 over 2 container pairs
+    class 1 x class 8: 112/152 = 0.737 over 2 container pairs
+    class 1 x class 9: 115/169 = 0.680 over 2 container pairs
+    class 1 x class 10: 90/148 = 0.608 over 2 container pairs
+    class 1 x class 11: 104/164 = 0.634 over 2 container pairs
+    class 1 x class 14: 479/599 = 0.800 over 2 container pairs
+    class 2 x class 2: 305/305 = 1.000 over 1 container pairs
+    class 2 x class 8: 117/163 = 0.718 over 2 container pairs
+    class 2 x class 9: 110/159 = 0.692 over 2 container pairs
+    class 2 x class 10: 138/204 = 0.676 over 2 container pairs
+    class 2 x class 11: 126/168 = 0.750 over 2 container pairs
+    class 3 x class 3: 285/285 = 1.000 over 1 container pairs
+    class 3 x class 4: 348/570 = 0.611 over 2 container pairs
+    class 3 x class 8: 95/143 = 0.664 over 2 container pairs
+    class 3 x class 9: 122/184 = 0.663 over 2 container pairs
+    class 3 x class 10: 105/143 = 0.734 over 2 container pairs
+    class 3 x class 11: 106/152 = 0.697 over 2 container pairs
+    class 3 x class 12: 358/584 = 0.613 over 2 container pairs
+    class 4 x class 8: 50/69 = 0.725 over 1 container pairs
+    class 4 x class 9: 57/89 = 0.640 over 1 container pairs
+    class 4 x class 10: 51/71 = 0.718 over 1 container pairs
+    class 4 x class 11: 42/75 = 0.560 over 1 container pairs
+    class 4 x class 12: 174/285 = 0.611 over 1 container pairs
+    class 5 x class 7: 183/292 = 0.627 over 1 container pairs
+    class 5 x class 8: 68/93 = 0.731 over 1 container pairs
+    class 5 x class 9: 38/69 = 0.551 over 1 container pairs
+    class 5 x class 10: 56/81 = 0.691 over 1 container pairs
+    class 5 x class 11: 42/74 = 0.568 over 1 container pairs
+    class 5 x class 13: 185/292 = 0.634 over 1 container pairs
+    class 5 x class 15: 186/292 = 0.637 over 1 container pairs
+    class 6 x class 8: 46/73 = 0.630 over 1 container pairs
+    class 6 x class 9: 60/83 = 0.723 over 1 container pairs
+    class 6 x class 10: 58/73 = 0.795 over 1 container pairs
+    class 6 x class 11: 47/79 = 0.595 over 1 container pairs
+    class 6 x class 14: 184/291 = 0.632 over 1 container pairs
+    class 7 x class 8: 60/93 = 0.645 over 1 container pairs
+    class 7 x class 9: 41/69 = 0.594 over 1 container pairs
+    class 7 x class 10: 56/81 = 0.691 over 1 container pairs
+    class 7 x class 11: 55/74 = 0.743 over 1 container pairs
+    class 7 x class 13: 180/292 = 0.616 over 1 container pairs
+    class 7 x class 15: 187/292 = 0.640 over 1 container pairs
+    class 8 x class 12: 48/74 = 0.649 over 1 container pairs
+    class 8 x class 13: 66/96 = 0.688 over 1 container pairs
+    class 8 x class 14: 55/79 = 0.696 over 1 container pairs
+    class 8 x class 15: 67/96 = 0.698 over 1 container pairs
+    class 9 x class 12: 77/95 = 0.811 over 1 container pairs
+    class 9 x class 13: 42/71 = 0.592 over 1 container pairs
+    class 9 x class 14: 61/86 = 0.709 over 1 container pairs
+    class 9 x class 15: 46/71 = 0.648 over 1 container pairs
+    class 10 x class 12: 51/72 = 0.708 over 1 container pairs
+    class 10 x class 13: 57/84 = 0.679 over 1 container pairs
+    class 10 x class 14: 52/75 = 0.693 over 1 container pairs
+    class 10 x class 15: 75/84 = 0.893 over 1 container pairs
+    class 11 x class 12: 47/77 = 0.610 over 1 container pairs
+    class 11 x class 13: 44/78 = 0.564 over 1 container pairs
+    class 11 x class 14: 64/85 = 0.753 over 1 container pairs
+    class 11 x class 15: 43/78 = 0.551 over 1 container pairs
+    class 13 x class 15: 198/304 = 0.651 over 1 container pairs
+ all compared pairs:
+    c0 ...XTEJCR x c0 ...5KAKKR: 305/305 = 1.000
+    c0 ...XTEJCR x c2 ...H29YBR: 227/305 = 0.744
+    c0 ...XTEJCR x c2 ...JY3ZNR: 227/305 = 0.744
+    c0 ...5KAKKR x c2 ...JY3ZNR: 251/329 = 0.763
+    c0 ...XTEJCR x c8 ...14REFR: 54/78 = 0.692
+    c0 ...XTEJCR x c9 ...V19CVR: 51/77 = 0.662
+    c0 ...XTEJCR x c10 ...Z8T26R: 64/98 = 0.653
+    c0 ...XTEJCR x c11 ...8GT2XR: 62/82 = 0.756
+    c1 ...MD6HCR x c1 ...0F3W1R: 291/291 = 1.000
+    c1 ...MD6HCR x c6 ...17AEZR: 181/291 = 0.622
+    c1 ...MD6HCR x c8 ...14REFR: 53/73 = 0.726
+    c1 ...MD6HCR x c9 ...V19CVR: 56/83 = 0.675
+    c1 ...MD6HCR x c10 ...Z8T26R: 44/73 = 0.603
+    c1 ...MD6HCR x c11 ...8GT2XR: 49/79 = 0.620
+    c1 ...MD6HCR x c14 ...3NVPJR: 231/291 = 0.794
+    c1 ...0F3W1R x c14 ...3NVPJR: 248/308 = 0.805
+    c2 ...H29YBR x c0 ...5KAKKR: 227/305 = 0.744
+    c2 ...H29YBR x c2 ...JY3ZNR: 305/305 = 1.000
+    c2 ...H29YBR x c8 ...14REFR: 55/78 = 0.705
+    c2 ...H29YBR x c9 ...V19CVR: 53/77 = 0.688
+    c2 ...H29YBR x c10 ...Z8T26R: 65/98 = 0.663
+    c2 ...H29YBR x c11 ...8GT2XR: 61/82 = 0.744
+    c3 ...4P5JKR x c3 ...D7C5RR: 285/285 = 1.000
+    c3 ...4P5JKR x c8 ...14REFR: 45/69 = 0.652
+    c3 ...4P5JKR x c9 ...V19CVR: 58/89 = 0.652
+    c3 ...4P5JKR x c10 ...Z8T26R: 52/71 = 0.732
+    c3 ...4P5JKR x c11 ...8GT2XR: 52/75 = 0.693
+    c3 ...4P5JKR x c12 ...WRWJMR: 172/285 = 0.604
+    c4 ...7Y9BTR x c3 ...4P5JKR: 174/285 = 0.611
+    c4 ...7Y9BTR x c3 ...D7C5RR: 174/285 = 0.611
+    c4 ...7Y9BTR x c8 ...14REFR: 50/69 = 0.725
+    c4 ...7Y9BTR x c9 ...V19CVR: 57/89 = 0.640
+    c4 ...7Y9BTR x c10 ...Z8T26R: 51/71 = 0.718
+    c4 ...7Y9BTR x c11 ...8GT2XR: 42/75 = 0.560
+    c4 ...7Y9BTR x c12 ...WRWJMR: 174/285 = 0.611
+    c5 ...QWCKKR x c7 ...Q0CXQR: 183/292 = 0.627
+    c5 ...QWCKKR x c8 ...14REFR: 68/93 = 0.731
+    c5 ...QWCKKR x c9 ...V19CVR: 38/69 = 0.551
+    c5 ...QWCKKR x c10 ...Z8T26R: 56/81 = 0.691
+    c5 ...QWCKKR x c11 ...8GT2XR: 42/74 = 0.568
+    c5 ...QWCKKR x c13 ...TCAD3R: 185/292 = 0.634
+    c5 ...QWCKKR x c15 ...EJ8VVR: 186/292 = 0.637
+    c6 ...17AEZR x c1 ...0F3W1R: 181/291 = 0.622
+    c6 ...17AEZR x c8 ...14REFR: 46/73 = 0.630
+    c6 ...17AEZR x c9 ...V19CVR: 60/83 = 0.723
+    c6 ...17AEZR x c10 ...Z8T26R: 58/73 = 0.795
+    c6 ...17AEZR x c11 ...8GT2XR: 47/79 = 0.595
+    c6 ...17AEZR x c14 ...3NVPJR: 184/291 = 0.632
+    c7 ...Q0CXQR x c8 ...14REFR: 60/93 = 0.645
+    c7 ...Q0CXQR x c9 ...V19CVR: 41/69 = 0.594
+    c7 ...Q0CXQR x c10 ...Z8T26R: 56/81 = 0.691
+    c7 ...Q0CXQR x c11 ...8GT2XR: 55/74 = 0.743
+    c7 ...Q0CXQR x c13 ...TCAD3R: 180/292 = 0.616
+    c7 ...Q0CXQR x c15 ...EJ8VVR: 187/292 = 0.640
+    c8 ...14REFR x c0 ...5KAKKR: 61/85 = 0.718
+    c8 ...14REFR x c1 ...0F3W1R: 59/79 = 0.747
+    c8 ...14REFR x c2 ...JY3ZNR: 62/85 = 0.729
+    c8 ...14REFR x c3 ...D7C5RR: 50/74 = 0.676
+    c8 ...14REFR x c12 ...WRWJMR: 48/74 = 0.649
+    c8 ...14REFR x c13 ...TCAD3R: 66/96 = 0.688
+    c8 ...14REFR x c14 ...3NVPJR: 55/79 = 0.696
+    c8 ...14REFR x c15 ...EJ8VVR: 67/96 = 0.698
+    c9 ...V19CVR x c0 ...5KAKKR: 55/82 = 0.671
+    c9 ...V19CVR x c1 ...0F3W1R: 59/86 = 0.686
+    c9 ...V19CVR x c2 ...JY3ZNR: 57/82 = 0.695
+    c9 ...V19CVR x c3 ...D7C5RR: 64/95 = 0.674
+    c9 ...V19CVR x c12 ...WRWJMR: 77/95 = 0.811
+    c9 ...V19CVR x c13 ...TCAD3R: 42/71 = 0.592
+    c9 ...V19CVR x c14 ...3NVPJR: 61/86 = 0.709
+    c9 ...V19CVR x c15 ...EJ8VVR: 46/71 = 0.648
+    c10 ...Z8T26R x c0 ...5KAKKR: 72/106 = 0.679
+    c10 ...Z8T26R x c1 ...0F3W1R: 46/75 = 0.613
+    c10 ...Z8T26R x c2 ...JY3ZNR: 73/106 = 0.689
+    c10 ...Z8T26R x c3 ...D7C5RR: 53/72 = 0.736
+    c10 ...Z8T26R x c12 ...WRWJMR: 51/72 = 0.708
+    c10 ...Z8T26R x c13 ...TCAD3R: 57/84 = 0.679
+    c10 ...Z8T26R x c14 ...3NVPJR: 52/75 = 0.693
+    c10 ...Z8T26R x c15 ...EJ8VVR: 75/84 = 0.893
+    c11 ...8GT2XR x c0 ...5KAKKR: 66/86 = 0.767
+    c11 ...8GT2XR x c1 ...0F3W1R: 55/85 = 0.647
+    c11 ...8GT2XR x c2 ...JY3ZNR: 65/86 = 0.756
+    c11 ...8GT2XR x c3 ...D7C5RR: 54/77 = 0.701
+    c11 ...8GT2XR x c12 ...WRWJMR: 47/77 = 0.610
+    c11 ...8GT2XR x c13 ...TCAD3R: 44/78 = 0.564
+    c11 ...8GT2XR x c14 ...3NVPJR: 64/85 = 0.753
+    c11 ...8GT2XR x c15 ...EJ8VVR: 43/78 = 0.551
+    c12 ...WRWJMR x c3 ...D7C5RR: 186/299 = 0.622
+    c13 ...TCAD3R x c15 ...EJ8VVR: 198/304 = 0.651
+
+== 7B default mode, one in flight plus the 16-in-flight captures (layouts a and d): 24 containers ==
+ class 0 (2 containers):
+     ...XTEJCR seqref_real:cap sh=000 L=a calls=315 repeated_prompts=10 of_which_different_output=1
+     ...5KAKKR seqref_real:rep sh=000 L=a calls=339 repeated_prompts=10 of_which_different_output=1
+ class 1 (2 containers):
+     ...MD6HCR seqref_real:cap sh=001 L=a calls=297 repeated_prompts=6 of_which_different_output=2
+     ...0F3W1R seqref_real:rep sh=001 L=a calls=314 repeated_prompts=6 of_which_different_output=2
+ class 2 (2 containers):
+     ...H29YBR seqref_real_nopc:cap sh=000 L=a calls=315 repeated_prompts=10 of_which_different_output=0
+     ...JY3ZNR seqref_real_nopc:rep sh=000 L=a calls=339 repeated_prompts=10 of_which_different_output=0
+ class 3 (2 containers):
+     ...4P5JKR seqref_real_nopc:cap sh=002 L=a calls=292 repeated_prompts=7 of_which_different_output=0
+     ...D7C5RR seqref_real_nopc:rep sh=002 L=a calls=306 repeated_prompts=7 of_which_different_output=0
+ class 4 (1 containers):
+     ...KF19NR r_conc_real:cap sh=000 L=d calls=300 repeated_prompts=9 of_which_different_output=0
+ class 5 (1 containers):
+     ...AZPJTR r_conc_real:cap sh=001 L=d calls=304 repeated_prompts=5 of_which_different_output=1
+ class 6 (1 containers):
+     ...720Y8R r_conc_real:cap sh=003 L=d calls=295 repeated_prompts=7 of_which_different_output=1
+ class 7 (1 containers):
+     ...J6308R r_conc_real:cap sh=002 L=d calls=301 repeated_prompts=2 of_which_different_output=0
+ class 8 (1 containers):
+     ...7Y9BTR seqref_real:cap sh=002 L=a calls=292 repeated_prompts=7 of_which_different_output=0
+ class 9 (1 containers):
+     ...QWCKKR seqref_real:cap sh=003 L=a calls=296 repeated_prompts=4 of_which_different_output=1
+ class 10 (1 containers):
+     ...17AEZR seqref_real_nopc:cap sh=001 L=a calls=297 repeated_prompts=6 of_which_different_output=0
+ class 11 (1 containers):
+     ...Q0CXQR seqref_real_nopc:cap sh=003 L=a calls=296 repeated_prompts=4 of_which_different_output=0
+ class 12 (1 containers):
+     ...14REFR r_conc_real:rep sh=000 L=a calls=321 repeated_prompts=9 of_which_different_output=0
+ class 13 (1 containers):
+     ...V19CVR r_conc_real:rep sh=001 L=a calls=320 repeated_prompts=5 of_which_different_output=1
+ class 14 (1 containers):
+     ...Z8T26R r_conc_real:rep sh=002 L=a calls=315 repeated_prompts=2 of_which_different_output=0
+ class 15 (1 containers):
+     ...8GT2XR r_conc_real:rep sh=003 L=a calls=311 repeated_prompts=7 of_which_different_output=2
+ class 16 (1 containers):
+     ...WRWJMR seqref_real:rep sh=002 L=a calls=306 repeated_prompts=7 of_which_different_output=0
+ class 17 (1 containers):
+     ...TCAD3R seqref_real:rep sh=003 L=a calls=308 repeated_prompts=4 of_which_different_output=2
+ class 18 (1 containers):
+     ...3NVPJR seqref_real_nopc:rep sh=001 L=a calls=314 repeated_prompts=6 of_which_different_output=0
+ class 19 (1 containers):
+     ...EJ8VVR seqref_real_nopc:rep sh=003 L=a calls=308 repeated_prompts=4 of_which_different_output=0
+ within-class pairs compared: 4; all exact: True; prompts 1186/1186
+ cross-class pairs compared: 152; exact pairs among them: 0; agreement rate min 0.493 median 0.663 max 0.893; pooled 11497/17342 = 0.663
+ class-by-class pooled agreement (k/n over container pairs with >= 20 shared prompts):
+    class 0 x class 0: 305/305 = 1.000 over 1 container pairs
+    class 0 x class 2: 932/1244 = 0.749 over 4 container pairs
+    class 0 x class 4: 104/156 = 0.667 over 2 container pairs
+    class 0 x class 5: 100/154 = 0.649 over 2 container pairs
+    class 0 x class 6: 110/164 = 0.671 over 2 container pairs
+    class 0 x class 7: 136/196 = 0.694 over 2 container pairs
+    class 0 x class 12: 115/163 = 0.706 over 2 container pairs
+    class 0 x class 13: 106/159 = 0.667 over 2 container pairs
+    class 0 x class 14: 136/204 = 0.667 over 2 container pairs
+    class 0 x class 15: 128/168 = 0.762 over 2 container pairs
+    class 1 x class 1: 291/291 = 1.000 over 1 container pairs
+    class 1 x class 4: 98/146 = 0.671 over 2 container pairs
+    class 1 x class 5: 100/166 = 0.602 over 2 container pairs
+    class 1 x class 6: 98/158 = 0.620 over 2 container pairs
+    class 1 x class 7: 82/146 = 0.562 over 2 container pairs
+    class 1 x class 10: 362/582 = 0.622 over 2 container pairs
+    class 1 x class 12: 112/152 = 0.737 over 2 container pairs
+    class 1 x class 13: 115/169 = 0.680 over 2 container pairs
+    class 1 x class 14: 90/148 = 0.608 over 2 container pairs
+    class 1 x class 15: 104/164 = 0.634 over 2 container pairs
+    class 1 x class 18: 479/599 = 0.800 over 2 container pairs
+    class 2 x class 2: 305/305 = 1.000 over 1 container pairs
+    class 2 x class 4: 104/156 = 0.667 over 2 container pairs
+    class 2 x class 5: 94/154 = 0.610 over 2 container pairs
+    class 2 x class 6: 110/164 = 0.671 over 2 container pairs
+    class 2 x class 7: 144/196 = 0.735 over 2 container pairs
+    class 2 x class 12: 117/163 = 0.718 over 2 container pairs
+    class 2 x class 13: 110/159 = 0.692 over 2 container pairs
+    class 2 x class 14: 138/204 = 0.676 over 2 container pairs
+    class 2 x class 15: 126/168 = 0.750 over 2 container pairs
+    class 3 x class 3: 285/285 = 1.000 over 1 container pairs
+    class 3 x class 4: 82/138 = 0.594 over 2 container pairs
+    class 3 x class 5: 112/178 = 0.629 over 2 container pairs
+    class 3 x class 6: 74/150 = 0.493 over 2 container pairs
+    class 3 x class 7: 104/142 = 0.732 over 2 container pairs
+    class 3 x class 8: 348/570 = 0.611 over 2 container pairs
+    class 3 x class 12: 95/143 = 0.664 over 2 container pairs
+    class 3 x class 13: 122/184 = 0.663 over 2 container pairs
+    class 3 x class 14: 105/143 = 0.734 over 2 container pairs
+    class 3 x class 15: 106/152 = 0.697 over 2 container pairs
+    class 3 x class 16: 358/584 = 0.613 over 2 container pairs
+    class 4 x class 8: 41/69 = 0.594 over 1 container pairs
+    class 4 x class 9: 62/93 = 0.667 over 1 container pairs
+    class 4 x class 10: 46/73 = 0.630 over 1 container pairs
+    class 4 x class 11: 65/93 = 0.699 over 1 container pairs
+    class 4 x class 12: 193/291 = 0.663 over 1 container pairs
+    class 4 x class 16: 43/69 = 0.623 over 1 container pairs
+    class 4 x class 17: 62/93 = 0.667 over 1 container pairs
+    class 4 x class 18: 46/73 = 0.630 over 1 container pairs
+    class 4 x class 19: 62/93 = 0.667 over 1 container pairs
+    class 5 x class 8: 60/89 = 0.674 over 1 container pairs
+    class 5 x class 9: 42/69 = 0.609 over 1 container pairs
+    class 5 x class 10: 57/83 = 0.687 over 1 container pairs
+    class 5 x class 11: 40/69 = 0.580 over 1 container pairs
+    class 5 x class 13: 192/299 = 0.642 over 1 container pairs
+    class 5 x class 16: 67/89 = 0.753 over 1 container pairs
+    class 5 x class 17: 44/69 = 0.638 over 1 container pairs
+    class 5 x class 18: 53/83 = 0.639 over 1 container pairs
+    class 5 x class 19: 42/69 = 0.609 over 1 container pairs
+    class 6 x class 8: 42/75 = 0.560 over 1 container pairs
+    class 6 x class 9: 44/74 = 0.595 over 1 container pairs
+    class 6 x class 10: 48/79 = 0.608 over 1 container pairs
+    class 6 x class 11: 47/74 = 0.635 over 1 container pairs
+    class 6 x class 15: 169/288 = 0.587 over 1 container pairs
+    class 6 x class 16: 40/75 = 0.533 over 1 container pairs
+    class 6 x class 17: 43/74 = 0.581 over 1 container pairs
+    class 6 x class 18: 49/79 = 0.620 over 1 container pairs
+    class 6 x class 19: 46/74 = 0.622 over 1 container pairs
+    class 7 x class 8: 53/71 = 0.746 over 1 container pairs
+    class 7 x class 9: 60/81 = 0.741 over 1 container pairs
+    class 7 x class 10: 39/73 = 0.534 over 1 container pairs
+    class 7 x class 11: 57/81 = 0.704 over 1 container pairs
+    class 7 x class 14: 195/299 = 0.652 over 1 container pairs
+    class 7 x class 16: 48/71 = 0.676 over 1 container pairs
+    class 7 x class 17: 49/81 = 0.605 over 1 container pairs
+    class 7 x class 18: 43/73 = 0.589 over 1 container pairs
+    class 7 x class 19: 53/81 = 0.654 over 1 container pairs
+    class 8 x class 12: 50/69 = 0.725 over 1 container pairs
+    class 8 x class 13: 57/89 = 0.640 over 1 container pairs
+    class 8 x class 14: 51/71 = 0.718 over 1 container pairs
+    class 8 x class 15: 42/75 = 0.560 over 1 container pairs
+    class 8 x class 16: 174/285 = 0.611 over 1 container pairs
+    class 9 x class 11: 183/292 = 0.627 over 1 container pairs
+    class 9 x class 12: 68/93 = 0.731 over 1 container pairs
+    class 9 x class 13: 38/69 = 0.551 over 1 container pairs
+    class 9 x class 14: 56/81 = 0.691 over 1 container pairs
+    class 9 x class 15: 42/74 = 0.568 over 1 container pairs
+    class 9 x class 17: 185/292 = 0.634 over 1 container pairs
+    class 9 x class 19: 186/292 = 0.637 over 1 container pairs
+    class 10 x class 12: 46/73 = 0.630 over 1 container pairs
+    class 10 x class 13: 60/83 = 0.723 over 1 container pairs
+    class 10 x class 14: 58/73 = 0.795 over 1 container pairs
+    class 10 x class 15: 47/79 = 0.595 over 1 container pairs
+    class 10 x class 18: 184/291 = 0.632 over 1 container pairs
+    class 11 x class 12: 60/93 = 0.645 over 1 container pairs
+    class 11 x class 13: 41/69 = 0.594 over 1 container pairs
+    class 11 x class 14: 56/81 = 0.691 over 1 container pairs
+    class 11 x class 15: 55/74 = 0.743 over 1 container pairs
+    class 11 x class 17: 180/292 = 0.616 over 1 container pairs
+    class 11 x class 19: 187/292 = 0.640 over 1 container pairs
+    class 12 x class 16: 48/74 = 0.649 over 1 container pairs
+    class 12 x class 17: 66/96 = 0.688 over 1 container pairs
+    class 12 x class 18: 55/79 = 0.696 over 1 container pairs
+    class 12 x class 19: 67/96 = 0.698 over 1 container pairs
+    class 13 x class 16: 77/95 = 0.811 over 1 container pairs
+    class 13 x class 17: 42/71 = 0.592 over 1 container pairs
+    class 13 x class 18: 61/86 = 0.709 over 1 container pairs
+    class 13 x class 19: 46/71 = 0.648 over 1 container pairs
+    class 14 x class 16: 51/72 = 0.708 over 1 container pairs
+    class 14 x class 17: 57/84 = 0.679 over 1 container pairs
+    class 14 x class 18: 52/75 = 0.693 over 1 container pairs
+    class 14 x class 19: 75/84 = 0.893 over 1 container pairs
+    class 15 x class 16: 47/77 = 0.610 over 1 container pairs
+    class 15 x class 17: 44/78 = 0.564 over 1 container pairs
+    class 15 x class 18: 64/85 = 0.753 over 1 container pairs
+    class 15 x class 19: 43/78 = 0.551 over 1 container pairs
+    class 17 x class 19: 198/304 = 0.651 over 1 container pairs
+ all compared pairs:
+    c0 ...XTEJCR x c0 ...5KAKKR: 305/305 = 1.000
+    c0 ...XTEJCR x c2 ...H29YBR: 227/305 = 0.744
+    c0 ...XTEJCR x c2 ...JY3ZNR: 227/305 = 0.744
+    c0 ...5KAKKR x c2 ...JY3ZNR: 251/329 = 0.763
+    c0 ...XTEJCR x c12 ...14REFR: 54/78 = 0.692
+    c0 ...XTEJCR x c13 ...V19CVR: 51/77 = 0.662
+    c0 ...XTEJCR x c14 ...Z8T26R: 64/98 = 0.653
+    c0 ...XTEJCR x c15 ...8GT2XR: 62/82 = 0.756
+    c1 ...MD6HCR x c1 ...0F3W1R: 291/291 = 1.000
+    c1 ...MD6HCR x c10 ...17AEZR: 181/291 = 0.622
+    c1 ...MD6HCR x c12 ...14REFR: 53/73 = 0.726
+    c1 ...MD6HCR x c13 ...V19CVR: 56/83 = 0.675
+    c1 ...MD6HCR x c14 ...Z8T26R: 44/73 = 0.603
+    c1 ...MD6HCR x c15 ...8GT2XR: 49/79 = 0.620
+    c1 ...MD6HCR x c18 ...3NVPJR: 231/291 = 0.794
+    c1 ...0F3W1R x c18 ...3NVPJR: 248/308 = 0.805
+    c2 ...H29YBR x c0 ...5KAKKR: 227/305 = 0.744
+    c2 ...H29YBR x c2 ...JY3ZNR: 305/305 = 1.000
+    c2 ...H29YBR x c12 ...14REFR: 55/78 = 0.705
+    c2 ...H29YBR x c13 ...V19CVR: 53/77 = 0.688
+    c2 ...H29YBR x c14 ...Z8T26R: 65/98 = 0.663
+    c2 ...H29YBR x c15 ...8GT2XR: 61/82 = 0.744
+    c3 ...4P5JKR x c3 ...D7C5RR: 285/285 = 1.000
+    c3 ...4P5JKR x c12 ...14REFR: 45/69 = 0.652
+    c3 ...4P5JKR x c13 ...V19CVR: 58/89 = 0.652
+    c3 ...4P5JKR x c14 ...Z8T26R: 52/71 = 0.732
+    c3 ...4P5JKR x c15 ...8GT2XR: 52/75 = 0.693
+    c3 ...4P5JKR x c16 ...WRWJMR: 172/285 = 0.604
+    c4 ...KF19NR x c0 ...XTEJCR: 52/78 = 0.667
+    c4 ...KF19NR x c0 ...5KAKKR: 52/78 = 0.667
+    c4 ...KF19NR x c1 ...MD6HCR: 49/73 = 0.671
+    c4 ...KF19NR x c1 ...0F3W1R: 49/73 = 0.671
+    c4 ...KF19NR x c2 ...H29YBR: 52/78 = 0.667
+    c4 ...KF19NR x c2 ...JY3ZNR: 52/78 = 0.667
+    c4 ...KF19NR x c3 ...4P5JKR: 41/69 = 0.594
+    c4 ...KF19NR x c3 ...D7C5RR: 41/69 = 0.594
+    c4 ...KF19NR x c8 ...7Y9BTR: 41/69 = 0.594
+    c4 ...KF19NR x c9 ...QWCKKR: 62/93 = 0.667
+    c4 ...KF19NR x c10 ...17AEZR: 46/73 = 0.630
+    c4 ...KF19NR x c11 ...Q0CXQR: 65/93 = 0.699
+    c4 ...KF19NR x c12 ...14REFR: 193/291 = 0.663
+    c4 ...KF19NR x c16 ...WRWJMR: 43/69 = 0.623
+    c4 ...KF19NR x c17 ...TCAD3R: 62/93 = 0.667
+    c4 ...KF19NR x c18 ...3NVPJR: 46/73 = 0.630
+    c4 ...KF19NR x c19 ...EJ8VVR: 62/93 = 0.667
+    c5 ...AZPJTR x c0 ...XTEJCR: 50/77 = 0.649
+    c5 ...AZPJTR x c0 ...5KAKKR: 50/77 = 0.649
+    c5 ...AZPJTR x c1 ...MD6HCR: 50/83 = 0.602
+    c5 ...AZPJTR x c1 ...0F3W1R: 50/83 = 0.602
+    c5 ...AZPJTR x c2 ...H29YBR: 47/77 = 0.610
+    c5 ...AZPJTR x c2 ...JY3ZNR: 47/77 = 0.610
+    c5 ...AZPJTR x c3 ...4P5JKR: 56/89 = 0.629
+    c5 ...AZPJTR x c3 ...D7C5RR: 56/89 = 0.629
+    c5 ...AZPJTR x c8 ...7Y9BTR: 60/89 = 0.674
+    c5 ...AZPJTR x c9 ...QWCKKR: 42/69 = 0.609
+    c5 ...AZPJTR x c10 ...17AEZR: 57/83 = 0.687
+    c5 ...AZPJTR x c11 ...Q0CXQR: 40/69 = 0.580
+    c5 ...AZPJTR x c13 ...V19CVR: 192/299 = 0.642
+    c5 ...AZPJTR x c16 ...WRWJMR: 67/89 = 0.753
+    c5 ...AZPJTR x c17 ...TCAD3R: 44/69 = 0.638
+    c5 ...AZPJTR x c18 ...3NVPJR: 53/83 = 0.639
+    c5 ...AZPJTR x c19 ...EJ8VVR: 42/69 = 0.609
+    c6 ...720Y8R x c0 ...XTEJCR: 55/82 = 0.671
+    c6 ...720Y8R x c0 ...5KAKKR: 55/82 = 0.671
+    c6 ...720Y8R x c1 ...MD6HCR: 49/79 = 0.620
+    c6 ...720Y8R x c1 ...0F3W1R: 49/79 = 0.620
+    c6 ...720Y8R x c2 ...H29YBR: 55/82 = 0.671
+    c6 ...720Y8R x c2 ...JY3ZNR: 55/82 = 0.671
+    c6 ...720Y8R x c3 ...4P5JKR: 37/75 = 0.493
+    c6 ...720Y8R x c3 ...D7C5RR: 37/75 = 0.493
+    c6 ...720Y8R x c8 ...7Y9BTR: 42/75 = 0.560
+    c6 ...720Y8R x c9 ...QWCKKR: 44/74 = 0.595
+    c6 ...720Y8R x c10 ...17AEZR: 48/79 = 0.608
+    c6 ...720Y8R x c11 ...Q0CXQR: 47/74 = 0.635
+    c6 ...720Y8R x c15 ...8GT2XR: 169/288 = 0.587
+    c6 ...720Y8R x c16 ...WRWJMR: 40/75 = 0.533
+    c6 ...720Y8R x c17 ...TCAD3R: 43/74 = 0.581
+    c6 ...720Y8R x c18 ...3NVPJR: 49/79 = 0.620
+    c6 ...720Y8R x c19 ...EJ8VVR: 46/74 = 0.622
+    c7 ...J6308R x c0 ...XTEJCR: 68/98 = 0.694
+    c7 ...J6308R x c0 ...5KAKKR: 68/98 = 0.694
+    c7 ...J6308R x c1 ...MD6HCR: 41/73 = 0.562
+    c7 ...J6308R x c1 ...0F3W1R: 41/73 = 0.562
+    c7 ...J6308R x c2 ...H29YBR: 72/98 = 0.735
+    c7 ...J6308R x c2 ...JY3ZNR: 72/98 = 0.735
+    c7 ...J6308R x c3 ...4P5JKR: 52/71 = 0.732
+    c7 ...J6308R x c3 ...D7C5RR: 52/71 = 0.732
+    c7 ...J6308R x c8 ...7Y9BTR: 53/71 = 0.746
+    c7 ...J6308R x c9 ...QWCKKR: 60/81 = 0.741
+    c7 ...J6308R x c10 ...17AEZR: 39/73 = 0.534
+    c7 ...J6308R x c11 ...Q0CXQR: 57/81 = 0.704
+    c7 ...J6308R x c14 ...Z8T26R: 195/299 = 0.652
+    c7 ...J6308R x c16 ...WRWJMR: 48/71 = 0.676
+    c7 ...J6308R x c17 ...TCAD3R: 49/81 = 0.605
+    c7 ...J6308R x c18 ...3NVPJR: 43/73 = 0.589
+    c7 ...J6308R x c19 ...EJ8VVR: 53/81 = 0.654
+    c8 ...7Y9BTR x c3 ...4P5JKR: 174/285 = 0.611
+    c8 ...7Y9BTR x c3 ...D7C5RR: 174/285 = 0.611
+    c8 ...7Y9BTR x c12 ...14REFR: 50/69 = 0.725
+    c8 ...7Y9BTR x c13 ...V19CVR: 57/89 = 0.640
+    c8 ...7Y9BTR x c14 ...Z8T26R: 51/71 = 0.718
+    c8 ...7Y9BTR x c15 ...8GT2XR: 42/75 = 0.560
+    c8 ...7Y9BTR x c16 ...WRWJMR: 174/285 = 0.611
+    c9 ...QWCKKR x c11 ...Q0CXQR: 183/292 = 0.627
+    c9 ...QWCKKR x c12 ...14REFR: 68/93 = 0.731
+    c9 ...QWCKKR x c13 ...V19CVR: 38/69 = 0.551
+    c9 ...QWCKKR x c14 ...Z8T26R: 56/81 = 0.691
+    c9 ...QWCKKR x c15 ...8GT2XR: 42/74 = 0.568
+    c9 ...QWCKKR x c17 ...TCAD3R: 185/292 = 0.634
+    c9 ...QWCKKR x c19 ...EJ8VVR: 186/292 = 0.637
+    c10 ...17AEZR x c1 ...0F3W1R: 181/291 = 0.622
+    c10 ...17AEZR x c12 ...14REFR: 46/73 = 0.630
+    c10 ...17AEZR x c13 ...V19CVR: 60/83 = 0.723
+    c10 ...17AEZR x c14 ...Z8T26R: 58/73 = 0.795
+    c10 ...17AEZR x c15 ...8GT2XR: 47/79 = 0.595
+    c10 ...17AEZR x c18 ...3NVPJR: 184/291 = 0.632
+    c11 ...Q0CXQR x c12 ...14REFR: 60/93 = 0.645
+    c11 ...Q0CXQR x c13 ...V19CVR: 41/69 = 0.594
+    c11 ...Q0CXQR x c14 ...Z8T26R: 56/81 = 0.691
+    c11 ...Q0CXQR x c15 ...8GT2XR: 55/74 = 0.743
+    c11 ...Q0CXQR x c17 ...TCAD3R: 180/292 = 0.616
+    c11 ...Q0CXQR x c19 ...EJ8VVR: 187/292 = 0.640
+    c12 ...14REFR x c0 ...5KAKKR: 61/85 = 0.718
+    c12 ...14REFR x c1 ...0F3W1R: 59/79 = 0.747
+    c12 ...14REFR x c2 ...JY3ZNR: 62/85 = 0.729
+    c12 ...14REFR x c3 ...D7C5RR: 50/74 = 0.676
+    c12 ...14REFR x c16 ...WRWJMR: 48/74 = 0.649
+    c12 ...14REFR x c17 ...TCAD3R: 66/96 = 0.688
+    c12 ...14REFR x c18 ...3NVPJR: 55/79 = 0.696
+    c12 ...14REFR x c19 ...EJ8VVR: 67/96 = 0.698
+    c13 ...V19CVR x c0 ...5KAKKR: 55/82 = 0.671
+    c13 ...V19CVR x c1 ...0F3W1R: 59/86 = 0.686
+    c13 ...V19CVR x c2 ...JY3ZNR: 57/82 = 0.695
+    c13 ...V19CVR x c3 ...D7C5RR: 64/95 = 0.674
+    c13 ...V19CVR x c16 ...WRWJMR: 77/95 = 0.811
+    c13 ...V19CVR x c17 ...TCAD3R: 42/71 = 0.592
+    c13 ...V19CVR x c18 ...3NVPJR: 61/86 = 0.709
+    c13 ...V19CVR x c19 ...EJ8VVR: 46/71 = 0.648
+    c14 ...Z8T26R x c0 ...5KAKKR: 72/106 = 0.679
+    c14 ...Z8T26R x c1 ...0F3W1R: 46/75 = 0.613
+    c14 ...Z8T26R x c2 ...JY3ZNR: 73/106 = 0.689
+    c14 ...Z8T26R x c3 ...D7C5RR: 53/72 = 0.736
+    c14 ...Z8T26R x c16 ...WRWJMR: 51/72 = 0.708
+    c14 ...Z8T26R x c17 ...TCAD3R: 57/84 = 0.679
+    c14 ...Z8T26R x c18 ...3NVPJR: 52/75 = 0.693
+    c14 ...Z8T26R x c19 ...EJ8VVR: 75/84 = 0.893
+    c15 ...8GT2XR x c0 ...5KAKKR: 66/86 = 0.767
+    c15 ...8GT2XR x c1 ...0F3W1R: 55/85 = 0.647
+    c15 ...8GT2XR x c2 ...JY3ZNR: 65/86 = 0.756
+    c15 ...8GT2XR x c3 ...D7C5RR: 54/77 = 0.701
+    c15 ...8GT2XR x c16 ...WRWJMR: 47/77 = 0.610
+    c15 ...8GT2XR x c17 ...TCAD3R: 44/78 = 0.564
+    c15 ...8GT2XR x c18 ...3NVPJR: 64/85 = 0.753
+    c15 ...8GT2XR x c19 ...EJ8VVR: 43/78 = 0.551
+    c16 ...WRWJMR x c3 ...D7C5RR: 186/299 = 0.622
+    c17 ...TCAD3R x c19 ...EJ8VVR: 198/304 = 0.651
+
+== 7B batch-invariant mode on H100 (layouts c and c1), for contrast: 13 containers ==
+ class 0 (3 containers):
+     ...ABQNRR main_real:cap sh=000/003 L=c calls=595 repeated_prompts=25 of_which_different_output=0
+     ...XB205R main_real:rep sh=000 L=c calls=321 repeated_prompts=9 of_which_different_output=0
+     ...EFDZ0R main_real:rep sh=003 L=c calls=311 repeated_prompts=7 of_which_different_output=0
+ class 1 (3 containers):
+     ...WJDC5R p0_real:cap sh=000.B L=c calls=250 repeated_prompts=4 of_which_different_output=0
+     ...X9JAKR p0_real:cap sh=000.A L=c calls=750 repeated_prompts=504 of_which_different_output=0
+     ...A7GATR p0_real:cap sh=000.C L=c calls=250 repeated_prompts=4 of_which_different_output=0
+ class 2 (3 containers):
+     ...G14AXR p0_real:cap sh=001.A L=c calls=750 repeated_prompts=507 of_which_different_output=0
+     ...PA0QSR p0_real:cap sh=001.B L=c calls=250 repeated_prompts=7 of_which_different_output=0
+     ...VNHQ7R p0_real:cap sh=001.C L=c calls=250 repeated_prompts=7 of_which_different_output=0
+ class 3 (2 containers):
+     ...5VQCDR main_real:cap sh=002 L=c calls=301 repeated_prompts=2 of_which_different_output=0
+     ...7VGQ6R main_real:rep sh=002 L=c calls=315 repeated_prompts=2 of_which_different_output=0
+ class 4 (2 containers):
+     ...P6B3CR main_real:cap sh=001 L=c calls=304 repeated_prompts=5 of_which_different_output=0
+     ...7NDPDR main_real:rep sh=001 L=c calls=320 repeated_prompts=5 of_which_different_output=0
+ within-class pairs compared: 10; all exact: True; prompts 2644/2644
+ cross-class pairs compared: 0 (every compared pair is exact; classes are separate only because the containers share fewer than 20 prompts)
+ class-by-class pooled agreement (k/n over container pairs with >= 20 shared prompts):
+    class 0 x class 0: 579/579 = 1.000 over 2 container pairs
+    class 1 x class 1: 738/738 = 1.000 over 3 container pairs
+    class 2 x class 2: 729/729 = 1.000 over 3 container pairs
+    class 3 x class 3: 299/299 = 1.000 over 1 container pairs
+    class 4 x class 4: 299/299 = 1.000 over 1 container pairs
+ all compared pairs:
+    c0 ...ABQNRR x c0 ...XB205R: 291/291 = 1.000
+    c0 ...ABQNRR x c0 ...EFDZ0R: 288/288 = 1.000
+    c1 ...WJDC5R x c1 ...X9JAKR: 246/246 = 1.000
+    c1 ...WJDC5R x c1 ...A7GATR: 246/246 = 1.000
+    c1 ...X9JAKR x c1 ...A7GATR: 246/246 = 1.000
+    c2 ...G14AXR x c2 ...PA0QSR: 243/243 = 1.000
+    c2 ...G14AXR x c2 ...VNHQ7R: 243/243 = 1.000
+    c2 ...PA0QSR x c2 ...VNHQ7R: 243/243 = 1.000
+    c3 ...5VQCDR x c3 ...7VGQ6R: 299/299 = 1.000
+    c4 ...P6B3CR x c4 ...7NDPDR: 299/299 = 1.000
+
+== 1.5B default mode, one in flight (layout a): 10 containers ==
+ class 0 (2 containers):
+     ...HEARRR seqref:cap sh=000 L=a calls=295 repeated_prompts=4 of_which_different_output=0
+     ...K4PMXR seqref:rep sh=000 L=a calls=309 repeated_prompts=4 of_which_different_output=0
+ class 1 (2 containers):
+     ...76281R seqref:cap sh=002 L=a calls=302 repeated_prompts=5 of_which_different_output=0
+     ...R4VB8R seqref:rep sh=002 L=a calls=315 repeated_prompts=5 of_which_different_output=0
+ class 2 (2 containers):
+     ...X6WK3R seqref:cap sh=001 L=a calls=307 repeated_prompts=5 of_which_different_output=0
+     ...S25ZTR seqref:rep sh=001 L=a calls=327 repeated_prompts=5 of_which_different_output=0
+ class 3 (2 containers):
+     ...S5FAAR seqref:cap sh=003 L=a calls=296 repeated_prompts=14 of_which_different_output=0
+     ...V4QP1R seqref:rep sh=003 L=a calls=316 repeated_prompts=14 of_which_different_output=0
+ class 4 (1 containers):
+     ...845Z8R r_conc:rep sh=000 L=a calls=647 repeated_prompts=22 of_which_different_output=0
+ class 5 (1 containers):
+     ...07VXYR r_conc:rep sh=001 L=a calls=629 repeated_prompts=22 of_which_different_output=0
+ within-class pairs compared: 4; all exact: True; prompts 1172/1172
+ cross-class pairs compared: 16; exact pairs among them: 0; agreement rate min 0.619 median 0.780 max 0.869; pooled 1849/2473 = 0.748
+ class-by-class pooled agreement (k/n over container pairs with >= 20 shared prompts):
+    class 0 x class 0: 291/291 = 1.000 over 1 container pairs
+    class 0 x class 4: 192/304 = 0.632 over 2 container pairs
+    class 0 x class 5: 236/310 = 0.761 over 2 container pairs
+    class 1 x class 1: 297/297 = 1.000 over 1 container pairs
+    class 1 x class 4: 271/313 = 0.866 over 2 container pairs
+    class 1 x class 5: 192/298 = 0.644 over 2 container pairs
+    class 2 x class 2: 302/302 = 1.000 over 1 container pairs
+    class 2 x class 4: 264/330 = 0.800 over 2 container pairs
+    class 2 x class 5: 254/314 = 0.809 over 2 container pairs
+    class 3 x class 3: 282/282 = 1.000 over 1 container pairs
+    class 3 x class 4: 249/301 = 0.827 over 2 container pairs
+    class 3 x class 5: 191/303 = 0.630 over 2 container pairs
+ all compared pairs:
+    c0 ...HEARRR x c0 ...K4PMXR: 291/291 = 1.000
+    c0 ...HEARRR x c4 ...845Z8R: 92/148 = 0.622
+    c0 ...K4PMXR x c4 ...845Z8R: 100/156 = 0.641
+    c0 ...HEARRR x c5 ...07VXYR: 115/152 = 0.757
+    c0 ...K4PMXR x c5 ...07VXYR: 121/158 = 0.766
+    c1 ...76281R x c1 ...R4VB8R: 297/297 = 1.000
+    c1 ...76281R x c4 ...845Z8R: 132/153 = 0.863
+    c1 ...R4VB8R x c4 ...845Z8R: 139/160 = 0.869
+    c1 ...76281R x c5 ...07VXYR: 93/146 = 0.637
+    c1 ...R4VB8R x c5 ...07VXYR: 99/152 = 0.651
+    c2 ...X6WK3R x c2 ...S25ZTR: 302/302 = 1.000
+    c2 ...X6WK3R x c4 ...845Z8R: 127/160 = 0.794
+    c2 ...S25ZTR x c4 ...845Z8R: 137/170 = 0.806
+    c2 ...X6WK3R x c5 ...07VXYR: 122/152 = 0.803
+    c2 ...S25ZTR x c5 ...07VXYR: 132/162 = 0.815
+    c3 ...S5FAAR x c3 ...V4QP1R: 282/282 = 1.000
+    c3 ...S5FAAR x c4 ...845Z8R: 119/145 = 0.821
+    c3 ...V4QP1R x c4 ...845Z8R: 130/156 = 0.833
+    c3 ...S5FAAR x c5 ...07VXYR: 91/147 = 0.619
+    c3 ...V4QP1R x c5 ...07VXYR: 100/156 = 0.641
+
+== 1.5B default mode, one in flight plus the 16-in-flight captures (layouts a and d): 12 containers ==
+ class 0 (2 containers):
+     ...HEARRR seqref:cap sh=000 L=a calls=295 repeated_prompts=4 of_which_different_output=0
+     ...K4PMXR seqref:rep sh=000 L=a calls=309 repeated_prompts=4 of_which_different_output=0
+ class 1 (2 containers):
+     ...76281R seqref:cap sh=002 L=a calls=302 repeated_prompts=5 of_which_different_output=0
+     ...R4VB8R seqref:rep sh=002 L=a calls=315 repeated_prompts=5 of_which_different_output=0
+ class 2 (2 containers):
+     ...X6WK3R seqref:cap sh=001 L=a calls=307 repeated_prompts=5 of_which_different_output=0
+     ...S25ZTR seqref:rep sh=001 L=a calls=327 repeated_prompts=5 of_which_different_output=0
+ class 3 (2 containers):
+     ...S5FAAR seqref:cap sh=003 L=a calls=296 repeated_prompts=14 of_which_different_output=0
+     ...V4QP1R seqref:rep sh=003 L=a calls=316 repeated_prompts=14 of_which_different_output=0
+ class 4 (1 containers):
+     ...TWZ40R r_conc:cap sh=000 L=d calls=606 repeated_prompts=22 of_which_different_output=2
+ class 5 (1 containers):
+     ...MQF5RR r_conc:cap sh=001 L=d calls=594 repeated_prompts=22 of_which_different_output=1
+ class 6 (1 containers):
+     ...845Z8R r_conc:rep sh=000 L=a calls=647 repeated_prompts=22 of_which_different_output=0
+ class 7 (1 containers):
+     ...07VXYR r_conc:rep sh=001 L=a calls=629 repeated_prompts=22 of_which_different_output=0
+ within-class pairs compared: 4; all exact: True; prompts 1172/1172
+ cross-class pairs compared: 34; exact pairs among them: 0; agreement rate min 0.554 median 0.636 max 0.869; pooled 3987/6027 = 0.662
+ class-by-class pooled agreement (k/n over container pairs with >= 20 shared prompts):
+    class 0 x class 0: 291/291 = 1.000 over 1 container pairs
+    class 0 x class 4: 164/296 = 0.554 over 2 container pairs
+    class 0 x class 5: 174/302 = 0.576 over 2 container pairs
+    class 0 x class 6: 192/304 = 0.632 over 2 container pairs
+    class 0 x class 7: 236/310 = 0.761 over 2 container pairs
+    class 1 x class 1: 297/297 = 1.000 over 1 container pairs
+    class 1 x class 4: 178/302 = 0.589 over 2 container pairs
+    class 1 x class 5: 166/292 = 0.568 over 2 container pairs
+    class 1 x class 6: 271/313 = 0.866 over 2 container pairs
+    class 1 x class 7: 192/298 = 0.644 over 2 container pairs
+    class 2 x class 2: 302/302 = 1.000 over 1 container pairs
+    class 2 x class 4: 214/320 = 0.669 over 2 container pairs
+    class 2 x class 5: 192/302 = 0.636 over 2 container pairs
+    class 2 x class 6: 264/330 = 0.800 over 2 container pairs
+    class 2 x class 7: 254/314 = 0.809 over 2 container pairs
+    class 3 x class 3: 282/282 = 1.000 over 1 container pairs
+    class 3 x class 4: 164/290 = 0.566 over 2 container pairs
+    class 3 x class 5: 182/294 = 0.619 over 2 container pairs
+    class 3 x class 6: 249/301 = 0.827 over 2 container pairs
+    class 3 x class 7: 191/303 = 0.630 over 2 container pairs
+    class 4 x class 6: 341/584 = 0.584 over 1 container pairs
+    class 5 x class 7: 363/572 = 0.635 over 1 container pairs
+ all compared pairs:
+    c0 ...HEARRR x c0 ...K4PMXR: 291/291 = 1.000
+    c0 ...HEARRR x c6 ...845Z8R: 92/148 = 0.622
+    c0 ...K4PMXR x c6 ...845Z8R: 100/156 = 0.641
+    c0 ...HEARRR x c7 ...07VXYR: 115/152 = 0.757
+    c0 ...K4PMXR x c7 ...07VXYR: 121/158 = 0.766
+    c1 ...76281R x c1 ...R4VB8R: 297/297 = 1.000
+    c1 ...76281R x c6 ...845Z8R: 132/153 = 0.863
+    c1 ...R4VB8R x c6 ...845Z8R: 139/160 = 0.869
+    c1 ...76281R x c7 ...07VXYR: 93/146 = 0.637
+    c1 ...R4VB8R x c7 ...07VXYR: 99/152 = 0.651
+    c2 ...X6WK3R x c2 ...S25ZTR: 302/302 = 1.000
+    c2 ...X6WK3R x c6 ...845Z8R: 127/160 = 0.794
+    c2 ...S25ZTR x c6 ...845Z8R: 137/170 = 0.806
+    c2 ...X6WK3R x c7 ...07VXYR: 122/152 = 0.803
+    c2 ...S25ZTR x c7 ...07VXYR: 132/162 = 0.815
+    c3 ...S5FAAR x c3 ...V4QP1R: 282/282 = 1.000
+    c3 ...S5FAAR x c6 ...845Z8R: 119/145 = 0.821
+    c3 ...V4QP1R x c6 ...845Z8R: 130/156 = 0.833
+    c3 ...S5FAAR x c7 ...07VXYR: 91/147 = 0.619
+    c3 ...V4QP1R x c7 ...07VXYR: 100/156 = 0.641
+    c4 ...TWZ40R x c0 ...HEARRR: 82/148 = 0.554
+    c4 ...TWZ40R x c0 ...K4PMXR: 82/148 = 0.554
+    c4 ...TWZ40R x c1 ...76281R: 89/151 = 0.589
+    c4 ...TWZ40R x c1 ...R4VB8R: 89/151 = 0.589
+    c4 ...TWZ40R x c2 ...X6WK3R: 107/160 = 0.669
+    c4 ...TWZ40R x c2 ...S25ZTR: 107/160 = 0.669
+    c4 ...TWZ40R x c3 ...S5FAAR: 82/145 = 0.566
+    c4 ...TWZ40R x c3 ...V4QP1R: 82/145 = 0.566
+    c4 ...TWZ40R x c6 ...845Z8R: 341/584 = 0.584
+    c5 ...MQF5RR x c0 ...HEARRR: 87/151 = 0.576
+    c5 ...MQF5RR x c0 ...K4PMXR: 87/151 = 0.576
+    c5 ...MQF5RR x c1 ...76281R: 83/146 = 0.568
+    c5 ...MQF5RR x c1 ...R4VB8R: 83/146 = 0.568
+    c5 ...MQF5RR x c2 ...X6WK3R: 96/151 = 0.636
+    c5 ...MQF5RR x c2 ...S25ZTR: 96/151 = 0.636
+    c5 ...MQF5RR x c3 ...S5FAAR: 91/147 = 0.619
+    c5 ...MQF5RR x c3 ...V4QP1R: 91/147 = 0.619
+    c5 ...MQF5RR x c7 ...07VXYR: 363/572 = 0.635
+
+== 1.5B batch-invariant mode on H100 (layouts c and c1), for contrast: 17 containers ==
+ class 0 (7 containers):
+     ...ABQNRR main:cap sh=001/003/005 L=c calls=1791 repeated_prompts=100 of_which_different_output=0
+     ...5VQCDR main:cap sh=000/004/007 L=c calls=1798 repeated_prompts=101 of_which_different_output=0
+     ...P6B3CR main:cap sh=002/006 L=c calls=1211 repeated_prompts=70 of_which_different_output=0
+     ...XB205R f_template:rep,main:rep sh=000/004 L=c calls=1848 repeated_prompts=93 of_which_different_output=0
+     ...7NDPDR main:rep sh=001/005 L=c calls=1265 repeated_prompts=68 of_which_different_output=0
+     ...7VGQ6R f_corpus:rep,f_template:rep,main:rep sh=000/001/002/006 L=c calls=1893 repeated_prompts=92 of_which_different_output=0
+     ...EFDZ0R f_corpus:rep,main:rep sh=001/003/007 L=c calls=1298 repeated_prompts=40 of_which_different_output=0
+ class 1 (3 containers):
+     ...TMXH6R p0_det:cap sh=000.B L=c calls=500 repeated_prompts=20 of_which_different_output=0
+     ...5YV8QR p0_det:cap sh=000.A L=c calls=1500 repeated_prompts=1020 of_which_different_output=0
+     ...QTJHWR p0_det:cap sh=000.C L=c calls=500 repeated_prompts=20 of_which_different_output=0
+ class 2 (3 containers):
+     ...1646DR r_seed:cap sh=000/003 L=c1 calls=584 repeated_prompts=0 of_which_different_output=0
+     ...A7M27R r_seed:rep sh=000 L=c1 calls=305 repeated_prompts=0 of_which_different_output=0
+     ...ESJQMR r_seed:rep sh=003 L=c1 calls=313 repeated_prompts=0 of_which_different_output=0
+ class 3 (2 containers):
+     ...0MV7XR r_seed:cap sh=001 L=c1 calls=299 repeated_prompts=0 of_which_different_output=0
+     ...EDMSER r_seed:rep sh=001 L=c1 calls=319 repeated_prompts=0 of_which_different_output=0
+ class 4 (2 containers):
+     ...F822XR r_seed:cap sh=002 L=c1 calls=293 repeated_prompts=0 of_which_different_output=0
+     ...XMNJQR r_seed:rep sh=002 L=c1 calls=306 repeated_prompts=0 of_which_different_output=0
+ within-class pairs compared: 28; all exact: True; prompts 7680/7680
+ cross-class pairs compared: 0 (every compared pair is exact; classes are separate only because the containers share fewer than 20 prompts)
+ class-by-class pooled agreement (k/n over container pairs with >= 20 shared prompts):
+    class 0 x class 0: 5064/5064 = 1.000 over 21 container pairs
+    class 1 x class 1: 1440/1440 = 1.000 over 3 container pairs
+    class 2 x class 2: 584/584 = 1.000 over 2 container pairs
+    class 3 x class 3: 299/299 = 1.000 over 1 container pairs
+    class 4 x class 4: 293/293 = 1.000 over 1 container pairs
+ all compared pairs:
+    c0 ...ABQNRR x c0 ...5VQCDR: 36/36 = 1.000
+    c0 ...ABQNRR x c0 ...P6B3CR: 28/28 = 1.000
+    c0 ...ABQNRR x c0 ...XB205R: 34/34 = 1.000
+    c0 ...ABQNRR x c0 ...7NDPDR: 1127/1127 = 1.000
+    c0 ...ABQNRR x c0 ...7VGQ6R: 28/28 = 1.000
+    c0 ...ABQNRR x c0 ...EFDZ0R: 586/586 = 1.000
+    c0 ...5VQCDR x c0 ...P6B3CR: 36/36 = 1.000
+    c0 ...5VQCDR x c0 ...XB205R: 1133/1133 = 1.000
+    c0 ...5VQCDR x c0 ...7NDPDR: 32/32 = 1.000
+    c0 ...5VQCDR x c0 ...7VGQ6R: 36/36 = 1.000
+    c0 ...5VQCDR x c0 ...EFDZ0R: 591/591 = 1.000
+    c0 ...P6B3CR x c0 ...XB205R: 30/30 = 1.000
+    c0 ...P6B3CR x c0 ...7NDPDR: 24/24 = 1.000
+    c0 ...P6B3CR x c0 ...7VGQ6R: 1141/1141 = 1.000
+    c0 ...P6B3CR x c0 ...EFDZ0R: 28/28 = 1.000
+    c0 ...XB205R x c0 ...7NDPDR: 30/30 = 1.000
+    c0 ...XB205R x c0 ...7VGQ6R: 43/43 = 1.000
+    c0 ...XB205R x c0 ...EFDZ0R: 27/27 = 1.000
+    c0 ...7NDPDR x c0 ...7VGQ6R: 24/24 = 1.000
+    c0 ...7NDPDR x c0 ...EFDZ0R: 22/22 = 1.000
+    c0 ...7VGQ6R x c0 ...EFDZ0R: 28/28 = 1.000
+    c1 ...TMXH6R x c1 ...5YV8QR: 480/480 = 1.000
+    c1 ...TMXH6R x c1 ...QTJHWR: 480/480 = 1.000
+    c1 ...5YV8QR x c1 ...QTJHWR: 480/480 = 1.000
+    c2 ...1646DR x c2 ...A7M27R: 291/291 = 1.000
+    c2 ...1646DR x c2 ...ESJQMR: 293/293 = 1.000
+    c3 ...0MV7XR x c3 ...EDMSER: 299/299 = 1.000
+    c4 ...F822XR x c4 ...XMNJQR: 293/293 = 1.000

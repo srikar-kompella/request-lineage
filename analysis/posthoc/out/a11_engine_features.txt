@@ -1,0 +1,716 @@
+engines: 76; feature table: out/a11_engine_features.csv
+
+== features with a single value across all 76 engines ==
+  driver = 610.57.04
+  vllm = 0.33.0
+  ran_as_specified = True
+  fs = 9P
+  attn = FLASH_ATTN
+  runner = V2
+  kv_layout = LBNHC
+  dtype = torch.bfloat16
+  enforce_eager = False
+  chunked_prefill = True
+  seed_cfg = 0
+  cudagraph_mode = FULL_AND_PIECEWISE
+  combo_kernels = True
+  benchmark_combo_kernel = True
+  chat_template_fmt = string
+  jit_warmup_s = 0.00
+  cudagraph_captures = 2
+
+== features that vary, by (model, batch-invariant) ==
+  model:
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'H100 80GB HBM3'): Qwen2.5-1.5B-Instruct x22
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'L4'): Qwen2.5-1.5B-Instruct x1
+      ('Qwen2.5-1.5B-Instruct', 'default', 'H100 80GB HBM3'): Qwen2.5-1.5B-Instruct x12
+      ('Qwen2.5-7B-Instruct', 'BI', 'H100 80GB HBM3'): Qwen2.5-7B-Instruct x13
+      ('Qwen2.5-7B-Instruct', 'BI', 'L4'): Qwen2.5-7B-Instruct x1
+      ('Qwen2.5-7B-Instruct', 'default', 'H100 80GB HBM3'): Qwen2.5-7B-Instruct x24
+      ('Qwen3-1.7B', 'BI', 'H100 80GB HBM3'): Qwen3-1.7B x3
+  bi:
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'H100 80GB HBM3'): True x22
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'L4'): True x1
+      ('Qwen2.5-1.5B-Instruct', 'default', 'H100 80GB HBM3'): False x12
+      ('Qwen2.5-7B-Instruct', 'BI', 'H100 80GB HBM3'): True x13
+      ('Qwen2.5-7B-Instruct', 'BI', 'L4'): True x1
+      ('Qwen2.5-7B-Instruct', 'default', 'H100 80GB HBM3'): False x24
+      ('Qwen3-1.7B', 'BI', 'H100 80GB HBM3'): True x3
+  gpu:
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'H100 80GB HBM3'): NVIDIA H100 80GB HBM3 x22
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'L4'): NVIDIA L4 x1
+      ('Qwen2.5-1.5B-Instruct', 'default', 'H100 80GB HBM3'): NVIDIA H100 80GB HBM3 x12
+      ('Qwen2.5-7B-Instruct', 'BI', 'H100 80GB HBM3'): NVIDIA H100 80GB HBM3 x13
+      ('Qwen2.5-7B-Instruct', 'BI', 'L4'): NVIDIA L4 x1
+      ('Qwen2.5-7B-Instruct', 'default', 'H100 80GB HBM3'): NVIDIA H100 80GB HBM3 x24
+      ('Qwen3-1.7B', 'BI', 'H100 80GB HBM3'): NVIDIA H100 80GB HBM3 x3
+  gpu_mem:
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'H100 80GB HBM3'): 81559 MiB x22
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'L4'): 23034 MiB x1
+      ('Qwen2.5-1.5B-Instruct', 'default', 'H100 80GB HBM3'): 81559 MiB x12
+      ('Qwen2.5-7B-Instruct', 'BI', 'H100 80GB HBM3'): 81559 MiB x13
+      ('Qwen2.5-7B-Instruct', 'BI', 'L4'): 23034 MiB x1
+      ('Qwen2.5-7B-Instruct', 'default', 'H100 80GB HBM3'): 81559 MiB x24
+      ('Qwen3-1.7B', 'BI', 'H100 80GB HBM3'): 81559 MiB x3
+  revision:
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'H100 80GB HBM3'): 989aa798 x22
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'L4'): 989aa798 x1
+      ('Qwen2.5-1.5B-Instruct', 'default', 'H100 80GB HBM3'): 989aa798 x12
+      ('Qwen2.5-7B-Instruct', 'BI', 'H100 80GB HBM3'): a09a3545 x13
+      ('Qwen2.5-7B-Instruct', 'BI', 'L4'): a09a3545 x1
+      ('Qwen2.5-7B-Instruct', 'default', 'H100 80GB HBM3'): a09a3545 x24
+      ('Qwen3-1.7B', 'BI', 'H100 80GB HBM3'): 70d244cc x3
+  argv:
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'H100 80GB HBM3'): --revision 989aa7980e4cf806f80c7fef2b1adb7bc71aa306 --served-model-nam x22
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'L4'): --revision 989aa7980e4cf806f80c7fef2b1adb7bc71aa306 --served-model-nam x1
+      ('Qwen2.5-1.5B-Instruct', 'default', 'H100 80GB HBM3'): --revision 989aa7980e4cf806f80c7fef2b1adb7bc71aa306 --served-model-nam x12
+      ('Qwen2.5-7B-Instruct', 'BI', 'H100 80GB HBM3'): --revision a09a35458c702b33eeacc393d103063234e8bc28 --served-model-nam x13
+      ('Qwen2.5-7B-Instruct', 'BI', 'L4'): --revision a09a35458c702b33eeacc393d103063234e8bc28 --served-model-nam x1
+      ('Qwen2.5-7B-Instruct', 'default', 'H100 80GB HBM3'): --revision a09a35458c702b33eeacc393d103063234e8bc28 --served-model-nam x24
+      ('Qwen3-1.7B', 'BI', 'H100 80GB HBM3'): --revision 70d244cc86ccca08cf5af4e1e306ecf908b1ad5e --served-model-nam x3
+  env:
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'H100 80GB HBM3'): {"VLLM_BATCH_INVARIANT":"1","VLLM_USE_FLASHINFER_SAMPLER":"0"} x22
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'L4'): {"VLLM_BATCH_INVARIANT":"1","VLLM_USE_FLASHINFER_SAMPLER":"0"} x1
+      ('Qwen2.5-1.5B-Instruct', 'default', 'H100 80GB HBM3'): {"VLLM_USE_FLASHINFER_SAMPLER":"0"} x12
+      ('Qwen2.5-7B-Instruct', 'BI', 'H100 80GB HBM3'): {"VLLM_BATCH_INVARIANT":"1","VLLM_USE_FLASHINFER_SAMPLER":"0"} x13
+      ('Qwen2.5-7B-Instruct', 'BI', 'L4'): {"VLLM_BATCH_INVARIANT":"1","VLLM_USE_FLASHINFER_SAMPLER":"0"} x1
+      ('Qwen2.5-7B-Instruct', 'default', 'H100 80GB HBM3'): {"VLLM_USE_FLASHINFER_SAMPLER":"0"} x24
+      ('Qwen3-1.7B', 'BI', 'H100 80GB HBM3'): {"VLLM_BATCH_INVARIANT":"1","VLLM_USE_FLASHINFER_SAMPLER":"0"} x3
+  engines_before:
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'H100 80GB HBM3'): 0 x17; 2 x4; 3 x1
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'L4'): 0 x1
+      ('Qwen2.5-1.5B-Instruct', 'default', 'H100 80GB HBM3'): 0 x12
+      ('Qwen2.5-7B-Instruct', 'BI', 'H100 80GB HBM3'): 0 x6; 1 x7
+      ('Qwen2.5-7B-Instruct', 'BI', 'L4'): 1 x1
+      ('Qwen2.5-7B-Instruct', 'default', 'H100 80GB HBM3'): 0 x24
+      ('Qwen3-1.7B', 'BI', 'H100 80GB HBM3'): 2 x2; 3 x1
+  cache_before_files:
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'H100 80GB HBM3'): 0 x17; 33 x2; 65 x2; 66 x1
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'L4'): 0 x1
+      ('Qwen2.5-1.5B-Instruct', 'default', 'H100 80GB HBM3'): 0 x12
+      ('Qwen2.5-7B-Instruct', 'BI', 'H100 80GB HBM3'): 0 x6; 33 x7
+      ('Qwen2.5-7B-Instruct', 'BI', 'L4'): 33 x1
+      ('Qwen2.5-7B-Instruct', 'default', 'H100 80GB HBM3'): 0 x24
+      ('Qwen3-1.7B', 'BI', 'H100 80GB HBM3'): 65 x3
+  cache_before_bytes:
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'H100 80GB HBM3'): 0 x17; 119990870 x2; 119991793 x1; 59699353 x1; 59699355 x1
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'L4'): 0 x1
+      ('Qwen2.5-1.5B-Instruct', 'default', 'H100 80GB HBM3'): 0 x12
+      ('Qwen2.5-7B-Instruct', 'BI', 'H100 80GB HBM3'): 0 x6; 59699353 x6; 59699355 x1
+      ('Qwen2.5-7B-Instruct', 'BI', 'L4'): 58195862 x1
+      ('Qwen2.5-7B-Instruct', 'default', 'H100 80GB HBM3'): 0 x24
+      ('Qwen3-1.7B', 'BI', 'H100 80GB HBM3'): 119990870 x3
+  start_seconds:
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'H100 80GB HBM3'): 16 distinct, range 100.0 .. 84.0
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'L4'): 200.1 x1
+      ('Qwen2.5-1.5B-Instruct', 'default', 'H100 80GB HBM3'): 112.0 x2; 116.0 x1; 124.1 x1; 132.1 x1; 76.0 x1; 80.0 x3; 84.0 x2; 88.0 x1
+      ('Qwen2.5-7B-Instruct', 'BI', 'H100 80GB HBM3'): 12 distinct, range 100.0 .. 97.0
+      ('Qwen2.5-7B-Instruct', 'BI', 'L4'): 188.1 x1
+      ('Qwen2.5-7B-Instruct', 'default', 'H100 80GB HBM3'): 13 distinct, range 100.0 .. 92.0
+      ('Qwen3-1.7B', 'BI', 'H100 80GB HBM3'): 76.0 x1; 80.0 x2
+  ram_gib:
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'H100 80GB HBM3'): 17 distinct, range 1015.73 .. 839.37
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'L4'): 333.37 x1
+      ('Qwen2.5-1.5B-Instruct', 'default', 'H100 80GB HBM3'): 1016.58 x1; 1016.69 x3; 1016.70 x2; 1016.71 x2; 1017.59 x1; 1017.61 x2; 843.45 x1
+      ('Qwen2.5-7B-Instruct', 'BI', 'H100 80GB HBM3'): 1014.85 x2; 1014.90 x1; 1016.46 x2; 1016.47 x1; 1016.71 x4; 1016.72 x1; 1017.35 x1; 406.58 x1
+      ('Qwen2.5-7B-Instruct', 'BI', 'L4'): 333.19 x1
+      ('Qwen2.5-7B-Instruct', 'default', 'H100 80GB HBM3'): 13 distinct, range 1016.55 .. 842.57
+      ('Qwen3-1.7B', 'BI', 'H100 80GB HBM3'): 1016.15 x1; 1016.37 x2
+  ckpt_gib:
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'H100 80GB HBM3'): 2.88 x22
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'L4'): 2.88 x1
+      ('Qwen2.5-1.5B-Instruct', 'default', 'H100 80GB HBM3'): 2.88 x12
+      ('Qwen2.5-7B-Instruct', 'BI', 'H100 80GB HBM3'): 14.19 x13
+      ('Qwen2.5-7B-Instruct', 'BI', 'L4'): 14.19 x1
+      ('Qwen2.5-7B-Instruct', 'default', 'H100 80GB HBM3'): 14.19 x24
+      ('Qwen3-1.7B', 'BI', 'H100 80GB HBM3'): 3.78 x3
+  attn_candidates:
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'H100 80GB HBM3'): ['FLASH_ATTN', 'TRITON_ATTN', 'FLEX_ATTENTION'] x22
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'L4'): ['FLASH_ATTN', 'TRITON_ATTN', 'FLEX_ATTENTION'] x1
+      ('Qwen2.5-1.5B-Instruct', 'default', 'H100 80GB HBM3'): ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'] x12
+      ('Qwen2.5-7B-Instruct', 'BI', 'H100 80GB HBM3'): ['FLASH_ATTN', 'TRITON_ATTN', 'FLEX_ATTENTION'] x13
+      ('Qwen2.5-7B-Instruct', 'BI', 'L4'): ['FLASH_ATTN', 'TRITON_ATTN', 'FLEX_ATTENTION'] x1
+      ('Qwen2.5-7B-Instruct', 'default', 'H100 80GB HBM3'): ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'] x24
+      ('Qwen3-1.7B', 'BI', 'H100 80GB HBM3'): ['FLASH_ATTN', 'TRITON_ATTN', 'FLEX_ATTENTION'] x3
+  flashattn_ver:
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'H100 80GB HBM3'): 3 x22
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'L4'): 2 x1
+      ('Qwen2.5-1.5B-Instruct', 'default', 'H100 80GB HBM3'): 3 x12
+      ('Qwen2.5-7B-Instruct', 'BI', 'H100 80GB HBM3'): 3 x13
+      ('Qwen2.5-7B-Instruct', 'BI', 'L4'): 2 x1
+      ('Qwen2.5-7B-Instruct', 'default', 'H100 80GB HBM3'): 3 x24
+      ('Qwen3-1.7B', 'BI', 'H100 80GB HBM3'): 3 x3
+  artifact_entries:
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'H100 80GB HBM3'):  x22
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'L4'):  x1
+      ('Qwen2.5-1.5B-Instruct', 'default', 'H100 80GB HBM3'): 29 x12
+      ('Qwen2.5-7B-Instruct', 'BI', 'H100 80GB HBM3'):  x13
+      ('Qwen2.5-7B-Instruct', 'BI', 'L4'):  x1
+      ('Qwen2.5-7B-Instruct', 'default', 'H100 80GB HBM3'): 29 x24
+      ('Qwen3-1.7B', 'BI', 'H100 80GB HBM3'):  x3
+  artifact_n:
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'H100 80GB HBM3'):  x22
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'L4'):  x1
+      ('Qwen2.5-1.5B-Instruct', 'default', 'H100 80GB HBM3'): 3 x12
+      ('Qwen2.5-7B-Instruct', 'BI', 'H100 80GB HBM3'):  x13
+      ('Qwen2.5-7B-Instruct', 'BI', 'L4'):  x1
+      ('Qwen2.5-7B-Instruct', 'default', 'H100 80GB HBM3'): 3 x24
+      ('Qwen3-1.7B', 'BI', 'H100 80GB HBM3'):  x3
+  artifact_bytes:
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'H100 80GB HBM3'):  x22
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'L4'):  x1
+      ('Qwen2.5-1.5B-Instruct', 'default', 'H100 80GB HBM3'): 3952455 x2; 3952457 x5; 3952459 x5
+      ('Qwen2.5-7B-Instruct', 'BI', 'H100 80GB HBM3'):  x13
+      ('Qwen2.5-7B-Instruct', 'BI', 'L4'):  x1
+      ('Qwen2.5-7B-Instruct', 'default', 'H100 80GB HBM3'): 3889402 x5; 3889404 x2; 3889406 x6; 3920562 x2; 3920564 x1; 3920566 x2; 3944878 x4; 3976038 x2
+      ('Qwen3-1.7B', 'BI', 'H100 80GB HBM3'):  x3
+  compile_cache_dir:
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'H100 80GB HBM3'): 15c828213d x22
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'L4'): 19bf959f94 x1
+      ('Qwen2.5-1.5B-Instruct', 'default', 'H100 80GB HBM3'): 7445da72c9 x12
+      ('Qwen2.5-7B-Instruct', 'BI', 'H100 80GB HBM3'): f976649bd3 x13
+      ('Qwen2.5-7B-Instruct', 'BI', 'L4'): 225e5c2656 x1
+      ('Qwen2.5-7B-Instruct', 'default', 'H100 80GB HBM3'): b15949fdf3 x24
+      ('Qwen3-1.7B', 'BI', 'H100 80GB HBM3'):  x3
+  aot_hash:
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'H100 80GB HBM3'):  x22
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'L4'):  x1
+      ('Qwen2.5-1.5B-Instruct', 'default', 'H100 80GB HBM3'): 359ceceb0492ae97d1b412c9384916f4779553d767571e94f98ec09b924089bd x12
+      ('Qwen2.5-7B-Instruct', 'BI', 'H100 80GB HBM3'):  x13
+      ('Qwen2.5-7B-Instruct', 'BI', 'L4'):  x1
+      ('Qwen2.5-7B-Instruct', 'default', 'H100 80GB HBM3'): cf748070239fee27ed51dd7c2d09f903b3e7b07025ed287234682bfdaa34eebb x24
+      ('Qwen3-1.7B', 'BI', 'H100 80GB HBM3'):  x3
+  dynamo_s:
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'H100 80GB HBM3'): 19 distinct, range 10.33 .. 9.95
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'L4'): 15.10 x1
+      ('Qwen2.5-1.5B-Instruct', 'default', 'H100 80GB HBM3'): 12 distinct, range 3.63 .. 5.64
+      ('Qwen2.5-7B-Instruct', 'BI', 'H100 80GB HBM3'): 13 distinct, range 10.00 .. 9.22
+      ('Qwen2.5-7B-Instruct', 'BI', 'L4'): 14.51 x1
+      ('Qwen2.5-7B-Instruct', 'default', 'H100 80GB HBM3'): 23 distinct, range 3.47 .. 5.44
+      ('Qwen3-1.7B', 'BI', 'H100 80GB HBM3'):  x3
+  graph_compile_s:
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'H100 80GB HBM3'): 18 distinct, range  .. 37.54
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'L4'):  x1
+      ('Qwen2.5-1.5B-Instruct', 'default', 'H100 80GB HBM3'): 12 distinct, range 4.34 .. 7.11
+      ('Qwen2.5-7B-Instruct', 'BI', 'H100 80GB HBM3'): 13 distinct, range 23.76 .. 37.48
+      ('Qwen2.5-7B-Instruct', 'BI', 'L4'):  x1
+      ('Qwen2.5-7B-Instruct', 'default', 'H100 80GB HBM3'): 24 distinct, range 4.60 .. 7.32
+      ('Qwen3-1.7B', 'BI', 'H100 80GB HBM3'):  x3
+  compile_total_s:
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'H100 80GB HBM3'): 21 distinct, range 12.14 .. 9.86
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'L4'): 71.17 x1
+      ('Qwen2.5-1.5B-Instruct', 'default', 'H100 80GB HBM3'): 12 distinct, range 10.76 .. 16.33
+      ('Qwen2.5-7B-Instruct', 'BI', 'H100 80GB HBM3'): 13 distinct, range 31.32 .. 48.56
+      ('Qwen2.5-7B-Instruct', 'BI', 'L4'): 67.85 x1
+      ('Qwen2.5-7B-Instruct', 'default', 'H100 80GB HBM3'): 24 distinct, range 10.80 .. 17.10
+      ('Qwen3-1.7B', 'BI', 'H100 80GB HBM3'):  x3
+  kv_mem_gib:
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'H100 80GB HBM3'): 66.24 x22
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'L4'): 15.88 x1
+      ('Qwen2.5-1.5B-Instruct', 'default', 'H100 80GB HBM3'): 66.03 x12
+      ('Qwen2.5-7B-Instruct', 'BI', 'H100 80GB HBM3'): 54.72 x13
+      ('Qwen2.5-7B-Instruct', 'BI', 'L4'): 3.94 x1
+      ('Qwen2.5-7B-Instruct', 'default', 'H100 80GB HBM3'): 54.3 x24
+      ('Qwen3-1.7B', 'BI', 'H100 80GB HBM3'): 65.98 x3
+  kv_tokens:
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'H100 80GB HBM3'): 2,480,496 x22
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'L4'): 594,592 x1
+      ('Qwen2.5-1.5B-Instruct', 'default', 'H100 80GB HBM3'): 2,472,608 x12
+      ('Qwen2.5-7B-Instruct', 'BI', 'H100 80GB HBM3'): 1,024,688 x13
+      ('Qwen2.5-7B-Instruct', 'BI', 'L4'): 73,696 x1
+      ('Qwen2.5-7B-Instruct', 'default', 'H100 80GB HBM3'): 1,016,752 x24
+      ('Qwen3-1.7B', 'BI', 'H100 80GB HBM3'): 617,680 x3
+  free_gib:
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'H100 80GB HBM3'): 78.56 x22
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'L4'): 21.84 x1
+      ('Qwen2.5-1.5B-Instruct', 'default', 'H100 80GB HBM3'): 78.47 x12
+      ('Qwen2.5-7B-Instruct', 'BI', 'H100 80GB HBM3'): 76.04 x2; 76.17 x1; 78.56 x10
+      ('Qwen2.5-7B-Instruct', 'BI', 'L4'): 21.84 x1
+      ('Qwen2.5-7B-Instruct', 'default', 'H100 80GB HBM3'): 78.47 x24
+      ('Qwen3-1.7B', 'BI', 'H100 80GB HBM3'): 78.56 x3
+  total_gib:
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'H100 80GB HBM3'): 79.17 x22
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'L4'): 22.06 x1
+      ('Qwen2.5-1.5B-Instruct', 'default', 'H100 80GB HBM3'): 79.17 x12
+      ('Qwen2.5-7B-Instruct', 'BI', 'H100 80GB HBM3'): 79.17 x13
+      ('Qwen2.5-7B-Instruct', 'BI', 'L4'): 22.06 x1
+      ('Qwen2.5-7B-Instruct', 'default', 'H100 80GB HBM3'): 79.17 x24
+      ('Qwen3-1.7B', 'BI', 'H100 80GB HBM3'): 79.17 x3
+  consumed_gib:
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'H100 80GB HBM3'): 3.81 x22
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'L4'): 3.25 x1
+      ('Qwen2.5-1.5B-Instruct', 'default', 'H100 80GB HBM3'): 3.81 x12
+      ('Qwen2.5-7B-Instruct', 'BI', 'H100 80GB HBM3'): 15.09 x13
+      ('Qwen2.5-7B-Instruct', 'BI', 'L4'): 14.52 x1
+      ('Qwen2.5-7B-Instruct', 'default', 'H100 80GB HBM3'): 15.09 x24
+      ('Qwen3-1.7B', 'BI', 'H100 80GB HBM3'): 4.06 x3
+  peak_act_gib:
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'H100 80GB HBM3'): 1.21 x22
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'L4'): 0.73 x1
+      ('Qwen2.5-1.5B-Instruct', 'default', 'H100 80GB HBM3'): 1.42 x12
+      ('Qwen2.5-7B-Instruct', 'BI', 'H100 80GB HBM3'): 1.44 x13
+      ('Qwen2.5-7B-Instruct', 'BI', 'L4'): 1.4 x1
+      ('Qwen2.5-7B-Instruct', 'default', 'H100 80GB HBM3'): 1.87 x24
+      ('Qwen3-1.7B', 'BI', 'H100 80GB HBM3'): 1.22 x3
+  cudagraph_gib:
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'H100 80GB HBM3'): 0.12 x22
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'L4'): 0.2 x1
+      ('Qwen2.5-1.5B-Instruct', 'default', 'H100 80GB HBM3'): 0.25 x12
+      ('Qwen2.5-7B-Instruct', 'BI', 'H100 80GB HBM3'): 0.16 x13
+      ('Qwen2.5-7B-Instruct', 'BI', 'L4'): 0.24 x1
+      ('Qwen2.5-7B-Instruct', 'default', 'H100 80GB HBM3'): 0.41 x24
+      ('Qwen3-1.7B', 'BI', 'H100 80GB HBM3'): 0.11 x3
+  equiv_util:
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'H100 80GB HBM3'): 0.8962 x22
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'L4'): 0.8850 x1
+      ('Qwen2.5-1.5B-Instruct', 'default', 'H100 80GB HBM3'): 0.8935 x12
+      ('Qwen2.5-7B-Instruct', 'BI', 'H100 80GB HBM3'): 0.8950 x13
+      ('Qwen2.5-7B-Instruct', 'BI', 'L4'): 0.8818 x1
+      ('Qwen2.5-7B-Instruct', 'default', 'H100 80GB HBM3'): 0.8897 x24
+      ('Qwen3-1.7B', 'BI', 'H100 80GB HBM3'): 0.8962 x3
+  model_mem_gib:
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'H100 80GB HBM3'): 2.98 x22
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'L4'): 2.98 x1
+      ('Qwen2.5-1.5B-Instruct', 'default', 'H100 80GB HBM3'): 2.98 x12
+      ('Qwen2.5-7B-Instruct', 'BI', 'H100 80GB HBM3'): 14.29 x13
+      ('Qwen2.5-7B-Instruct', 'BI', 'L4'): 14.29 x1
+      ('Qwen2.5-7B-Instruct', 'default', 'H100 80GB HBM3'): 14.29 x24
+      ('Qwen3-1.7B', 'BI', 'H100 80GB HBM3'): 3.22 x3
+  weights_s:
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'H100 80GB HBM3'): 20 distinct, range 0.48 .. 2.18
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'L4'): 2.09 x1
+      ('Qwen2.5-1.5B-Instruct', 'default', 'H100 80GB HBM3'): 12 distinct, range 1.26 .. 3.15
+      ('Qwen2.5-7B-Instruct', 'BI', 'H100 80GB HBM3'): 13 distinct, range 10.30 .. 92.80
+      ('Qwen2.5-7B-Instruct', 'BI', 'L4'): 8.35 x1
+      ('Qwen2.5-7B-Instruct', 'default', 'H100 80GB HBM3'): 24 distinct, range 10.48 .. 9.68
+      ('Qwen3-1.7B', 'BI', 'H100 80GB HBM3'): 1.54 x1; 1.63 x1; 1.71 x1
+  init_s:
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'H100 80GB HBM3'): 22 distinct, range 21.63 .. 88.67
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'L4'): 123.96 x1
+      ('Qwen2.5-1.5B-Instruct', 'default', 'H100 80GB HBM3'): 12 distinct, range 37.57 .. 56.16
+      ('Qwen2.5-7B-Instruct', 'BI', 'H100 80GB HBM3'): 13 distinct, range 55.54 .. 86.11
+      ('Qwen2.5-7B-Instruct', 'BI', 'L4'): 120.62 x1
+      ('Qwen2.5-7B-Instruct', 'default', 'H100 80GB HBM3'): 24 distinct, range 36.22 .. 56.32
+      ('Qwen3-1.7B', 'BI', 'H100 80GB HBM3'): 38.26 x1; 39.75 x1; 40.17 x1
+  max_batched_tokens:
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'H100 80GB HBM3'): 8192 x22
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'L4'):  x1
+      ('Qwen2.5-1.5B-Instruct', 'default', 'H100 80GB HBM3'): 8192 x12
+      ('Qwen2.5-7B-Instruct', 'BI', 'H100 80GB HBM3'): 8192 x13
+      ('Qwen2.5-7B-Instruct', 'BI', 'L4'):  x1
+      ('Qwen2.5-7B-Instruct', 'default', 'H100 80GB HBM3'): 8192 x24
+      ('Qwen3-1.7B', 'BI', 'H100 80GB HBM3'): 8192 x3
+  prefix_caching:
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'H100 80GB HBM3'): True x22
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'L4'): True x1
+      ('Qwen2.5-1.5B-Instruct', 'default', 'H100 80GB HBM3'): True x12
+      ('Qwen2.5-7B-Instruct', 'BI', 'H100 80GB HBM3'): True x13
+      ('Qwen2.5-7B-Instruct', 'BI', 'L4'): True x1
+      ('Qwen2.5-7B-Instruct', 'default', 'H100 80GB HBM3'): False x8; True x16
+      ('Qwen3-1.7B', 'BI', 'H100 80GB HBM3'): True x3
+  gen_config_override:
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'H100 80GB HBM3'): {'repetition_penalty': 1.1, 'temperature': 0.7, 'top_k': 20, 'top_p':  x22
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'L4'): {'repetition_penalty': 1.1, 'temperature': 0.7, 'top_k': 20, 'top_p':  x1
+      ('Qwen2.5-1.5B-Instruct', 'default', 'H100 80GB HBM3'): {'repetition_penalty': 1.1, 'temperature': 0.7, 'top_k': 20, 'top_p':  x12
+      ('Qwen2.5-7B-Instruct', 'BI', 'H100 80GB HBM3'): {'repetition_penalty': 1.05, 'temperature': 0.7, 'top_k': 20, 'top_p': x13
+      ('Qwen2.5-7B-Instruct', 'BI', 'L4'): {'repetition_penalty': 1.05, 'temperature': 0.7, 'top_k': 20, 'top_p': x1
+      ('Qwen2.5-7B-Instruct', 'default', 'H100 80GB HBM3'): {'repetition_penalty': 1.05, 'temperature': 0.7, 'top_k': 20, 'top_p': x24
+      ('Qwen3-1.7B', 'BI', 'H100 80GB HBM3'): {'temperature': 0.6, 'top_k': 20, 'top_p': 0.95} x3
+  blas_warning:
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'H100 80GB HBM3'): preferred_blas_library x22
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'L4'): preferred_blas_library x1
+      ('Qwen2.5-1.5B-Instruct', 'default', 'H100 80GB HBM3'):  x12
+      ('Qwen2.5-7B-Instruct', 'BI', 'H100 80GB HBM3'): preferred_blas_library x13
+      ('Qwen2.5-7B-Instruct', 'BI', 'L4'): preferred_blas_library x1
+      ('Qwen2.5-7B-Instruct', 'default', 'H100 80GB HBM3'):  x24
+      ('Qwen3-1.7B', 'BI', 'H100 80GB HBM3'): preferred_blas_library x3
+  n_post_chat:
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'H100 80GB HBM3'): 21 distinct, range 1077 .. 607
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'L4'): 1200 x1
+      ('Qwen2.5-1.5B-Instruct', 'default', 'H100 80GB HBM3'): 12 distinct, range 295 .. 647
+      ('Qwen2.5-7B-Instruct', 'BI', 'H100 80GB HBM3'): 9 distinct, range 250 .. 750
+      ('Qwen2.5-7B-Instruct', 'BI', 'L4'): 1200 x1
+      ('Qwen2.5-7B-Instruct', 'default', 'H100 80GB HBM3'): 15 distinct, range 292 .. 339
+      ('Qwen3-1.7B', 'BI', 'H100 80GB HBM3'): 1188 x1; 606 x2
+  n_jit_warn:
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'H100 80GB HBM3'): 0 x15; 1 x7
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'L4'): 0 x1
+      ('Qwen2.5-1.5B-Instruct', 'default', 'H100 80GB HBM3'): 0 x12
+      ('Qwen2.5-7B-Instruct', 'BI', 'H100 80GB HBM3'): 0 x13
+      ('Qwen2.5-7B-Instruct', 'BI', 'L4'): 0 x1
+      ('Qwen2.5-7B-Instruct', 'default', 'H100 80GB HBM3'): 0 x24
+      ('Qwen3-1.7B', 'BI', 'H100 80GB HBM3'): 1 x3
+  n_warning_lines:
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'H100 80GB HBM3'): 4 x7; 5 x5; 6 x8; 7 x2
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'L4'): 6 x1
+      ('Qwen2.5-1.5B-Instruct', 'default', 'H100 80GB HBM3'): 3 x12
+      ('Qwen2.5-7B-Instruct', 'BI', 'H100 80GB HBM3'): 4 x9; 6 x4
+      ('Qwen2.5-7B-Instruct', 'BI', 'L4'): 4 x1
+      ('Qwen2.5-7B-Instruct', 'default', 'H100 80GB HBM3'): 3 x24
+      ('Qwen3-1.7B', 'BI', 'H100 80GB HBM3'): 5 x2; 7 x1
+  prefix_hit_last:
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'H100 80GB HBM3'): 20 distinct, range 10.8 .. 88.4
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'L4'): 46.9 x1
+      ('Qwen2.5-1.5B-Instruct', 'default', 'H100 80GB HBM3'): 12 distinct, range 41.8 .. 52.0
+      ('Qwen2.5-7B-Instruct', 'BI', 'H100 80GB HBM3'): 13 distinct, range 29.9 .. 75.8
+      ('Qwen2.5-7B-Instruct', 'BI', 'L4'): 47.3 x1
+      ('Qwen2.5-7B-Instruct', 'default', 'H100 80GB HBM3'): 16 distinct, range  .. 53.7
+      ('Qwen3-1.7B', 'BI', 'H100 80GB HBM3'): 43.2 x1; 47.0 x1; 48.4 x1
+  cudagraph_gib_list:
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'H100 80GB HBM3'): 0.24/0.12 x22
+      ('Qwen2.5-1.5B-Instruct', 'BI', 'L4'): 0.29/0.20 x1
+      ('Qwen2.5-1.5B-Instruct', 'default', 'H100 80GB HBM3'): 0.37/0.25 x12
+      ('Qwen2.5-7B-Instruct', 'BI', 'H100 80GB HBM3'): 0.28/0.16 x13
+      ('Qwen2.5-7B-Instruct', 'BI', 'L4'): 0.33/0.24 x1
+      ('Qwen2.5-7B-Instruct', 'default', 'H100 80GB HBM3'): 0.54/0.41 x24
+      ('Qwen3-1.7B', 'BI', 'H100 80GB HBM3'): 0.24/0.11 x3
+
+== default-mode same-order pairs: capture value | replay value ==
+
+seqref 000: 250/250 EXACT  capture ...HEARRR  replay ...K4PMXR
+     ram_gib                               1016.71 | 1016.58                  DIFF
+     artifact_bytes                        3952459 | 3952457                  DIFF
+     aot_hash             359ceceb0492ae97d1b412c9384916f4779553d767571e94f98ec09b924089bd | 359ceceb0492ae97d1b412c9384916f4779553d767571e94f98ec09b924089bd same
+     compile_cache_dir                  7445da72c9 | 7445da72c9               same
+     kv_mem_gib                              66.03 | 66.03                    same
+     kv_tokens                           2,472,608 | 2,472,608                same
+     free_gib                                78.47 | 78.47                    same
+     consumed_gib                             3.81 | 3.81                     same
+     peak_act_gib                             1.42 | 1.42                     same
+     cudagraph_gib_list                  0.37/0.25 | 0.37/0.25                same
+     equiv_util                             0.8935 | 0.8935                   same
+     model_mem_gib                            2.98 | 2.98                     same
+     start_seconds                           124.1 | 88.0                     DIFF
+     compile_total_s                         16.20 | 12.64                    DIFF
+     weights_s                                1.53 | 1.51                     DIFF
+     first_ts                       11-16 20:04:59 | 11-16 20:17:54           DIFF
+     n_post_chat                               295 | 309                      DIFF
+     prefix_hit_last                          42.8 | 45.7                     DIFF
+     n_jit_warn                                  0 | 0                        same
+     n_warning_lines                             3 | 3                        same
+
+seqref 001: 250/250 EXACT  capture ...X6WK3R  replay ...S25ZTR
+     ram_gib                               1016.70 | 843.45                   DIFF
+     artifact_bytes                        3952459 | 3952457                  DIFF
+     aot_hash             359ceceb0492ae97d1b412c9384916f4779553d767571e94f98ec09b924089bd | 359ceceb0492ae97d1b412c9384916f4779553d767571e94f98ec09b924089bd same
+     compile_cache_dir                  7445da72c9 | 7445da72c9               same
+     kv_mem_gib                              66.03 | 66.03                    same
+     kv_tokens                           2,472,608 | 2,472,608                same
+     free_gib                                78.47 | 78.47                    same
+     consumed_gib                             3.81 | 3.81                     same
+     peak_act_gib                             1.42 | 1.42                     same
+     cudagraph_gib_list                  0.37/0.25 | 0.37/0.25                same
+     equiv_util                             0.8935 | 0.8935                   same
+     model_mem_gib                            2.98 | 2.98                     same
+     start_seconds                           116.0 | 84.0                     DIFF
+     compile_total_s                         15.53 | 11.75                    DIFF
+     weights_s                                1.68 | 1.32                     DIFF
+     first_ts                       11-16 20:06:44 | 11-16 20:20:46           DIFF
+     n_post_chat                               307 | 327                      DIFF
+     prefix_hit_last                          48.4 | 50.5                     DIFF
+     n_jit_warn                                  0 | 0                        same
+     n_warning_lines                             3 | 3                        same
+
+seqref 002: 250/250 EXACT  capture ...76281R  replay ...R4VB8R
+     ram_gib                               1016.69 | 1017.59                  DIFF
+     artifact_bytes                        3952457 | 3952459                  DIFF
+     aot_hash             359ceceb0492ae97d1b412c9384916f4779553d767571e94f98ec09b924089bd | 359ceceb0492ae97d1b412c9384916f4779553d767571e94f98ec09b924089bd same
+     compile_cache_dir                  7445da72c9 | 7445da72c9               same
+     kv_mem_gib                              66.03 | 66.03                    same
+     kv_tokens                           2,472,608 | 2,472,608                same
+     free_gib                                78.47 | 78.47                    same
+     consumed_gib                             3.81 | 3.81                     same
+     peak_act_gib                             1.42 | 1.42                     same
+     cudagraph_gib_list                  0.37/0.25 | 0.37/0.25                same
+     equiv_util                             0.8935 | 0.8935                   same
+     model_mem_gib                            2.98 | 2.98                     same
+     start_seconds                            80.0 | 132.1                    DIFF
+     compile_total_s                         11.66 | 16.33                    DIFF
+     weights_s                                1.36 | 2.31                     DIFF
+     first_ts                       11-16 20:07:15 | 11-16 20:22:02           DIFF
+     n_post_chat                               302 | 315                      DIFF
+     prefix_hit_last                          47.8 | 49.6                     DIFF
+     n_jit_warn                                  0 | 0                        same
+     n_warning_lines                             3 | 3                        same
+
+seqref 003: 250/250 EXACT  capture ...S5FAAR  replay ...V4QP1R
+     ram_gib                               1016.71 | 1016.69                  DIFF
+     artifact_bytes                        3952455 | 3952459                  DIFF
+     aot_hash             359ceceb0492ae97d1b412c9384916f4779553d767571e94f98ec09b924089bd | 359ceceb0492ae97d1b412c9384916f4779553d767571e94f98ec09b924089bd same
+     compile_cache_dir                  7445da72c9 | 7445da72c9               same
+     kv_mem_gib                              66.03 | 66.03                    same
+     kv_tokens                           2,472,608 | 2,472,608                same
+     free_gib                                78.47 | 78.47                    same
+     consumed_gib                             3.81 | 3.81                     same
+     peak_act_gib                             1.42 | 1.42                     same
+     cudagraph_gib_list                  0.37/0.25 | 0.37/0.25                same
+     equiv_util                             0.8935 | 0.8935                   same
+     model_mem_gib                            2.98 | 2.98                     same
+     start_seconds                            76.0 | 112.0                    DIFF
+     compile_total_s                         11.17 | 15.73                    DIFF
+     weights_s                                1.31 | 1.60                     DIFF
+     first_ts                       11-16 20:08:52 | 11-16 20:22:23           DIFF
+     n_post_chat                               296 | 316                      DIFF
+     prefix_hit_last                          41.8 | 46.2                     DIFF
+     n_jit_warn                                  0 | 0                        same
+     n_warning_lines                             3 | 3                        same
+
+seqref_real 000: 250/250 EXACT  capture ...XTEJCR  replay ...5KAKKR
+     ram_gib                               1016.71 | 1016.70                  DIFF
+     artifact_bytes                        3889406 | 3889406                  same
+     aot_hash             cf748070239fee27ed51dd7c2d09f903b3e7b07025ed287234682bfdaa34eebb | cf748070239fee27ed51dd7c2d09f903b3e7b07025ed287234682bfdaa34eebb same
+     compile_cache_dir                  b15949fdf3 | b15949fdf3               same
+     kv_mem_gib                               54.3 | 54.3                     same
+     kv_tokens                           1,016,752 | 1,016,752                same
+     free_gib                                78.47 | 78.47                    same
+     consumed_gib                            15.09 | 15.09                    same
+     peak_act_gib                             1.87 | 1.87                     same
+     cudagraph_gib_list                  0.54/0.41 | 0.54/0.41                same
+     equiv_util                             0.8897 | 0.8897                   same
+     model_mem_gib                           14.29 | 14.29                    same
+     start_seconds                            88.0 | 116.0                    DIFF
+     compile_total_s                         13.37 | 15.22                    DIFF
+     weights_s                                6.39 | 9.34                     DIFF
+     first_ts                       11-16 20:10:20 | 11-16 20:44:15           DIFF
+     n_post_chat                               315 | 339                      DIFF
+     prefix_hit_last                          49.9 | 53.7                     DIFF
+     n_jit_warn                                  0 | 0                        same
+     n_warning_lines                             3 | 3                        same
+
+seqref_real 001: 250/250 EXACT  capture ...MD6HCR  replay ...0F3W1R
+     ram_gib                               1016.70 | 1016.70                  same
+     artifact_bytes                        3889406 | 3889402                  DIFF
+     aot_hash             cf748070239fee27ed51dd7c2d09f903b3e7b07025ed287234682bfdaa34eebb | cf748070239fee27ed51dd7c2d09f903b3e7b07025ed287234682bfdaa34eebb same
+     compile_cache_dir                  b15949fdf3 | b15949fdf3               same
+     kv_mem_gib                               54.3 | 54.3                     same
+     kv_tokens                           1,016,752 | 1,016,752                same
+     free_gib                                78.47 | 78.47                    same
+     consumed_gib                            15.09 | 15.09                    same
+     peak_act_gib                             1.87 | 1.87                     same
+     cudagraph_gib_list                  0.54/0.41 | 0.54/0.41                same
+     equiv_util                             0.8897 | 0.8897                   same
+     model_mem_gib                           14.29 | 14.29                    same
+     start_seconds                           112.0 | 84.0                     DIFF
+     compile_total_s                         16.43 | 11.30                    DIFF
+     weights_s                                9.16 | 5.61                     DIFF
+     first_ts                       11-16 20:10:38 | 11-16 20:47:53           DIFF
+     n_post_chat                               297 | 314                      DIFF
+     prefix_hit_last                          46.0 | 49.6                     DIFF
+     n_jit_warn                                  0 | 0                        same
+     n_warning_lines                             3 | 3                        same
+
+seqref_real 002: 139/250 INEXACT  capture ...7Y9BTR  replay ...WRWJMR
+     ram_gib                               1016.69 | 842.55                   DIFF
+     artifact_bytes                        3920562 | 3944878                  DIFF
+     aot_hash             cf748070239fee27ed51dd7c2d09f903b3e7b07025ed287234682bfdaa34eebb | cf748070239fee27ed51dd7c2d09f903b3e7b07025ed287234682bfdaa34eebb same
+     compile_cache_dir                  b15949fdf3 | b15949fdf3               same
+     kv_mem_gib                               54.3 | 54.3                     same
+     kv_tokens                           1,016,752 | 1,016,752                same
+     free_gib                                78.47 | 78.47                    same
+     consumed_gib                            15.09 | 15.09                    same
+     peak_act_gib                             1.87 | 1.87                     same
+     cudagraph_gib_list                  0.54/0.41 | 0.54/0.41                same
+     equiv_util                             0.8897 | 0.8897                   same
+     model_mem_gib                           14.29 | 14.29                    same
+     start_seconds                            80.0 | 104.0                    DIFF
+     compile_total_s                         11.19 | 14.35                    DIFF
+     weights_s                                5.65 | 6.81                     DIFF
+     first_ts                       11-16 20:12:01 | 11-16 20:48:51           DIFF
+     n_post_chat                               292 | 306                      DIFF
+     prefix_hit_last                          39.0 | 41.8                     DIFF
+     n_jit_warn                                  0 | 0                        same
+     n_warning_lines                             3 | 3                        same
+
+seqref_real 003: 142/250 INEXACT  capture ...QWCKKR  replay ...TCAD3R
+     ram_gib                               1016.70 | 1016.68                  DIFF
+     artifact_bytes                        3920564 | 3976038                  DIFF
+     aot_hash             cf748070239fee27ed51dd7c2d09f903b3e7b07025ed287234682bfdaa34eebb | cf748070239fee27ed51dd7c2d09f903b3e7b07025ed287234682bfdaa34eebb same
+     compile_cache_dir                  b15949fdf3 | b15949fdf3               same
+     kv_mem_gib                               54.3 | 54.3                     same
+     kv_tokens                           1,016,752 | 1,016,752                same
+     free_gib                                78.47 | 78.47                    same
+     consumed_gib                            15.09 | 15.09                    same
+     peak_act_gib                             1.87 | 1.87                     same
+     cudagraph_gib_list                  0.54/0.41 | 0.54/0.41                same
+     equiv_util                             0.8897 | 0.8897                   same
+     model_mem_gib                           14.29 | 14.29                    same
+     start_seconds                            80.0 | 128.1                    DIFF
+     compile_total_s                         11.34 | 16.38                    DIFF
+     weights_s                                5.76 | 10.48                    DIFF
+     first_ts                       11-16 20:15:33 | 11-16 20:50:55           DIFF
+     n_post_chat                               296 | 308                      DIFF
+     prefix_hit_last                          43.9 | 45.3                     DIFF
+     n_jit_warn                                  0 | 0                        same
+     n_warning_lines                             3 | 3                        same
+
+seqref_real_nopc 000: 250/250 EXACT  capture ...H29YBR  replay ...JY3ZNR
+     ram_gib                               1016.70 | 1016.70                  same
+     artifact_bytes                        3889406 | 3889404                  DIFF
+     aot_hash             cf748070239fee27ed51dd7c2d09f903b3e7b07025ed287234682bfdaa34eebb | cf748070239fee27ed51dd7c2d09f903b3e7b07025ed287234682bfdaa34eebb same
+     compile_cache_dir                  b15949fdf3 | b15949fdf3               same
+     kv_mem_gib                               54.3 | 54.3                     same
+     kv_tokens                           1,016,752 | 1,016,752                same
+     free_gib                                78.47 | 78.47                    same
+     consumed_gib                            15.09 | 15.09                    same
+     peak_act_gib                             1.87 | 1.87                     same
+     cudagraph_gib_list                  0.54/0.41 | 0.54/0.41                same
+     equiv_util                             0.8897 | 0.8897                   same
+     model_mem_gib                           14.29 | 14.29                    same
+     start_seconds                           116.1 | 92.0                     DIFF
+     compile_total_s                         16.21 | 12.65                    DIFF
+     weights_s                                7.24 | 6.32                     DIFF
+     first_ts                       11-16 20:16:34 | 11-16 20:53:58           DIFF
+     n_post_chat                               315 | 339                      DIFF
+     prefix_hit_last                               |                          same
+     n_jit_warn                                  0 | 0                        same
+     n_warning_lines                             3 | 3                        same
+
+seqref_real_nopc 001: 142/250 INEXACT  capture ...17AEZR  replay ...3NVPJR
+     ram_gib                               1016.71 | 1017.23                  DIFF
+     artifact_bytes                        3944878 | 3889406                  DIFF
+     aot_hash             cf748070239fee27ed51dd7c2d09f903b3e7b07025ed287234682bfdaa34eebb | cf748070239fee27ed51dd7c2d09f903b3e7b07025ed287234682bfdaa34eebb same
+     compile_cache_dir                  b15949fdf3 | b15949fdf3               same
+     kv_mem_gib                               54.3 | 54.3                     same
+     kv_tokens                           1,016,752 | 1,016,752                same
+     free_gib                                78.47 | 78.47                    same
+     consumed_gib                            15.09 | 15.09                    same
+     peak_act_gib                             1.87 | 1.87                     same
+     cudagraph_gib_list                  0.54/0.41 | 0.54/0.41                same
+     equiv_util                             0.8897 | 0.8897                   same
+     model_mem_gib                           14.29 | 14.29                    same
+     start_seconds                           104.0 | 132.1                    DIFF
+     compile_total_s                         14.15 | 17.10                    DIFF
+     weights_s                                6.79 | 6.93                     DIFF
+     first_ts                       11-16 20:17:21 | 11-16 20:55:52           DIFF
+     n_post_chat                               297 | 314                      DIFF
+     prefix_hit_last                               |                          same
+     n_jit_warn                                  0 | 0                        same
+     n_warning_lines                             3 | 3                        same
+
+seqref_real_nopc 002: 250/250 EXACT  capture ...4P5JKR  replay ...D7C5RR
+     ram_gib                                406.58 | 842.57                   DIFF
+     artifact_bytes                        3920566 | 3889402                  DIFF
+     aot_hash             cf748070239fee27ed51dd7c2d09f903b3e7b07025ed287234682bfdaa34eebb | cf748070239fee27ed51dd7c2d09f903b3e7b07025ed287234682bfdaa34eebb same
+     compile_cache_dir                  b15949fdf3 | b15949fdf3               same
+     kv_mem_gib                               54.3 | 54.3                     same
+     kv_tokens                           1,016,752 | 1,016,752                same
+     free_gib                                78.47 | 78.47                    same
+     consumed_gib                            15.09 | 15.09                    same
+     peak_act_gib                             1.87 | 1.87                     same
+     cudagraph_gib_list                  0.54/0.41 | 0.54/0.41                same
+     equiv_util                             0.8897 | 0.8897                   same
+     model_mem_gib                           14.29 | 14.29                    same
+     start_seconds                            88.0 | 88.0                     same
+     compile_total_s                         13.04 | 11.54                    DIFF
+     weights_s                                6.06 | 6.43                     DIFF
+     first_ts                       11-16 20:20:46 | 11-16 20:58:09           DIFF
+     n_post_chat                               292 | 306                      DIFF
+     prefix_hit_last                               |                          same
+     n_jit_warn                                  0 | 0                        same
+     n_warning_lines                             3 | 3                        same
+
+seqref_real_nopc 003: 143/250 INEXACT  capture ...Q0CXQR  replay ...EJ8VVR
+     ram_gib                               1016.70 | 1016.70                  same
+     artifact_bytes                        3889406 | 3976038                  DIFF
+     aot_hash             cf748070239fee27ed51dd7c2d09f903b3e7b07025ed287234682bfdaa34eebb | cf748070239fee27ed51dd7c2d09f903b3e7b07025ed287234682bfdaa34eebb same
+     compile_cache_dir                  b15949fdf3 | b15949fdf3               same
+     kv_mem_gib                               54.3 | 54.3                     same
+     kv_tokens                           1,016,752 | 1,016,752                same
+     free_gib                                78.47 | 78.47                    same
+     consumed_gib                            15.09 | 15.09                    same
+     peak_act_gib                             1.87 | 1.87                     same
+     cudagraph_gib_list                  0.54/0.41 | 0.54/0.41                same
+     equiv_util                             0.8897 | 0.8897                   same
+     model_mem_gib                           14.29 | 14.29                    same
+     start_seconds                           116.0 | 104.0                    DIFF
+     compile_total_s                         15.58 | 13.58                    DIFF
+     weights_s                                7.16 | 6.48                     DIFF
+     first_ts                       11-16 20:22:21 | 11-16 21:00:15           DIFF
+     n_post_chat                               296 | 308                      DIFF
+     prefix_hit_last                               |                          same
+     n_jit_warn                                  0 | 0                        same
+     n_warning_lines                             3 | 3                        same
+
+== alignment of each varying feature with the exact / inexact split ==
+A feature that differs within an exact pair cannot be the cause on its own. A candidate is equal within every exact pair
+and different within every inexact pair. Counts: pairs where capture and replay values are equal.
+
+  -- 7B pairs (seqref_real, seqref_real_nopc; 4 exact, 4 inexact)
+     start_seconds          equal in exact pairs 1/4; equal in inexact pairs 0/4: ruled out as sole cause (differs within an exact pair)
+     ram_gib                equal in exact pairs 2/4; equal in inexact pairs 1/4: ruled out as sole cause (differs within an exact pair)
+     artifact_bytes         equal in exact pairs 1/4; equal in inexact pairs 0/4: ruled out as sole cause (differs within an exact pair)
+     dynamo_s               equal in exact pairs 0/4; equal in inexact pairs 0/4: ruled out as sole cause (differs within an exact pair)
+     graph_compile_s        equal in exact pairs 0/4; equal in inexact pairs 0/4: ruled out as sole cause (differs within an exact pair)
+     compile_total_s        equal in exact pairs 0/4; equal in inexact pairs 0/4: ruled out as sole cause (differs within an exact pair)
+     weights_s              equal in exact pairs 0/4; equal in inexact pairs 0/4: ruled out as sole cause (differs within an exact pair)
+     init_s                 equal in exact pairs 0/4; equal in inexact pairs 0/4: ruled out as sole cause (differs within an exact pair)
+     first_ts               equal in exact pairs 0/4; equal in inexact pairs 0/4: ruled out as sole cause (differs within an exact pair)
+     n_post_chat            equal in exact pairs 0/4; equal in inexact pairs 0/4: ruled out as sole cause (differs within an exact pair)
+     prefix_hit_last        equal in exact pairs 2/4; equal in inexact pairs 2/4: ruled out as sole cause (differs within an exact pair)
+     ram_class              equal in exact pairs 3/4; equal in inexact pairs 3/4: ruled out as sole cause (differs within an exact pair)
+     artifact_class(kB)     equal in exact pairs 3/4; equal in inexact pairs 0/4: ruled out as sole cause (differs within an exact pair)
+     artifact_has_A(7B)     equal in exact pairs 3/4; equal in inexact pairs 2/4: ruled out as sole cause (differs within an exact pair)
+     artifact_has_B(7B)     equal in exact pairs 4/4; equal in inexact pairs 0/4: CANDIDATE (perfect split)
+     cpu_speed_class(dynamo<4s) equal in exact pairs 2/4; equal in inexact pairs 2/4: ruled out as sole cause (differs within an exact pair)
+     start_hour             equal in exact pairs 4/4; equal in inexact pairs 3/4: not sufficient (equal within some inexact pair)
+
+  -- 1.5B pairs (seqref; 4 exact)
+     start_seconds          equal in exact pairs 0/4; equal in inexact pairs 0/0: ruled out as sole cause (differs within an exact pair)
+     ram_gib                equal in exact pairs 0/4; equal in inexact pairs 0/0: ruled out as sole cause (differs within an exact pair)
+     artifact_bytes         equal in exact pairs 0/4; equal in inexact pairs 0/0: ruled out as sole cause (differs within an exact pair)
+     dynamo_s               equal in exact pairs 0/4; equal in inexact pairs 0/0: ruled out as sole cause (differs within an exact pair)
+     graph_compile_s        equal in exact pairs 0/4; equal in inexact pairs 0/0: ruled out as sole cause (differs within an exact pair)
+     compile_total_s        equal in exact pairs 0/4; equal in inexact pairs 0/0: ruled out as sole cause (differs within an exact pair)
+     weights_s              equal in exact pairs 0/4; equal in inexact pairs 0/0: ruled out as sole cause (differs within an exact pair)
+     init_s                 equal in exact pairs 0/4; equal in inexact pairs 0/0: ruled out as sole cause (differs within an exact pair)
+     first_ts               equal in exact pairs 0/4; equal in inexact pairs 0/0: ruled out as sole cause (differs within an exact pair)
+     n_post_chat            equal in exact pairs 0/4; equal in inexact pairs 0/0: ruled out as sole cause (differs within an exact pair)
+     prefix_hit_last        equal in exact pairs 0/4; equal in inexact pairs 0/0: ruled out as sole cause (differs within an exact pair)
+     ram_class              equal in exact pairs 3/4; equal in inexact pairs 0/0: ruled out as sole cause (differs within an exact pair)
+     cpu_speed_class(dynamo<4s) equal in exact pairs 2/4; equal in inexact pairs 0/0: ruled out as sole cause (differs within an exact pair)
+
+== startup log diff: 7B default-mode one-in-flight containers (16 seqref_real* + 4 r_conc_real replays): 20 engines ==
+  startup lines per engine (after dropping progress bars): [(102, 20)]
+  distinct normalised lines: 261; identical in every engine: 80
+  line templates (numbers masked): 96; templates not present in every engine: 4
+     in 12/20: (PROC) INFO TS [startup.py:N] non-default args: {'model': 'Qwen/QwenN-NB-Instruct', 'revision': 'aNaNcNbNeeaccNdNeNbcN', 'max_model_len': N, 'served_model_name': ['m'], 'gpu_memory_utilization': N}
+        engines: ['capture.seqref_real.000', 'capture.seqref_real.001', 'capture.seqref_real.002', 'capture.seqref_real.003', 'replay.r_conc_real.000', 'replay.r_conc_real.001', 'replay.r_conc_real.002', 'replay.r_conc_real.003', 'replay.seqref_real.000', 'replay.seqref_real.001', 'replay.seqref_real.002', 'replay.seqref_real.003']
+     in 12/20: (PROC) INFO TS [core.py:N] Initializing a VN LLM engine (vN) with config: model='/__modal/volumes/vo-MBDwtASNZTNzHVaNjiXgwU/hub/models--Qwen--QwenN-NB-Instruct/snapshots/aNaNcNbNeeaccNdNeNbcN', speculative_config=None, tokenizer='
+        engines: ['capture.seqref_real.000', 'capture.seqref_real.001', 'capture.seqref_real.002', 'capture.seqref_real.003', 'replay.r_conc_real.000', 'replay.r_conc_real.001', 'replay.r_conc_real.002', 'replay.r_conc_real.003', 'replay.seqref_real.000', 'replay.seqref_real.001', 'replay.seqref_real.002', 'replay.seqref_real.003']
+     in 8/20: (PROC) INFO TS [core.py:N] Initializing a VN LLM engine (vN) with config: model='/__modal/volumes/vo-MBDwtASNZTNzHVaNjiXgwU/hub/models--Qwen--QwenN-NB-Instruct/snapshots/aNaNcNbNeeaccNdNeNbcN', speculative_config=None, tokenizer='
+        engines: ['capture.seqref_real_nopc.000', 'capture.seqref_real_nopc.001', 'capture.seqref_real_nopc.002', 'capture.seqref_real_nopc.003', 'replay.seqref_real_nopc.000', 'replay.seqref_real_nopc.001', 'replay.seqref_real_nopc.002', 'replay.seqref_real_nopc.003']
+     in 8/20: (PROC) INFO TS [startup.py:N] non-default args: {'model': 'Qwen/QwenN-NB-Instruct', 'revision': 'aNaNcNbNeeaccNdNeNbcN', 'max_model_len': N, 'served_model_name': ['m'], 'gpu_memory_utilization': N, 'enable_prefix_caching': False}
+        engines: ['capture.seqref_real_nopc.000', 'capture.seqref_real_nopc.001', 'capture.seqref_real_nopc.002', 'capture.seqref_real_nopc.003', 'replay.seqref_real_nopc.000', 'replay.seqref_real_nopc.001', 'replay.seqref_real_nopc.002', 'replay.seqref_real_nopc.003']
+  line order: templates sequence identical across engines: False (2 distinct sequences)
+  templates whose numbers vary across engines (first 60 chars) and the number of distinct renderings:
+      20 renderings: (PROC) INFO TS [base_loader.py:N] Initializing model took N seconds
+      20 renderings: (PROC) INFO TS [default_loader.py:N] Loading weights took N seconds
+      20 renderings: (PROC) INFO TS [model_runner.py:N] Model loading took N GiB memory and N seconds
+      20 renderings: (PROC) INFO TS [backends.py:N] [backbone] Compiling a graph for compile range (N, N) takes N s
+      20 renderings: (PROC) INFO TS [monitor.py:N] [backbone] torch.compile took N s in total
+      20 renderings: (PROC) INFO TS [core.py:N] init engine (profile, create kv cache, warmup model) took N s (compilation: N s)
+      19 renderings: (PROC) INFO TS [backends.py:N] [backbone] Dynamo bytecode transform time: N s
+      12 renderings: (PROC) INFO TS [model_runner.py:N] Graph capturing finished in N secs, took N GiB
+      10 renderings: (PROC) INFO TS [weight_utils.py:N] Filesystem type for checkpoints: NP. Checkpoint size: N GiB. Available RAM: N GiB.
+       8 renderings: (PROC) INFO TS [backends.py:N] collected artifacts: N entries, N artifacts, N bytes total
+       5 renderings: (PROC) INFO TS [monitor.py:N] [backbone] Initial profiling/warmup run took N s
+       3 renderings: (PROC) INFO TS [gpu_worker.py:N] Free memory on device (N/N GiB) on startup. Desired GPU memory utilization is (N, N GiB). Actual usage is N GiB for c
+
+== startup log diff: 1.5B default-mode one-in-flight containers (8 seqref + 2 r_conc replays): 10 engines ==
+  startup lines per engine (after dropping progress bars): [(102, 10)]
+  distinct normalised lines: 179; identical in every engine: 82
+  line templates (numbers masked): 94; templates not present in every engine: 0
+  line order: templates sequence identical across engines: True (1 distinct sequences)
+  templates whose numbers vary across engines (first 60 chars) and the number of distinct renderings:
+      11 renderings: (PROC) INFO TS [model_runner.py:N] Graph capturing finished in N secs, took N GiB
+      10 renderings: (PROC) INFO TS [base_loader.py:N] Initializing model took N seconds
+      10 renderings: (PROC) INFO TS [default_loader.py:N] Loading weights took N seconds
+      10 renderings: (PROC) INFO TS [model_runner.py:N] Model loading took N GiB memory and N seconds
+      10 renderings: (PROC) INFO TS [backends.py:N] [backbone] Dynamo bytecode transform time: N s
+      10 renderings: (PROC) INFO TS [backends.py:N] [backbone] Compiling a graph for compile range (N, N) takes N s
+      10 renderings: (PROC) INFO TS [monitor.py:N] [backbone] torch.compile took N s in total
+      10 renderings: (PROC) INFO TS [core.py:N] init engine (profile, create kv cache, warmup model) took N s (compilation: N s)
+       6 renderings: (PROC) INFO TS [weight_utils.py:N] Filesystem type for checkpoints: NP. Checkpoint size: N GiB. Available RAM: N GiB.
+       4 renderings: (PROC) INFO TS [monitor.py:N] [backbone] Initial profiling/warmup run took N s
+       3 renderings: (PROC) INFO TS [backends.py:N] collected artifacts: N entries, N artifacts, N bytes total
+       3 renderings: (PROC) INFO TS [gpu_worker.py:N] Free memory on device (N/N GiB) on startup. Desired GPU memory utilization is (N, N GiB). Actual usage is N GiB for c

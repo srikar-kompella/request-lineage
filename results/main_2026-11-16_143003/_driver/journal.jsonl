@@ -1,0 +1,290 @@
+{"driver_id": "ta-01M7JXD1JJH1XPQJB6MF6CBRMR", "event": "run_start", "requests_committed_before": 0, "seed": 20261114, "smoke": false, "smoke_k": null, "t_start": 1794857407.040535}
+{"event": "stage_start", "stage": "prepare", "t_start": 1794857409.7665}
+{"attempt": 1, "call_id": "fc-01M7JXD77ZV0BPEYZ9B1CJN62D", "event": "job_submit", "forbid_tasks": 0, "function": "aux_l4", "job": "prepare", "reset": false, "t_start": 1794857409.853164}
+{"event": "stage_end", "stage": "prepare", "t_start": 1794857797.781518}
+{"event": "job_ok", "job": "prepare", "n_new": null, "n_requests": 4000, "t_start": 1794857797.7827, "task_ids": ["ta-01M7JXH7HJMANHDKB6KP85P0CR"]}
+{"event": "stage_start", "stage": "capture", "t_start": 1794857799.252578}
+{"attempt": 1, "call_id": "fc-01M7JXS3KJ0HCQ1BWJG4ZRZVZ0", "event": "job_submit", "forbid_tasks": 0, "function": "cap_h100", "job": "capture.main.000", "reset": false, "t_start": 1794857799.32144}
+{"attempt": 1, "call_id": "fc-01M7JXS4R7WDXEGX4PBKX0PAJD", "event": "job_submit", "forbid_tasks": 0, "function": "cap_h100", "job": "capture.main.001", "reset": false, "t_start": 1794857800.497475}
+{"attempt": 1, "call_id": "fc-01M7JXS5X7D8JZQB9PGKYBZ7ZQ", "event": "job_submit", "forbid_tasks": 0, "function": "cap_h100", "job": "capture.main.002", "reset": false, "t_start": 1794857801.682606}
+{"attempt": 1, "call_id": "fc-01M7JXS6Y72RTZ8Z1KE7AMMXT1", "event": "job_submit", "forbid_tasks": 0, "function": "cap_h100", "job": "capture.main.003", "reset": false, "t_start": 1794857802.744688}
+{"attempt": 1, "call_id": "fc-01M7JXS8TFKDKDGZWF17FD77NX", "event": "job_submit", "forbid_tasks": 0, "function": "cap_h100", "job": "capture.main.004", "reset": false, "t_start": 1794857804.662783}
+{"attempt": 1, "call_id": "fc-01M7JXS9ZH7HXXFMDKSXD0KE40", "event": "job_submit", "forbid_tasks": 0, "function": "cap_h100", "job": "capture.main.005", "reset": false, "t_start": 1794857805.849603}
+{"attempt": 1, "call_id": "fc-01M7JXSB15ZX15NWP4A2HZ0DRS", "event": "job_submit", "forbid_tasks": 0, "function": "cap_h100", "job": "capture.main.006", "reset": false, "t_start": 1794857806.929895}
+{"attempt": 1, "call_id": "fc-01M7JXSC8KBAQYBKF1XCFGYXQQ", "event": "job_submit", "forbid_tasks": 0, "function": "cap_h100", "job": "capture.main.007", "reset": false, "t_start": 1794857808.196317}
+{"attempt": 1, "call_id": "fc-01M7JXSDAAV1AWYMFAK63607SM", "event": "job_submit", "forbid_tasks": 0, "function": "cap_h100_a", "job": "p0.p0_det.000.A", "reset": false, "t_start": 1794857809.263482}
+{"attempt": 1, "call_id": "fc-01M7JXSEH5XH4DN7RWKG8679E2", "event": "job_submit", "forbid_tasks": 0, "function": "cap_h100_b", "job": "p0.p0_det.000.B", "reset": false, "t_start": 1794857810.515689}
+{"event": "stage_start", "stage": "cpu", "t_start": 1794857815.047611}
+{"attempt": 1, "call_id": "fc-01M7JXSK11JA647RSNSKYHHHP4", "event": "job_submit", "forbid_tasks": 0, "function": "cpu", "job": "inject_stores", "reset": false, "t_start": 1794857815.121235}
+{"event": "job_ok", "job": "inject_stores", "n_new": null, "n_requests": null, "t_start": 1794857828.958005, "task_ids": ["ta-01M7JXSK97SJ6K8QRV3VEVPA0R"]}
+{"event": "job_ok", "job": "capture.main.001", "n_new": 500, "n_requests": 500, "t_start": 1794857976.988752, "task_ids": ["ta-01M7JXS688RDFQNWTJ2HABQNRR"]}
+{"event": "job_ok", "job": "p0.p0_det.000.B", "n_new": 500, "n_requests": 500, "t_start": 1794857976.990802, "task_ids": ["ta-01M7JXSET7GKN2ZKCFGKTMXH6R"]}
+{"attempt": 1, "call_id": "fc-01M7JXYH5ZD0JB8J620AMFM0M0", "event": "job_submit", "forbid_tasks": 0, "function": "cpu", "job": "process.main.001", "reset": false, "t_start": 1794857977.061241}
+{"attempt": 1, "call_id": "fc-01M7JXYJFEYAJ1M2T8H2P1XX2P", "event": "job_submit", "forbid_tasks": 1, "function": "cap_h100_c", "job": "p0.p0_det.000.C", "reset": false, "t_start": 1794857978.395876}
+{"attempt": 1, "call_id": "fc-01M7JXYKEYPJPGE36D9BGNR9DW", "event": "job_submit", "forbid_tasks": 0, "function": "cap_h100", "job": "capture.main_real.000", "reset": false, "t_start": 1794857979.401133}
+{"event": "job_ok", "job": "capture.main.000", "n_new": 500, "n_requests": 500, "t_start": 1794857997.938355, "task_ids": ["ta-01M7JXS531CAF09ZMXJK5VQCDR"]}
+{"attempt": 1, "call_id": "fc-01M7JXZ5MABFQBB6RD3FZNYDH4", "event": "job_submit", "forbid_tasks": 0, "function": "cpu", "job": "process.main.000", "reset": false, "t_start": 1794857998.011127}
+{"attempt": 1, "call_id": "fc-01M7JXZ6R5N3SHZM0JAG7R11TD", "event": "job_submit", "forbid_tasks": 0, "function": "cap_h100", "job": "capture.main_real.001", "reset": false, "t_start": 1794857999.151977}
+{"event": "job_ok", "job": "capture.main.003", "n_new": 500, "n_requests": 500, "t_start": 1794858001.696825, "task_ids": ["ta-01M7JXS688RDFQNWTJ2HABQNRR"]}
+{"event": "job_ok", "job": "process.main.001", "n_new": 500, "n_requests": 500, "t_start": 1794858001.698745, "task_ids": ["ta-01M7JXYHDT61D95PQ872C5GH6R"]}
+{"attempt": 1, "call_id": "fc-01M7JXZ99ZKRFB28E7VTWCFPVZ", "event": "job_submit", "forbid_tasks": 0, "function": "cpu", "job": "process.main.003", "reset": false, "t_start": 1794858001.77284}
+{"attempt": 1, "call_id": "fc-01M7JXZAEWVGMG3AJK205E5AB8", "event": "job_submit", "forbid_tasks": 0, "function": "cap_h100", "job": "capture.main_real.002", "reset": false, "t_start": 1794858002.948675}
+{"event": "job_ok", "job": "process.main.000", "n_new": 500, "n_requests": 500, "t_start": 1794858015.248271, "task_ids": ["ta-01M7JXYHDT61D95PQ872C5GH6R"]}
+{"event": "job_ok", "job": "capture.main.002", "n_new": 500, "n_requests": 500, "t_start": 1794858028.415178, "task_ids": ["ta-01M7JXS3SH99YQ35N8JQP6B3CR"]}
+{"event": "job_ok", "job": "capture.main.004", "n_new": 500, "n_requests": 500, "t_start": 1794858028.41727, "task_ids": ["ta-01M7JXS531CAF09ZMXJK5VQCDR"]}
+{"event": "job_ok", "job": "process.main.003", "n_new": 500, "n_requests": 500, "t_start": 1794858028.418859, "task_ids": ["ta-01M7JXZ6RMC9A0SR6309J1PWBR"]}
+{"attempt": 1, "call_id": "fc-01M7JY03CZZ4NK33KWMSS55Y1H", "event": "job_submit", "forbid_tasks": 0, "function": "cpu", "job": "process.main.002", "reset": false, "t_start": 1794858028.493533}
+{"attempt": 1, "call_id": "fc-01M7JY04RGM3VJ5F0WYX3RS5B4", "event": "job_submit", "forbid_tasks": 0, "function": "cpu", "job": "process.main.004", "reset": false, "t_start": 1794858029.882093}
+{"attempt": 1, "call_id": "fc-01M7JY062TSEQW8505H0YF4MT9", "event": "job_submit", "forbid_tasks": 0, "function": "cap_h100", "job": "capture.main_real.003", "reset": false, "t_start": 1794858031.236231}
+{"attempt": 1, "call_id": "fc-01M7JY0768YPD357T1Q05T6HT1", "event": "job_submit", "forbid_tasks": 0, "function": "cap_h100_a", "job": "p0.p0_real.000.A", "reset": false, "t_start": 1794858032.37011}
+{"event": "job_ok", "job": "capture.main.005", "n_new": 500, "n_requests": 500, "t_start": 1794858034.050452, "task_ids": ["ta-01M7JXS688RDFQNWTJ2HABQNRR"]}
+{"attempt": 1, "call_id": "fc-01M7JY08WS7GK9W84SFVY2J98M", "event": "job_submit", "forbid_tasks": 0, "function": "cpu", "job": "process.main.005", "reset": false, "t_start": 1794858034.114363}
+{"attempt": 1, "call_id": "fc-01M7JY0A1VV1G36TQXM7AY61YQ", "event": "job_submit", "forbid_tasks": 0, "function": "cap_h100_b", "job": "p0.p0_real.000.B", "reset": false, "t_start": 1794858035.302522}
+{"event": "job_ok", "job": "process.main.002", "n_new": 500, "n_requests": 500, "t_start": 1794858042.796697, "task_ids": ["ta-01M7JXYHDT61D95PQ872C5GH6R"]}
+{"event": "job_ok", "job": "process.main.004", "n_new": 500, "n_requests": 500, "t_start": 1794858054.030468, "task_ids": ["ta-01M7JXZ6RMC9A0SR6309J1PWBR"]}
+{"event": "job_ok", "job": "process.main.005", "n_new": 500, "n_requests": 500, "t_start": 1794858060.490148, "task_ids": ["ta-01M7JY09DWFEW7TQM75AK5NGRR"]}
+{"event": "job_ok", "job": "capture.main.006", "n_new": 500, "n_requests": 500, "t_start": 1794858060.969669, "task_ids": ["ta-01M7JXS3SH99YQ35N8JQP6B3CR"]}
+{"event": "job_ok", "job": "capture.main.007", "n_new": 500, "n_requests": 500, "t_start": 1794858060.97128, "task_ids": ["ta-01M7JXS531CAF09ZMXJK5VQCDR"]}
+{"attempt": 1, "call_id": "fc-01M7JY1364QQV9DKXN5TT61PM3", "event": "job_submit", "forbid_tasks": 0, "function": "cpu", "job": "process.main.006", "reset": false, "t_start": 1794858061.04934}
+{"attempt": 1, "call_id": "fc-01M7JY14QDAQXWC6KRJ3CWKC8M", "event": "job_submit", "forbid_tasks": 0, "function": "cpu", "job": "process.main.007", "reset": false, "t_start": 1794858062.609099}
+{"attempt": 1, "call_id": "fc-01M7JY15Q44NMFN6H7VD6NJQPG", "event": "job_submit", "forbid_tasks": 0, "function": "cap_h100_c", "job": "p0.p0_real.000.C", "reset": false, "t_start": 1794858063.639336}
+{"attempt": 1, "call_id": "fc-01M7JY16QCB8DFQABB02FEG5JS", "event": "job_submit", "forbid_tasks": 0, "function": "cap_h100_a", "job": "p0.p0_real.001.A", "reset": false, "t_start": 1794858064.662482}
+{"event": "job_ok", "job": "p0.p0_det.000.A", "n_new": 1500, "n_requests": 500, "t_start": 1794858082.934907, "task_ids": ["ta-01M7JXSDNQKP5SWP1RQ85YV8QR"]}
+{"event": "job_ok", "job": "process.main.006", "n_new": 500, "n_requests": 500, "t_start": 1794858082.936988, "task_ids": ["ta-01M7JXZ6RMC9A0SR6309J1PWBR"]}
+{"event": "job_ok", "job": "process.main.007", "n_new": 500, "n_requests": 500, "t_start": 1794858082.938469, "task_ids": ["ta-01M7JXYHDT61D95PQ872C5GH6R"]}
+{"attempt": 1, "call_id": "fc-01M7JY1RMKDHDVHZKQ9FQH2WR1", "event": "job_submit", "forbid_tasks": 0, "function": "cpu", "job": "ledger.main.t0", "reset": false, "t_start": 1794858082.997614}
+{"attempt": 1, "call_id": "fc-01M7JY1SQHQX016HFV6XXK1N2E", "event": "job_submit", "forbid_tasks": 0, "function": "cpu", "job": "ledger.main.t0u", "reset": false, "t_start": 1794858084.132059}
+{"attempt": 1, "call_id": "fc-01M7JY1TZ4AF0QEQS33KE8CW98", "event": "job_submit", "forbid_tasks": 0, "function": "cpu", "job": "ledger.main.t1", "reset": false, "t_start": 1794858085.39264}
+{"attempt": 1, "call_id": "fc-01M7JY1VZNNY6KFBGMH3H5JH1P", "event": "job_submit", "forbid_tasks": 0, "function": "cpu", "job": "ledger.main.t2", "reset": false, "t_start": 1794858086.432392}
+{"event": "stage_start", "stage": "replay", "t_start": 1794858087.474693}
+{"attempt": 1, "call_id": "fc-01M7JY1X2J78H52FTKJMM67CVW", "event": "job_submit", "forbid_tasks": 3, "function": "rep_h100", "job": "replay.main.000", "reset": false, "t_start": 1794858087.550533}
+{"attempt": 1, "call_id": "fc-01M7JY1Y0CZ560JJ91PHRZPQDP", "event": "job_submit", "forbid_tasks": 0, "function": "cpu", "job": "inject_split", "reset": false, "t_start": 1794858088.505703}
+{"event": "job_ok", "job": "ledger.main.t0", "n_new": 4000, "n_requests": null, "t_start": 1794858090.638223, "task_ids": ["ta-01M7JXYHDT61D95PQ872C5GH6R"]}
+{"event": "job_ok", "job": "ledger.main.t0u", "n_new": 4000, "n_requests": null, "t_start": 1794858096.406302, "task_ids": ["ta-01M7JY09DWFEW7TQM75AK5NGRR"]}
+{"event": "job_ok", "job": "inject_split", "n_new": null, "n_requests": null, "t_start": 1794858097.102268, "task_ids": ["ta-01M7JXYHDT61D95PQ872C5GH6R"]}
+{"event": "job_ok", "job": "ledger.main.t1", "n_new": 4000, "n_requests": null, "t_start": 1794858102.742116, "task_ids": ["ta-01M7JXZ6RMC9A0SR6309J1PWBR"]}
+{"event": "job_ok", "job": "ledger.main.t2", "n_new": 4000, "n_requests": null, "t_start": 1794858104.412665, "task_ids": ["ta-01M7JY1WQKNB058EY87277JMPR"]}
+{"event": "stage_start", "stage": "post", "t_start": 1794858104.414009}
+{"attempt": 1, "call_id": "fc-01M7JY2DKQSY036VDH35HPRC2Y", "event": "job_submit", "forbid_tasks": 0, "function": "cpu", "job": "p6", "reset": false, "t_start": 1794858104.475518}
+{"event": "job_ok", "job": "p6", "n_new": null, "n_requests": null, "t_start": 1794858145.985875, "task_ids": ["ta-01M7JXYHDT61D95PQ872C5GH6R"]}
+{"event": "job_ok", "job": "p0.p0_det.000.C", "n_new": 500, "n_requests": 500, "t_start": 1794858181.993011, "task_ids": ["ta-01M7JXYJQBGYJ1M191RRQTJHWR"]}
+{"event": "job_ok", "job": "capture.main_real.000", "n_new": 250, "n_requests": 250, "t_start": 1794858181.995018, "task_ids": ["ta-01M7JXS688RDFQNWTJ2HABQNRR"]}
+{"attempt": 1, "call_id": "fc-01M7JY4SCHRZ989E9HJT00FCFN", "event": "job_submit", "forbid_tasks": 3, "function": "rep_h100", "job": "replay.main.001", "reset": false, "t_start": 1794858182.084003}
+{"attempt": 1, "call_id": "fc-01M7JY4THYME86BCXDV3NGCWH3", "event": "job_submit", "forbid_tasks": 3, "function": "rep_h100", "job": "replay.main.002", "reset": false, "t_start": 1794858183.274778}
+{"attempt": 1, "call_id": "fc-01M7JY4VPE7TQWBW66XA2KZKNS", "event": "job_submit", "forbid_tasks": 0, "function": "cpu", "job": "process.main_real.000", "reset": false, "t_start": 1794858184.44}
+{"event": "job_ok", "job": "process.main_real.000", "n_new": 250, "n_requests": 250, "t_start": 1794858196.5098, "task_ids": ["ta-01M7JXYHDT61D95PQ872C5GH6R"]}
+{"event": "job_ok", "job": "capture.main_real.003", "n_new": 250, "n_requests": 250, "t_start": 1794858226.916376, "task_ids": ["ta-01M7JXS688RDFQNWTJ2HABQNRR"]}
+{"attempt": 1, "call_id": "fc-01M7JY6584F6YRD64JPCJSP2GE", "event": "job_submit", "forbid_tasks": 3, "function": "rep_h100", "job": "replay.main.003", "reset": false, "t_start": 1794858226.993481}
+{"attempt": 1, "call_id": "fc-01M7JY66CTH1GZ561VNETAB12Z", "event": "job_submit", "forbid_tasks": 0, "function": "cpu", "job": "process.main_real.003", "reset": false, "t_start": 1794858228.19549}
+{"event": "job_ok", "job": "capture.main_real.002", "n_new": 250, "n_requests": 250, "t_start": 1794858234.703623, "task_ids": ["ta-01M7JXS531CAF09ZMXJK5VQCDR"]}
+{"event": "job_ok", "job": "p0.p0_real.000.B", "n_new": 250, "n_requests": 250, "t_start": 1794858234.706187, "task_ids": ["ta-01M7JY0ACZ1JTNZ5WPDMWJDC5R"]}
+{"attempt": 1, "call_id": "fc-01M7JY6CVCD36MDGWGXMYN3D9X", "event": "job_submit", "forbid_tasks": 3, "function": "rep_h100", "job": "replay.main.004", "reset": false, "t_start": 1794858234.804434}
+{"attempt": 1, "call_id": "fc-01M7JY6E21YWAFBKH0WF8GK4F1", "event": "job_submit", "forbid_tasks": 3, "function": "rep_h100", "job": "replay.main.005", "reset": false, "t_start": 1794858236.007016}
+{"attempt": 1, "call_id": "fc-01M7JY6FCX4KB4TSBKS3N91K5Y", "event": "job_submit", "forbid_tasks": 0, "function": "cpu", "job": "process.main_real.002", "reset": false, "t_start": 1794858237.380404}
+{"event": "job_ok", "job": "process.main_real.003", "n_new": 250, "n_requests": 250, "t_start": 1794858238.938826, "task_ids": ["ta-01M7JXYHDT61D95PQ872C5GH6R"]}
+{"event": "job_ok", "job": "process.main_real.002", "n_new": 250, "n_requests": 250, "t_start": 1794858250.184392, "task_ids": ["ta-01M7JXYHDT61D95PQ872C5GH6R"]}
+{"event": "job_ok", "job": "capture.main_real.001", "n_new": 250, "n_requests": 250, "t_start": 1794858313.774383, "task_ids": ["ta-01M7JXS3SH99YQ35N8JQP6B3CR"]}
+{"attempt": 1, "call_id": "fc-01M7JY8T2QWAND8HH7KFC9Y5NQ", "event": "job_submit", "forbid_tasks": 3, "function": "rep_h100", "job": "replay.main.006", "reset": false, "t_start": 1794858313.857593}
+{"attempt": 1, "call_id": "fc-01M7JY8V83CXX26HMX601KRDR0", "event": "job_submit", "forbid_tasks": 0, "function": "cpu", "job": "process.main_real.001", "reset": false, "t_start": 1794858315.081077}
+{"event": "job_ok", "job": "process.main_real.001", "n_new": 250, "n_requests": 250, "t_start": 1794858327.260145, "task_ids": ["ta-01M7JXYHDT61D95PQ872C5GH6R"]}
+{"event": "job_ok", "job": "p0.p0_real.000.A", "n_new": 750, "n_requests": 250, "t_start": 1794858334.400509, "task_ids": ["ta-01M7JY1TN0PRK7EMS6FBX9JAKR"]}
+{"attempt": 1, "call_id": "fc-01M7JY9E7215XPX2FAZFBYGTZZ", "event": "job_submit", "forbid_tasks": 3, "function": "rep_h100", "job": "replay.main.007", "reset": false, "t_start": 1794858334.476506}
+{"event": "job_ok", "job": "replay.main.000", "n_new": 500, "n_requests": 500, "t_start": 1794858388.93028, "task_ids": ["ta-01M7JY1XF9XWFA3JA91SXB205R"]}
+{"attempt": 1, "call_id": "fc-01M7JYB3EVCKFM7ERSX7FF9HHM", "event": "job_submit", "forbid_tasks": 2, "function": "cap_h100_b", "job": "p0.p0_real.001.B", "reset": false, "t_start": 1794858388.992311}
+{"event": "job_ok", "job": "p0.p0_real.000.C", "n_new": 250, "n_requests": 250, "t_start": 1794858430.065988, "task_ids": ["ta-01M7JY5Q70TWT5EPD9V3A7GATR"]}
+{"attempt": 1, "call_id": "fc-01M7JYCBMN9EQRG872BE2YMCGA", "event": "job_submit", "forbid_tasks": 3, "function": "cap_h100_c", "job": "p0.p0_real.001.C", "reset": false, "t_start": 1794858430.152665}
+{"event": "job_ok", "job": "replay.main.001", "n_new": 500, "n_requests": 500, "t_start": 1794858472.05882, "task_ids": ["ta-01M7JY5N1R7TG65YTF6D7NDPDR"]}
+{"attempt": 1, "call_id": "fc-01M7JYDMMP2RS3XBC06Z9NS9DS", "event": "job_submit", "forbid_tasks": 3, "function": "rep_h100", "job": "replay.main_real.000", "reset": false, "t_start": 1794858472.133394}
+{"event": "job_ok", "job": "replay.main.002", "n_new": 500, "n_requests": 500, "t_start": 1794858485.332683, "task_ids": ["ta-01M7JY5N1R77T38NVKF97VGQ6R"]}
+{"attempt": 1, "call_id": "fc-01M7JYE1KVWMDTZS7PJ3BJV571", "event": "job_submit", "forbid_tasks": 3, "function": "rep_h100", "job": "replay.main_real.001", "reset": false, "t_start": 1794858485.421882}
+{"event": "job_ok", "job": "replay.main.003", "n_new": 500, "n_requests": 500, "t_start": 1794858492.059446, "task_ids": ["ta-01M7JY65F7G7EEN3WBEAEFDZ0R"]}
+{"attempt": 1, "call_id": "fc-01M7JYE85PZ3GJ3JVYV81WTFM5", "event": "job_submit", "forbid_tasks": 3, "function": "rep_h100", "job": "replay.main_real.002", "reset": false, "t_start": 1794858492.123972}
+{"event": "job_ok", "job": "replay.main.004", "n_new": 500, "n_requests": 500, "t_start": 1794858498.877329, "task_ids": ["ta-01M7JY1XF9XWFA3JA91SXB205R"]}
+{"attempt": 1, "call_id": "fc-01M7JYEETWV5GT2NABVRWFC0CZ", "event": "job_submit", "forbid_tasks": 3, "function": "rep_h100", "job": "replay.main_real.003", "reset": false, "t_start": 1794858498.953461}
+{"event": "job_ok", "job": "replay.main.005", "n_new": 500, "n_requests": 500, "t_start": 1794858581.313142, "task_ids": ["ta-01M7JY5N1R7TG65YTF6D7NDPDR"]}
+{"attempt": 1, "call_id": "fc-01M7JYGZAX40DFYZN9Z2GBW8F2", "event": "job_submit", "forbid_tasks": 3, "function": "rep_h100", "job": "replay.f_model.000", "reset": false, "t_start": 1794858581.383274}
+{"event": "job_ok", "job": "replay.main.006", "n_new": 500, "n_requests": 500, "t_start": 1794858593.296966, "task_ids": ["ta-01M7JY5N1R77T38NVKF97VGQ6R"]}
+{"attempt": 1, "call_id": "fc-01M7JYHB1B0GNSXEZNVCFQSRBA", "event": "job_submit", "forbid_tasks": 3, "function": "rep_h100", "job": "replay.f_model.001", "reset": false, "t_start": 1794858593.365646}
+{"event": "job_ok", "job": "replay.main.007", "n_new": 500, "n_requests": 500, "t_start": 1794858607.443056, "task_ids": ["ta-01M7JY65F7G7EEN3WBEAEFDZ0R"]}
+{"attempt": 1, "call_id": "fc-01M7JYHRVHQ1R0KK7KKMG2K772", "event": "job_submit", "forbid_tasks": 3, "function": "rep_h100", "job": "replay.f_corpus.000", "reset": false, "t_start": 1794858607.513167}
+{"event": "job_ok", "job": "p0.p0_real.001.B", "n_new": 250, "n_requests": 250, "t_start": 1794858614.088095, "task_ids": ["ta-01M7JYC0M9FQH5DB334HPA0QSR"]}
+{"attempt": 1, "call_id": "fc-01M7JYHZB64C61SK1F39PDAGW3", "event": "job_submit", "forbid_tasks": 3, "function": "rep_h100", "job": "replay.f_corpus.001", "reset": false, "t_start": 1794858614.163406}
+{"event": "job_ok", "job": "p0.p0_real.001.A", "n_new": 750, "n_requests": 250, "t_start": 1794858643.9968, "task_ids": ["ta-01M7JY9H3399G5MR3Z84G14AXR"]}
+{"attempt": 1, "call_id": "fc-01M7JYJWHPEAV7FK8VHCF7B665", "event": "job_submit", "forbid_tasks": 3, "function": "rep_h100", "job": "replay.f_template.000", "reset": false, "t_start": 1794858644.060461}
+{"event": "job_ok", "job": "p0.p0_real.001.C", "n_new": 250, "n_requests": 250, "t_start": 1794858656.589803, "task_ids": ["ta-01M7JYCC1XX2M1QE82PBVNHQ7R"]}
+{"attempt": 1, "call_id": "fc-01M7JYK8VFRZ40E8FWH4M9TPWD", "event": "job_submit", "forbid_tasks": 3, "function": "rep_h100", "job": "replay.f_template.001", "reset": false, "t_start": 1794858656.667952}
+{"event": "job_ok", "job": "replay.main_real.000", "n_new": 250, "n_requests": 250, "t_start": 1794858709.558121, "task_ids": ["ta-01M7JY1XF9XWFA3JA91SXB205R"]}
+{"attempt": 1, "call_id": "fc-01M7JYMWJKMA5BXRV4XH2SAY7R", "event": "job_submit", "forbid_tasks": 3, "function": "rep_h100", "job": "replay.f_all.000", "reset": false, "t_start": 1794858709.62411}
+{"event": "job_ok", "job": "replay.main_real.001", "n_new": 250, "n_requests": 250, "t_start": 1794858772.244076, "task_ids": ["ta-01M7JY5N1R7TG65YTF6D7NDPDR"]}
+{"attempt": 1, "call_id": "fc-01M7JYPSSGVBXQ9YTHWJPTS7HF", "event": "job_submit", "forbid_tasks": 3, "function": "rep_h100", "job": "replay.f_all.001", "reset": false, "t_start": 1794858772.315962}
+{"event": "job_ok", "job": "replay.main_real.002", "n_new": 250, "n_requests": 250, "t_start": 1794858785.300463, "task_ids": ["ta-01M7JY5N1R77T38NVKF97VGQ6R"]}
+{"attempt": 1, "call_id": "fc-01M7JYQ6HNG43AFNXPMWC7PNB1", "event": "job_submit", "forbid_tasks": 3, "function": "rep_l4", "job": "replay.f_hardware.000", "reset": false, "t_start": 1794858785.370363}
+{"event": "job_ok", "job": "replay.main_real.003", "n_new": 250, "n_requests": 250, "t_start": 1794858803.247345, "task_ids": ["ta-01M7JY65F7G7EEN3WBEAEFDZ0R"]}
+{"attempt": 1, "call_id": "fc-01M7JYQR2A8QXJFJM7G83Y42TG", "event": "job_submit", "forbid_tasks": 3, "function": "rep_l4", "job": "replay.f_hardware.001", "reset": false, "t_start": 1794858803.315327}
+{"event": "job_ok", "job": "replay.f_model.000", "n_new": 500, "n_requests": 500, "t_start": 1794858832.285305, "task_ids": ["ta-01M7JY1XF9XWFA3JA91SXB205R"]}
+{"attempt": 1, "call_id": "fc-01M7JYRMDRPTN2Y6K4D28WGPX4", "event": "job_submit", "forbid_tasks": 3, "function": "rep_l4", "job": "replay.f_hardware_real.000", "reset": false, "t_start": 1794858832.35033}
+{"event": "job_ok", "job": "replay.f_corpus.000", "n_new": 500, "n_requests": 500, "t_start": 1794858879.337949, "task_ids": ["ta-01M7JY5N1R77T38NVKF97VGQ6R"]}
+{"attempt": 1, "call_id": "fc-01M7JYT2C681G4D73ED8JR5FJF", "event": "job_submit", "forbid_tasks": 3, "function": "rep_l4", "job": "replay.f_hardware_real.001", "reset": false, "t_start": 1794858879.410138}
+{"event": "job_ok", "job": "replay.f_model.001", "n_new": 500, "n_requests": 500, "t_start": 1794858896.846801, "task_ids": ["ta-01M7JY5N1R7TG65YTF6D7NDPDR"]}
+{"event": "job_ok", "job": "replay.f_corpus.001", "n_new": 500, "n_requests": 500, "t_start": 1794858896.848765, "task_ids": ["ta-01M7JY65F7G7EEN3WBEAEFDZ0R"]}
+{"attempt": 1, "call_id": "fc-01M7JYTKFHE0S6FNS391N0RBF5", "event": "job_submit", "forbid_tasks": 3, "function": "rep_l4", "job": "replay.f_hardware_real.002", "reset": false, "t_start": 1794858896.927172}
+{"attempt": 1, "call_id": "fc-01M7JYTMKH6YS6Q9X4NNW0DAXG", "event": "job_submit", "forbid_tasks": 3, "function": "rep_l4", "job": "replay.f_hardware_real.003", "reset": false, "t_start": 1794858898.075228}
+{"event": "job_ok", "job": "replay.f_all.001", "n_new": 500, "n_requests": 500, "t_start": 1794858921.144694, "task_ids": ["ta-01M7JY5N1R7TG65YTF6D7NDPDR"]}
+{"attempt": 1, "call_id": "fc-01M7JYVB6KXHV43BDRG2ENFF2F", "event": "job_submit", "forbid_tasks": 0, "function": "cap_h100_dflt", "job": "capture.r_conc.000", "reset": false, "t_start": 1794858921.211043}
+{"event": "job_ok", "job": "replay.f_template.001", "n_new": 500, "n_requests": 500, "t_start": 1794858933.209956, "task_ids": ["ta-01M7JY5N1R77T38NVKF97VGQ6R"]}
+{"attempt": 1, "call_id": "fc-01M7JYVPZMQFP8WGYFDHYBNCWC", "event": "job_submit", "forbid_tasks": 0, "function": "cap_h100_dflt", "job": "capture.r_conc.001", "reset": false, "t_start": 1794858933.273218}
+{"event": "job_ok", "job": "replay.f_template.000", "n_new": 500, "n_requests": 500, "t_start": 1794858934.666237, "task_ids": ["ta-01M7JY1XF9XWFA3JA91SXB205R"]}
+{"attempt": 1, "call_id": "fc-01M7JYVRDC6VT41WYTV2VVPFP7", "event": "job_submit", "forbid_tasks": 0, "function": "cap_h100_dflt", "job": "capture.r_conc_real.000", "reset": false, "t_start": 1794858934.739876}
+{"event": "job_ok", "job": "replay.f_all.000", "n_new": 500, "n_requests": 500, "t_start": 1794859000.505795, "task_ids": ["ta-01M7JY65F7G7EEN3WBEAEFDZ0R"]}
+{"attempt": 1, "call_id": "fc-01M7JYXRPMSZQSJDDNM1PQY6BQ", "event": "job_submit", "forbid_tasks": 0, "function": "cap_h100_dflt", "job": "capture.r_conc_real.001", "reset": false, "t_start": 1794859000.574068}
+{"event": "job_ok", "job": "capture.r_conc.000", "n_new": 500, "n_requests": 500, "t_start": 1794859046.670549, "task_ids": ["ta-01M7JYVBEP22QR7WT0EJTWZ40R"]}
+{"attempt": 1, "call_id": "fc-01M7JYZ5SG22EXHBXGTJ3FC0MP", "event": "job_submit", "forbid_tasks": 0, "function": "cpu", "job": "process.r_conc.000", "reset": false, "t_start": 1794859046.753525}
+{"attempt": 1, "call_id": "fc-01M7JYZ6PTMNHNZ8MD607TW01A", "event": "job_submit", "forbid_tasks": 0, "function": "cap_h100_dflt", "job": "capture.r_conc_real.002", "reset": false, "t_start": 1794859047.703212}
+{"event": "job_ok", "job": "capture.r_conc.001", "n_new": 500, "n_requests": 500, "t_start": 1794859060.71987, "task_ids": ["ta-01M7JYVQ7ETT1682B4PCMQF5RR"]}
+{"attempt": 1, "call_id": "fc-01M7JYZKGERKN522STZJ54JT0M", "event": "job_submit", "forbid_tasks": 0, "function": "cpu", "job": "process.r_conc.001", "reset": false, "t_start": 1794859060.78972}
+{"attempt": 1, "call_id": "fc-01M7JYZN10YSNCB6VPF3B3V9XK", "event": "job_submit", "forbid_tasks": 0, "function": "cap_h100_dflt", "job": "capture.r_conc_real.003", "reset": false, "t_start": 1794859062.34605}
+{"event": "job_ok", "job": "process.r_conc.000", "n_new": 500, "n_requests": 500, "t_start": 1794859064.548835, "task_ids": ["ta-01M7JYZ6PQTVSA14S5ZB1R1M5R"]}
+{"event": "job_ok", "job": "capture.r_conc_real.000", "n_new": 250, "n_requests": 250, "t_start": 1794859070.11293, "task_ids": ["ta-01M7JYVRR78E4H9T2T61KF19NR"]}
+{"attempt": 1, "call_id": "fc-01M7JYZWNVXE0XEENSHN8FDEK4", "event": "job_submit", "forbid_tasks": 0, "function": "cpu", "job": "process.r_conc_real.000", "reset": false, "t_start": 1794859070.186177}
+{"attempt": 1, "call_id": "fc-01M7JYZXPQ07DQRABKTAN50PZ5", "event": "job_submit", "forbid_tasks": 0, "function": "cap_h100", "job": "capture.r_seed.000", "reset": false, "t_start": 1794859071.231176}
+{"event": "job_ok", "job": "process.r_conc.001", "n_new": 500, "n_requests": 500, "t_start": 1794859073.251426, "task_ids": ["ta-01M7JYZ6PQTVSA14S5ZB1R1M5R"]}
+{"event": "job_ok", "job": "process.r_conc_real.000", "n_new": 250, "n_requests": 250, "t_start": 1794859084.373588, "task_ids": ["ta-01M7JYZ6PQTVSA14S5ZB1R1M5R"]}
+{"event": "job_ok", "job": "capture.r_conc_real.001", "n_new": 250, "n_requests": 250, "t_start": 1794859176.591791, "task_ids": ["ta-01M7JYZ5T7325X3CVPEXAZPJTR"]}
+{"attempt": 1, "call_id": "fc-01M7JZ34NDAS7K0XFZAVS5KVD6", "event": "job_submit", "forbid_tasks": 0, "function": "cpu", "job": "process.r_conc_real.001", "reset": false, "t_start": 1794859176.656124}
+{"attempt": 1, "call_id": "fc-01M7JZ35Q3AHEAJ92DY8HJ5EMG", "event": "job_submit", "forbid_tasks": 0, "function": "cap_h100", "job": "capture.r_seed.001", "reset": false, "t_start": 1794859177.738887}
+{"event": "job_ok", "job": "capture.r_conc_real.003", "n_new": 250, "n_requests": 250, "t_start": 1794859196.919722, "task_ids": ["ta-01M7JYZVTQY0ZQVSSBSB720Y8R"]}
+{"event": "job_ok", "job": "process.r_conc_real.001", "n_new": 250, "n_requests": 250, "t_start": 1794859196.921769, "task_ids": ["ta-01M7JZ35KV6HJ0HE86V5YNJZAR"]}
+{"attempt": 1, "call_id": "fc-01M7JZ3RGK3S5XHYS1EZ21K5JP", "event": "job_submit", "forbid_tasks": 0, "function": "cpu", "job": "process.r_conc_real.003", "reset": false, "t_start": 1794859196.994771}
+{"attempt": 1, "call_id": "fc-01M7JZ3SRN3PJDZ14DHTNDF4J4", "event": "job_submit", "forbid_tasks": 0, "function": "cap_h100", "job": "capture.r_seed.002", "reset": false, "t_start": 1794859198.268511}
+{"event": "job_ok", "job": "process.r_conc_real.003", "n_new": 250, "n_requests": 250, "t_start": 1794859211.461068, "task_ids": ["ta-01M7JZ35KV6HJ0HE86V5YNJZAR"]}
+{"event": "job_ok", "job": "capture.r_conc_real.002", "n_new": 250, "n_requests": 250, "t_start": 1794859242.558641, "task_ids": ["ta-01M7JYZP4CZ6PN9MQSH7J6308R"]}
+{"attempt": 1, "call_id": "fc-01M7JZ55550PCNSHK6K6P534WT", "event": "job_submit", "forbid_tasks": 0, "function": "cpu", "job": "process.r_conc_real.002", "reset": false, "t_start": 1794859242.700791}
+{"attempt": 1, "call_id": "fc-01M7JZ56Z3N0193FZ6G28C5AC3", "event": "job_submit", "forbid_tasks": 0, "function": "cap_h100", "job": "capture.r_seed.003", "reset": false, "t_start": 1794859244.558525}
+{"event": "job_ok", "job": "process.r_conc_real.002", "n_new": 250, "n_requests": 250, "t_start": 1794859258.931514, "task_ids": ["ta-01M7JZ35KV6HJ0HE86V5YNJZAR"]}
+{"event": "job_ok", "job": "capture.r_seed.000", "n_new": 250, "n_requests": 250, "t_start": 1794859447.221802, "task_ids": ["ta-01M7JYZXYSV07JK4R5W51646DR"]}
+{"attempt": 1, "call_id": "fc-01M7JZBCYQ2XRZB0M95Z4BEYZS", "event": "job_submit", "forbid_tasks": 0, "function": "cpu", "job": "process.r_seed.000", "reset": false, "t_start": 1794859447.300046}
+{"attempt": 1, "call_id": "fc-01M7JZBE1C4XE9FFXTVF9Z25D7", "event": "job_submit", "forbid_tasks": 0, "function": "cap_h100_dflt", "job": "capture.seqref.000", "reset": false, "t_start": 1794859448.40433}
+{"event": "job_ok", "job": "process.r_seed.000", "n_new": 250, "n_requests": 250, "t_start": 1794859467.13819, "task_ids": ["ta-01M7JZBDSNF8A5R773TEXY1P8R"]}
+{"event": "job_ok", "job": "capture.r_seed.001", "n_new": 250, "n_requests": 250, "t_start": 1794859564.233822, "task_ids": ["ta-01M7JZ362XE48QTT11JT0MV7XR"]}
+{"attempt": 1, "call_id": "fc-01M7JZEZ74QEAC5660C7ETXJTH", "event": "job_submit", "forbid_tasks": 0, "function": "cpu", "job": "process.r_seed.001", "reset": false, "t_start": 1794859564.304661}
+{"attempt": 1, "call_id": "fc-01M7JZF0A4E4JFPCYSWWQW3K56", "event": "job_submit", "forbid_tasks": 0, "function": "cap_h100_dflt", "job": "capture.seqref.001", "reset": false, "t_start": 1794859565.416702}
+{"event": "job_ok", "job": "process.r_seed.001", "n_new": 250, "n_requests": 250, "t_start": 1794859588.973666, "task_ids": ["ta-01M7JZF0EX56H0C2RG8PQA5PPR"]}
+{"event": "job_ok", "job": "capture.r_seed.002", "n_new": 250, "n_requests": 250, "t_start": 1794859603.056376, "task_ids": ["ta-01M7JZ3T6AC8A7VAJ4M2F822XR"]}
+{"attempt": 1, "call_id": "fc-01M7JZG54BYH5RGW63NMF7KD8P", "event": "job_submit", "forbid_tasks": 0, "function": "cpu", "job": "process.r_seed.002", "reset": false, "t_start": 1794859603.130907}
+{"attempt": 1, "call_id": "fc-01M7JZG6K3PAB0FQ7YACGHAQ4Q", "event": "job_submit", "forbid_tasks": 0, "function": "cap_h100_dflt", "job": "capture.seqref.002", "reset": false, "t_start": 1794859604.620805}
+{"event": "job_ok", "job": "process.r_seed.002", "n_new": 250, "n_requests": 250, "t_start": 1794859622.728578, "task_ids": ["ta-01M7JZF0EX56H0C2RG8PQA5PPR"]}
+{"event": "job_ok", "job": "capture.r_seed.003", "n_new": 250, "n_requests": 250, "t_start": 1794859652.797832, "task_ids": ["ta-01M7JYZXYSV07JK4R5W51646DR"]}
+{"attempt": 1, "call_id": "fc-01M7JZHNPTRHW72VG95P73B616", "event": "job_submit", "forbid_tasks": 0, "function": "cpu", "job": "process.r_seed.003", "reset": false, "t_start": 1794859652.872976}
+{"attempt": 1, "call_id": "fc-01M7JZHPT3QZM1H5DNPS8KQJFR", "event": "job_submit", "forbid_tasks": 0, "function": "cap_h100_dflt", "job": "capture.seqref.003", "reset": false, "t_start": 1794859654.00423}
+{"event": "job_ok", "job": "process.r_seed.003", "n_new": 250, "n_requests": 250, "t_start": 1794859672.948346, "task_ids": ["ta-01M7JZF0EX56H0C2RG8PQA5PPR"]}
+{"event": "job_ok", "job": "capture.seqref.000", "n_new": 250, "n_requests": 250, "t_start": 1794859703.43346, "task_ids": ["ta-01M7JZBEC33QTPVJFGM6HEARRR"]}
+{"attempt": 1, "call_id": "fc-01M7JZK75D8H2BMH4P092QKBX4", "event": "job_submit", "forbid_tasks": 0, "function": "cpu", "job": "process.seqref.000", "reset": false, "t_start": 1794859703.514271}
+{"attempt": 1, "call_id": "fc-01M7JZK875V1WJR12X2ZKSQK2X", "event": "job_submit", "forbid_tasks": 0, "function": "cap_h100_dflt", "job": "capture.seqref_real.000", "reset": false, "t_start": 1794859704.592069}
+{"event": "job_ok", "job": "process.seqref.000", "n_new": 250, "n_requests": 250, "t_start": 1794859716.750542, "task_ids": ["ta-01M7JZF0EX56H0C2RG8PQA5PPR"]}
+{"event": "job_ok", "job": "capture.seqref.001", "n_new": 250, "n_requests": 250, "t_start": 1794859786.243901, "task_ids": ["ta-01M7JZF0NHDDW1X84S9TX6WK3R"]}
+{"attempt": 1, "call_id": "fc-01M7JZNR108RAXDVHGB7BSD4TP", "event": "job_submit", "forbid_tasks": 0, "function": "cpu", "job": "process.seqref.001", "reset": false, "t_start": 1794859786.314739}
+{"attempt": 1, "call_id": "fc-01M7JZNS3GH7MNBWQJYMMFHPPV", "event": "job_submit", "forbid_tasks": 0, "function": "cap_h100_dflt", "job": "capture.seqref_real.001", "reset": false, "t_start": 1794859787.425429}
+{"event": "job_ok", "job": "capture.seqref.002", "n_new": 250, "n_requests": 250, "t_start": 1794859793.998356, "task_ids": ["ta-01M7JZG6X1DJD41M1Z4V76281R"]}
+{"attempt": 1, "call_id": "fc-01M7JZNZKDBPZRFQDW60W4E5JP", "event": "job_submit", "forbid_tasks": 0, "function": "cpu", "job": "process.seqref.002", "reset": false, "t_start": 1794859794.076105}
+{"attempt": 1, "call_id": "fc-01M7JZP0T22YXK51RE3GW96T11", "event": "job_submit", "forbid_tasks": 0, "function": "cap_h100_dflt", "job": "capture.seqref_real.002", "reset": false, "t_start": 1794859795.305824}
+{"event": "job_ok", "job": "process.seqref.001", "n_new": 250, "n_requests": 250, "t_start": 1794859807.6438, "task_ids": ["ta-01M7JZF0EX56H0C2RG8PQA5PPR"]}
+{"event": "job_ok", "job": "process.seqref.002", "n_new": 250, "n_requests": 250, "t_start": 1794859814.250467, "task_ids": ["ta-01M7JZNZSG4FKMKQHHNK3R4AKR"]}
+{"event": "job_ok", "job": "capture.seqref.003", "n_new": 250, "n_requests": 250, "t_start": 1794859882.750215, "task_ids": ["ta-01M7JZK8J3AWHZKDE0DZS5FAAR"]}
+{"attempt": 1, "call_id": "fc-01M7JZRP8WSSB486GHMT9WQZ44", "event": "job_submit", "forbid_tasks": 0, "function": "cpu", "job": "process.seqref.003", "reset": false, "t_start": 1794859882.825287}
+{"attempt": 1, "call_id": "fc-01M7JZRQ4XR6Z5XGZTRN2T5TFP", "event": "job_submit", "forbid_tasks": 0, "function": "cap_h100_dflt", "job": "capture.seqref_real.003", "reset": false, "t_start": 1794859883.723926}
+{"event": "job_ok", "job": "process.seqref.003", "n_new": 250, "n_requests": 250, "t_start": 1794859902.547947, "task_ids": ["ta-01M7JZNZSG4FKMKQHHNK3R4AKR"]}
+{"event": "job_ok", "job": "replay.f_hardware.000", "n_new": 500, "n_requests": 500, "t_start": 1794860069.810804, "task_ids": ["ta-01M7JZHV0KR35GPMEBGVR782WR"]}
+{"attempt": 1, "call_id": "fc-01M7JZYCYCZSMG5FWSBPKBRZZZ", "event": "job_submit", "forbid_tasks": 0, "function": "cap_h100_dflt", "job": "capture.seqref_real_nopc.000", "reset": false, "t_start": 1794860069.878561}
+{"event": "job_ok", "job": "capture.seqref_real.000", "n_new": 250, "n_requests": 250, "t_start": 1794860089.05866, "task_ids": ["ta-01M7JZNX1JPMFYT0MV9SXTEJCR"]}
+{"attempt": 1, "call_id": "fc-01M7JZYZR0SDMH8RGX65TJAPJ7", "event": "job_submit", "forbid_tasks": 0, "function": "cpu", "job": "process.seqref_real.000", "reset": false, "t_start": 1794860089.124163}
+{"attempt": 1, "call_id": "fc-01M7JZZ11E25YTFR2JEKZ1VDP7", "event": "job_submit", "forbid_tasks": 0, "function": "cap_h100_dflt", "job": "capture.seqref_real_nopc.001", "reset": false, "t_start": 1794860090.456051}
+{"event": "job_ok", "job": "process.seqref_real.000", "n_new": 250, "n_requests": 250, "t_start": 1794860102.502228, "task_ids": ["ta-01M7JZZ048S7HG1HGBA58SX2JR"]}
+{"event": "job_ok", "job": "capture.seqref_real.001", "n_new": 250, "n_requests": 250, "t_start": 1794860150.451078, "task_ids": ["ta-01M7JZP0G4D46K754JHXMD6HCR"]}
+{"attempt": 1, "call_id": "fc-01M7K00VPDR5P4095Q6XB3BN4T", "event": "job_submit", "forbid_tasks": 0, "function": "cpu", "job": "process.seqref_real.001", "reset": false, "t_start": 1794860150.519428}
+{"attempt": 1, "call_id": "fc-01M7K00WPKQ6PAQRGC016KNNXJ", "event": "job_submit", "forbid_tasks": 0, "function": "cap_h100_dflt", "job": "capture.seqref_real_nopc.002", "reset": false, "t_start": 1794860151.549035}
+{"event": "job_ok", "job": "process.seqref_real.001", "n_new": 250, "n_requests": 250, "t_start": 1794860158.775256, "task_ids": ["ta-01M7JZZ048S7HG1HGBA58SX2JR"]}
+{"event": "job_ok", "job": "capture.seqref_real.002", "n_new": 250, "n_requests": 250, "t_start": 1794860203.96294, "task_ids": ["ta-01M7JZRPFRC5EG968ZBT7Y9BTR"]}
+{"attempt": 1, "call_id": "fc-01M7K02FYT9PDRD69WEGA4J07F", "event": "job_submit", "forbid_tasks": 0, "function": "cpu", "job": "process.seqref_real.002", "reset": false, "t_start": 1794860204.040649}
+{"attempt": 1, "call_id": "fc-01M7K02GZ9E6PXTK9QNS0KNZH3", "event": "job_submit", "forbid_tasks": 0, "function": "cap_h100_dflt", "job": "capture.seqref_real_nopc.003", "reset": false, "t_start": 1794860205.077867}
+{"event": "job_ok", "job": "process.seqref_real.002", "n_new": 250, "n_requests": 250, "t_start": 1794860218.08849, "task_ids": ["ta-01M7JZZ048S7HG1HGBA58SX2JR"]}
+{"event": "job_ok", "job": "replay.f_hardware.001", "n_new": 500, "n_requests": 500, "t_start": 1794860242.234004, "task_ids": ["ta-01M7JZHV0KR35GPMEBGVR782WR"]}
+{"attempt": 1, "call_id": "fc-01M7K03NAP68HYW98MQGFP7E15", "event": "job_submit", "forbid_tasks": 4, "function": "rep_h100_dflt", "job": "replay.seqref.000", "reset": false, "t_start": 1794860242.305}
+{"event": "job_ok", "job": "capture.seqref_real.003", "n_new": 250, "n_requests": 250, "t_start": 1794860413.571875, "task_ids": ["ta-01M7JZZ23EH2K80WPW2QQWCKKR"]}
+{"attempt": 1, "call_id": "fc-01M7K08WN0BA88C308WRGRX9CA", "event": "job_submit", "forbid_tasks": 0, "function": "cpu", "job": "process.seqref_real.003", "reset": false, "t_start": 1794860413.638011}
+{"attempt": 1, "call_id": "fc-01M7K08XY2DQYHMEYQNSCP2E9S", "event": "job_submit", "forbid_tasks": 4, "function": "rep_h100_dflt", "job": "replay.seqref.001", "reset": false, "t_start": 1794860414.958002}
+{"event": "job_ok", "job": "process.seqref_real.003", "n_new": 250, "n_requests": 250, "t_start": 1794860432.627636, "task_ids": ["ta-01M7K08YGK0ZJ65T1H1DV3S1RR"]}
+{"event": "job_ok", "job": "replay.seqref.000", "n_new": 250, "n_requests": 250, "t_start": 1794860479.939856, "task_ids": ["ta-01M7K03NN18V33TPMD84K4PMXR"]}
+{"attempt": 1, "call_id": "fc-01M7K0AXF1NK4TTH4610TEVH6A", "event": "job_submit", "forbid_tasks": 4, "function": "rep_h100_dflt", "job": "replay.seqref.002", "reset": false, "t_start": 1794860480.012715}
+{"event": "job_ok", "job": "capture.seqref_real_nopc.000", "n_new": 250, "n_requests": 250, "t_start": 1794860497.770332, "task_ids": ["ta-01M7K00YZ0DKRGB3TFS4H29YBR"]}
+{"attempt": 1, "call_id": "fc-01M7K0BEW5QKDBXG41F4713CBS", "event": "job_submit", "forbid_tasks": 0, "function": "cpu", "job": "process.seqref_real_nopc.000", "reset": false, "t_start": 1794860497.833121}
+{"attempt": 1, "call_id": "fc-01M7K0BFSMH58PJ2AVCYS8GDCA", "event": "job_submit", "forbid_tasks": 4, "function": "rep_h100_dflt", "job": "replay.seqref.003", "reset": false, "t_start": 1794860498.78303}
+{"event": "job_ok", "job": "process.seqref_real_nopc.000", "n_new": 250, "n_requests": 250, "t_start": 1794860511.363117, "task_ids": ["ta-01M7K08YGK0ZJ65T1H1DV3S1RR"]}
+{"event": "job_ok", "job": "capture.seqref_real_nopc.001", "n_new": 250, "n_requests": 250, "t_start": 1794860545.688804, "task_ids": ["ta-01M7K02GS3XFQ2DVSCCW17AEZR"]}
+{"attempt": 1, "call_id": "fc-01M7K0CXNNYXZJ2AF4HJ9Q0M2G", "event": "job_submit", "forbid_tasks": 0, "function": "cpu", "job": "process.seqref_real_nopc.001", "reset": false, "t_start": 1794860545.756018}
+{"attempt": 1, "call_id": "fc-01M7K0CYPYG1VQDPERZTYF4D3V", "event": "job_submit", "forbid_tasks": 2, "function": "rep_h100_dflt", "job": "replay.r_conc.000", "reset": false, "t_start": 1794860546.826308}
+{"event": "job_ok", "job": "process.seqref_real_nopc.001", "n_new": 250, "n_requests": 250, "t_start": 1794860553.312463, "task_ids": ["ta-01M7K08YGK0ZJ65T1H1DV3S1RR"]}
+{"event": "job_ok", "job": "replay.seqref.001", "n_new": 250, "n_requests": 250, "t_start": 1794860725.820041, "task_ids": ["ta-01M7K08Y5FSZSHVH0S2DS25ZTR"]}
+{"attempt": 1, "call_id": "fc-01M7K0JDJT1VBKY6RX9VQGSR63", "event": "job_submit", "forbid_tasks": 2, "function": "rep_h100_dflt", "job": "replay.r_conc.001", "reset": false, "t_start": 1794860725.889126}
+{"event": "job_ok", "job": "capture.seqref_real_nopc.002", "n_new": 250, "n_requests": 250, "t_start": 1794860732.909816, "task_ids": ["ta-01M7K08WWKGJWV8J19T74P5JKR"]}
+{"attempt": 1, "call_id": "fc-01M7K0JMG87Q8K0VYH0QJH5S5N", "event": "job_submit", "forbid_tasks": 0, "function": "cpu", "job": "process.seqref_real_nopc.002", "reset": false, "t_start": 1794860732.973452}
+{"attempt": 1, "call_id": "fc-01M7K0JNY1PN7Y6RGREDSZ42Z8", "event": "job_submit", "forbid_tasks": 4, "function": "rep_h100_dflt", "job": "replay.r_conc_real.000", "reset": false, "t_start": 1794860734.440748}
+{"event": "job_ok", "job": "replay.f_hardware_real.000", "n_new": 250, "n_requests": 250, "t_start": 1794860746.88328, "task_ids": ["ta-01M7JZHV0KR35GPMEBGVR782WR"]}
+{"attempt": 1, "call_id": "fc-01M7K0K252AB6FH2QHR0F4JSXK", "event": "job_submit", "forbid_tasks": 4, "function": "rep_h100_dflt", "job": "replay.r_conc_real.001", "reset": false, "t_start": 1794860746.955735}
+{"event": "job_ok", "job": "process.seqref_real_nopc.002", "n_new": 250, "n_requests": 250, "t_start": 1794860750.157118, "task_ids": ["ta-01M7K0JNEXE70GC5RGKVN9N0XR"]}
+{"event": "job_ok", "job": "replay.seqref.002", "n_new": 250, "n_requests": 250, "t_start": 1794860800.616361, "task_ids": ["ta-01M7K0AZ1TA758ZMMFF3R4VB8R"]}
+{"attempt": 1, "call_id": "fc-01M7K0MPM8BDCQB5BG2RZF250P", "event": "job_submit", "forbid_tasks": 4, "function": "rep_h100_dflt", "job": "replay.r_conc_real.002", "reset": false, "t_start": 1794860800.689175}
+{"event": "job_ok", "job": "replay.seqref.003", "n_new": 250, "n_requests": 250, "t_start": 1794860852.556853, "task_ids": ["ta-01M7K0BG0B2AFW6Z0M7ZV4QP1R"]}
+{"attempt": 1, "call_id": "fc-01M7K0P9BADT288ZEWCPGF1MXF", "event": "job_submit", "forbid_tasks": 4, "function": "rep_h100_dflt", "job": "replay.r_conc_real.003", "reset": false, "t_start": 1794860852.627234}
+{"event": "stage_end", "stage": "capture", "t_start": 1794860859.198742}
+{"event": "job_ok", "job": "capture.seqref_real_nopc.003", "n_new": 250, "n_requests": 250, "t_start": 1794860859.199847, "task_ids": ["ta-01M7K0BHFQ4NQ9120TEGQ0CXQR"]}
+{"attempt": 1, "call_id": "fc-01M7K0PFTRB31MYFARZFPAYFTP", "event": "job_submit", "forbid_tasks": 0, "function": "cpu", "job": "process.seqref_real_nopc.003", "reset": false, "t_start": 1794860859.269025}
+{"attempt": 1, "call_id": "fc-01M7K0PGX9PJ196KRDSDS8HDNQ", "event": "job_submit", "forbid_tasks": 4, "function": "rep_h100_dflt", "job": "replay.seqref_real.000", "reset": false, "t_start": 1794860860.377644}
+{"event": "stage_end", "stage": "cpu", "t_start": 1794860878.220734}
+{"event": "job_ok", "job": "process.seqref_real_nopc.003", "n_new": 250, "n_requests": 250, "t_start": 1794860878.221894, "task_ids": ["ta-01M7K0PGP80TV2BC5JT7699YQR"]}
+{"event": "job_ok", "job": "replay.f_hardware_real.001", "n_new": 250, "n_requests": 250, "t_start": 1794861057.300729, "task_ids": ["ta-01M7JZHV0KR35GPMEBGVR782WR"]}
+{"attempt": 1, "call_id": "fc-01M7K0WH9JQ6FZGBF9AM6CE198", "event": "job_submit", "forbid_tasks": 4, "function": "rep_h100_dflt", "job": "replay.seqref_real.001", "reset": false, "t_start": 1794861057.376586}
+{"event": "job_ok", "job": "replay.f_hardware_real.002", "n_new": 250, "n_requests": 250, "t_start": 1794861367.306648, "task_ids": ["ta-01M7JZHV0KR35GPMEBGVR782WR"]}
+{"attempt": 1, "call_id": "fc-01M7K160166Z175G4HM6593PVM", "event": "job_submit", "forbid_tasks": 4, "function": "rep_h100_dflt", "job": "replay.seqref_real.002", "reset": false, "t_start": 1794861367.373326}
+{"event": "job_ok", "job": "replay.r_conc.000", "n_new": 500, "n_requests": 500, "t_start": 1794861413.817068, "task_ids": ["ta-01M7K0JDAP79CRG6MK97845Z8R"]}
+{"attempt": 1, "call_id": "fc-01M7K17DEQC8KPJXSG8YCKDMDV", "event": "job_submit", "forbid_tasks": 4, "function": "rep_h100_dflt", "job": "replay.seqref_real.003", "reset": false, "t_start": 1794861413.891349}
+{"event": "job_ok", "job": "replay.r_conc_real.000", "n_new": 250, "n_requests": 250, "t_start": 1794861643.166963, "task_ids": ["ta-01M7K0PB3F35Q36TB9P614REFR"]}
+{"attempt": 1, "call_id": "fc-01M7K1EDDZ35WGKDN48G3Y9AAM", "event": "job_submit", "forbid_tasks": 4, "function": "rep_h100_dflt", "job": "replay.seqref_real_nopc.000", "reset": false, "t_start": 1794861643.246381}
+{"event": "job_ok", "job": "replay.f_hardware_real.003", "n_new": 250, "n_requests": 250, "t_start": 1794861677.904049, "task_ids": ["ta-01M7JZHV0KR35GPMEBGVR782WR"]}
+{"attempt": 1, "call_id": "fc-01M7K1FFBAGDHAV90YCP2GDA0Y", "event": "job_submit", "forbid_tasks": 4, "function": "rep_h100_dflt", "job": "replay.seqref_real_nopc.001", "reset": false, "t_start": 1794861677.975844}
+{"event": "job_ok", "job": "replay.r_conc.001", "n_new": 500, "n_requests": 500, "t_start": 1794861729.886444, "task_ids": ["ta-01M7K0MNS64BQVKD7P5Q07VXYR"]}
+{"attempt": 1, "call_id": "fc-01M7K1H23V2T5H757MPV3R638J", "event": "job_submit", "forbid_tasks": 4, "function": "rep_h100_dflt", "job": "replay.seqref_real_nopc.002", "reset": false, "t_start": 1794861729.957738}
+{"event": "job_ok", "job": "replay.r_conc_real.001", "n_new": 250, "n_requests": 250, "t_start": 1794861818.201053, "task_ids": ["ta-01M7K17CFYAJTZKHJ9WMV19CVR"]}
+{"attempt": 1, "call_id": "fc-01M7K1KRBQY1EF0768SV8SDD39", "event": "job_submit", "forbid_tasks": 4, "function": "rep_h100_dflt", "job": "replay.seqref_real_nopc.003", "reset": false, "t_start": 1794861818.277281}
+{"event": "job_ok", "job": "replay.r_conc_real.002", "n_new": 250, "n_requests": 250, "t_start": 1794862047.431527, "task_ids": ["ta-01M7K1EB0FESVCWQWN65Z8T26R"]}
+{"attempt": 1, "call_id": "fc-01M7K1TR70073EDQSN0VH52193", "event": "job_submit", "forbid_tasks": 3, "function": "rep_h100", "job": "replay.r_seed.000", "reset": false, "t_start": 1794862047.491569}
+{"event": "job_ok", "job": "replay.r_conc_real.003", "n_new": 250, "n_requests": 250, "t_start": 1794862099.050663, "task_ids": ["ta-01M7K1H25BNVQEHSW2M18GT2XR"]}
+{"attempt": 1, "call_id": "fc-01M7K1WAM6Q1W6AJS8D336YKK8", "event": "job_submit", "forbid_tasks": 3, "function": "rep_h100", "job": "replay.r_seed.001", "reset": false, "t_start": 1794862099.124355}
+{"event": "job_ok", "job": "replay.seqref_real.000", "n_new": 250, "n_requests": 250, "t_start": 1794862215.550758, "task_ids": ["ta-01M7K1KT93KDH9DH2Z3T5KAKKR"]}
+{"attempt": 1, "call_id": "fc-01M7K1ZWCTCC7MGB4F462DFVG1", "event": "job_submit", "forbid_tasks": 3, "function": "rep_h100", "job": "replay.r_seed.002", "reset": false, "t_start": 1794862215.624272}
+{"event": "job_ok", "job": "replay.seqref_real.001", "n_new": 250, "n_requests": 250, "t_start": 1794862400.377969, "task_ids": ["ta-01M7K1TNX9VG620VN7M60F3W1R"]}
+{"attempt": 1, "call_id": "fc-01M7K25GWN5DM718SYH52ZCJS6", "event": "job_submit", "forbid_tasks": 3, "function": "rep_h100", "job": "replay.r_seed.003", "reset": false, "t_start": 1794862400.448619}
+{"event": "job_ok", "job": "replay.seqref_real.002", "n_new": 250, "n_requests": 250, "t_start": 1794862506.58042, "task_ids": ["ta-01M7K1W8R8XMCBMQ485WWRWJMR"]}
+{"attempt": 1, "call_id": "fc-01M7K28RKK8FM2M0X5SQMNYJYF", "event": "job_submit", "forbid_tasks": 3, "function": "rep_h100", "job": "replay.p4.000", "reset": false, "t_start": 1794862506.672381}
+{"event": "job_ok", "job": "replay.r_seed.001", "n_new": 250, "n_requests": 250, "t_start": 1794862513.235035, "task_ids": ["ta-01M7K1WE52D23EMEM41GEDMSER"]}
+{"attempt": 1, "call_id": "fc-01M7K28Z3J1CFPMDBX0C3Y8H42", "event": "job_submit", "forbid_tasks": 3, "function": "rep_h100", "job": "replay.p4.001", "reset": false, "t_start": 1794862513.317512}
+{"event": "job_ok", "job": "replay.r_seed.000", "n_new": 250, "n_requests": 250, "t_start": 1794862532.26848, "task_ids": ["ta-01M7K1TRFGBB3KVKZEG4A7M27R"]}
+{"attempt": 1, "call_id": "fc-01M7K29HPDHRD4HQPXCA7X6BE9", "event": "job_submit", "forbid_tasks": 3, "function": "rep_h100", "job": "p3.tenant", "reset": false, "t_start": 1794862532.344141}
+{"event": "job_ok", "job": "replay.p4.000", "n_new": 500, "n_requests": 500, "t_start": 1794862539.491108, "task_ids": ["ta-01M7K1WE52D23EMEM41GEDMSER"]}
+{"attempt": 1, "call_id": "fc-01M7K29RR385XHQB2WRWNJC1EW", "event": "job_submit", "forbid_tasks": 3, "function": "rep_h100", "job": "p3.user", "reset": false, "t_start": 1794862539.572878}
+{"event": "job_ok", "job": "replay.p4.001", "n_new": 500, "n_requests": 500, "t_start": 1794862591.97391, "task_ids": ["ta-01M7K1TRFGBB3KVKZEG4A7M27R"]}
+{"event": "job_ok", "job": "replay.r_seed.002", "n_new": 250, "n_requests": 250, "t_start": 1794862632.668624, "task_ids": ["ta-01M7K1ZWRK61NK8D8KGTXMNJQR"]}
+{"event": "job_ok", "job": "replay.seqref_real.003", "n_new": 250, "n_requests": 250, "t_start": 1794862660.039084, "task_ids": ["ta-01M7K1ZSVQ49DDZBFS56TCAD3R"]}
+{"event": "job_ok", "job": "replay.seqref_real_nopc.000", "n_new": 250, "n_requests": 250, "t_start": 1794862780.58839, "task_ids": ["ta-01M7K25GK70HXERQPS2CJY3ZNR"]}
+{"event": "job_ok", "job": "replay.r_seed.003", "n_new": 250, "n_requests": 250, "t_start": 1794862915.197852, "task_ids": ["ta-01M7K27A3AK6XESR368EESJQMR"]}
+{"event": "job_ok", "job": "replay.seqref_real_nopc.001", "n_new": 250, "n_requests": 250, "t_start": 1794862939.113786, "task_ids": ["ta-01M7K28R8D8VDQD1EQ3V3NVPJR"]}
+{"event": "job_ok", "job": "replay.seqref_real_nopc.002", "n_new": 250, "n_requests": 250, "t_start": 1794863005.713527, "task_ids": ["ta-01M7K2DERJ1BT81CS2KMD7C5RR"]}
+{"event": "stage_end", "stage": "replay", "t_start": 1794863174.186202}
+{"event": "job_ok", "job": "replay.seqref_real_nopc.003", "n_new": 250, "n_requests": 250, "t_start": 1794863174.187346, "task_ids": ["ta-01M7K2H4RGMW6E51G01ZEJ8VVR"]}
+{"event": "job_ok", "job": "p3.tenant", "n_new": 4490, "n_requests": null, "t_start": 1794864102.063563, "task_ids": ["ta-01M7K1WE52D23EMEM41GEDMSER"]}
+{"event": "stage_end", "stage": "post", "t_start": 1794865096.435976}
+{"event": "job_ok", "job": "p3.user", "n_new": 4893, "n_requests": null, "t_start": 1794865096.436982, "task_ids": ["ta-01M7K1TRFGBB3KVKZEG4A7M27R"]}
+{"event": "stage_start", "stage": "score", "t_start": 1794865096.437664}
+{"attempt": 1, "call_id": "fc-01M7K4QSRM1CMACPB2GJDZVJ30", "event": "job_submit", "forbid_tasks": 0, "function": "aux_l4", "job": "score", "reset": false, "t_start": 1794865096.514637}
+{"event": "stage_end", "stage": "score", "t_start": 1794869317.980232}
+{"event": "job_ok", "job": "score", "n_new": null, "n_requests": null, "t_start": 1794869317.981334, "task_ids": ["ta-01M7K769RPAA67BCJGFQERF5JR"]}
+{"blocked": 0, "done": 138, "event": "run_end", "failed": [], "requests_committed_after": 54383, "requests_committed_before": 0, "status": "complete", "t_start": 1794869322.476723, "total": 138}

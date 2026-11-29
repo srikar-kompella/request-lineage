@@ -1,0 +1,23 @@
+{
+ "arm": null,
+ "attempt": 1,
+ "container_engines": null,
+ "engine_config": null,
+ "engine_mode": "vllm",
+ "function_gpu": "L4",
+ "job": "score",
+ "kind": "score",
+ "python": "3.11.12",
+ "reset": false,
+ "result": {
+  "notes": [],
+  "scored": 28,
+  "status": "ok",
+  "task_id": "ta-01M7K769RPAA67BCJGFQERF5JR"
+ },
+ "shards": [],
+ "status": "ok",
+ "t_end": 1794869315.339285,
+ "t_start": 1794867672.091303,
+ "task_id": "ta-01M7K769RPAA67BCJGFQERF5JR"
+}

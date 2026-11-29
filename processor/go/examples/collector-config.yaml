@@ -1,0 +1,29 @@
+# Example Collector configuration: read OTLP JSON span files, project every request
+# to tier t0u (the user's turn by reference, everything else as identifiers and
+# versions), and write the metadata-tier spans as OTLP JSON lines.
+#
+#   ./_build/otelcol-lineage/otelcol-lineage --config examples/collector-config.yaml
+receivers:
+  otlpjsonfile:
+    include: [./data/raw/*.spans.jsonl]
+    start_at: beginning
+    # Keep spans exactly as captured (the receiver adds log.file.name by default).
+    include_file_name: false
+
+processors:
+  lineage:
+    tier: t0u
+    content_dir: ./data/content
+    tenant_key_dir: ./data/keys
+
+exporters:
+  file:
+    path: ./data/records.otlp.jsonl
+    format: json
+
+service:
+  pipelines:
+    traces:
+      receivers: [otlpjsonfile]
+      processors: [lineage]
+      exporters: [file]

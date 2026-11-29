@@ -1,0 +1,22 @@
+{
+ "arm": null,
+ "attempt": 1,
+ "container_engines": null,
+ "engine_config": null,
+ "engine_mode": "vllm",
+ "function_gpu": null,
+ "job": "inject_stores",
+ "kind": "inject_stores",
+ "python": "3.11.12",
+ "reset": false,
+ "result": {
+  "live_rows_changed": 60,
+  "status": "ok",
+  "task_id": "ta-01M7JXSK97SJ6K8QRV3VEVPA0R"
+ },
+ "shards": [],
+ "status": "ok",
+ "t_end": 1794857827.55798,
+ "t_start": 1794857818.266965,
+ "task_id": "ta-01M7JXSK97SJ6K8QRV3VEVPA0R"
+}

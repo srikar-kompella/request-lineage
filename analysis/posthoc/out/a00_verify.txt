@@ -1,0 +1,32 @@
+PASS main t0u all PR,OR,n got (3735, 3735, 4000) report (3735, 3735, 4000)
+PASS main t0u tool_live got (135, 135, 400) report (135, 135, 400)
+PASS main t0u+t tool_live got (400, 400) report (400, 400)
+PASS main t1 all OR got (4000, 4000) report (4000, 4000)
+PASS main_real t0u got (933, 933, 1000) report (933, 933, 1000)
+PASS f_hardware t0u (PR 0.927, OR 0.454) got (927, 454, 1000) report (927, 454, 1000)
+PASS f_hardware_real t0u (0.933, 0.495) got (933, 495, 1000) report (933, 495, 1000)
+PASS f_model t0u (0.909, 0.022) got (909, 22, 1000) report (909, 22, 1000)
+PASS f_template t0u (0, 0.183) got (0, 183, 1000) report (0, 183, 1000)
+PASS f_corpus t0u (0.839, 0.871) got (839, 871, 1000) report (839, 871, 1000)
+PASS f_all t0u (0, 0.030) got (0, 30, 1000) report (0, 30, 1000)
+PASS r_conc t1 OR 0.554 got (554, 1000) report (554, 1000)
+PASS r_conc t0u OR 0.483 got (483, 1000) report (483, 1000)
+PASS r_conc_real t1 OR 0.569 got (569, 1000) report (569, 1000)
+PASS seqref t1 OR 1.000 got (1000, 1000) report (1000, 1000)
+PASS seqref_real t1 OR 0.781 got (781, 1000) report (781, 1000)
+PASS seqref_real_nopc t1 OR 0.785 got (785, 1000) report (785, 1000)
+PASS r_seed t1 OR 1.000 got (1000, 1000) report (1000, 1000)
+PASS T0 JSON mean (1678.2), n got (1678.2, 4000) report (1678.2, 4000)
+PASS T0 JSON median (1524.5) got 1524.5 report 1524.5
+     T0 p99 nearest-rank 2532 (report 2532)
+PASS stored mean t0u+t got 2075.5 report 2075.5
+PASS stored mean t2 got 4252.9 report 4252.9
+PASS stored mean t1 got 5455.8 report 5455.8
+PASS stored mean t0u got 2022.0 report 2022.0
+PASS T0 OTLP mean (1797.0) got 1797.0 report 1797.0
+PASS OR-sem 0.90 main t0u all (0.979 = 3916) got 3916 report 3916
+PASS capped main all (0.232 = 929) got 929 report 929
+PASS order control M-det (0.696) got 696 report 696
+PASS order control M-real (0.581) got 581 report 581
+
+29 of 29 checks passed

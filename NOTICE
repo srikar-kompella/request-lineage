@@ -1,0 +1,14 @@
+Request Lineage: experiment harness, lineage processors and analysis code
+Copyright 2026 Srikar Kompella
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-party material in this repository:
+
+- processor/genai_registry_e6658f14.yaml is a copy of the attribute registry of the
+  OpenTelemetry GenAI semantic conventions (repository
+  open-telemetry/semantic-conventions-genai, commit e6658f14). It is the work of the
+  OpenTelemetry Authors and is redistributed under that project's license.
+  [confirm upstream license of the registry file]
+
+- The data under results/ is licensed separately. See LICENSE-DATA.md.

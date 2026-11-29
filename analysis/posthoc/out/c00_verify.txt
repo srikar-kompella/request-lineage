@@ -1,0 +1,22 @@
+== figures of ANALYSIS_REPORT.txt, EXTRA_ANALYSES_A.md, EXTRA_ANALYSES_B.md and the draft paper ==
+  [ok] 1. main T0u OR-exact (report 0.934, 3735/4000): got (3735, 4000), known (3735, 4000)
+  [ok] 2. seqref_real T1 OR-exact (report 0.781): got 781, known 781
+  [ok] 3. seqref_real_nopc T1 OR-exact (report 0.785): got 785, known 785
+  [ok] 4. r_conc T1 (554) and r_conc_real T1 (569): got (554, 569), known (554, 569)
+  [ok] 5. f_hardware T0u OR-exact 454, PR 927; prompt-rebuilt subset 453/927: got (454, 927, 453), known (454, 927, 453)
+  [ok] 6. f_hardware_real T0u 495/1000; prompt-rebuilt subset 495/933: got (495, 495, 933), known (495, 495, 933)
+  [ok] 7. f_model T0u OR-exact 22, PR 909: got (22, 909), known (22, 909)
+  [ok] 8. order control 696/1000 (1.5B) and 581/1000 (7B): got (696, 581), known (696, 581)
+  [ok] 9. per-shard default-mode 7B pair counts (A1a): got [250, 250, 139, 142, 250, 142, 250, 143], known [250, 250, 139, 142, 250, 142, 250, 143]
+  [ok] 10. P0 cross-container first-call matches 1500/1500 per model: got (1500, 1500), known (1500, 1500)
+  [ok] 11. Go T0 mean 40.5 us, n 4000 (B7 C4; draft section V-D): got (40.5, 4000), known (40.5, 4000)
+  [ok] 12. Go all nine tiers 978.9 us mean per request (B7: '0.98 ms'): got 978.9, known 978.9
+  [ok] 13. Python reference T0 mean 126.6 us (B7): got 126.6, known 126.6
+  [ok] 14. Go parity main: 36,000 records, 13,016 blobs, 0 mismatched: got (36000, 13016, 0, 0), known (36000, 13016, 0, 0)
+  [ok] 15. batch-invariant H100 containers sharing >= 20 prompts: 38 pairs, 10,324/10,324 (A5, draft section V-A): got (38, 10324, 10324), known (38, 10324, 10324)
+  [ok] 16. requests/s main 18.83 and r_conc 41.79 (A3): got (18.83, 41.79), known (18.83, 41.79)
+  [ok] 17. reproduce.txt: got ALL 37535 CHECKS PASSED, known ALL 37535 CHECKS PASSED
+  [ok] 18. journal: 138 job_submit, 138 job_ok, no failure or retry events (A6): got (138, 138, 0), known (138, 138, 0)
+  [ok] 19. T0 canonical JSON mean 1678.2 bytes, n 4000: got (1678.2, 4000), known (1678.2, 4000)
+
+19 of 19 checks pass

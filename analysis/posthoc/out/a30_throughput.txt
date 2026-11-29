@@ -1,0 +1,38 @@
+
+== 1.5B ==
+  layout | arm | shard jobs | containers | requests | calls | busy s (sum over shard jobs) | requests/s | calls/s | output tok/s | output chars/s | max in flight | call latency s mean / p50 / p95 | request latency s mean / p50 / p95 | ms per output token (call latency / output tokens, median)
+  c  batch-invariant, 16 in flight | main | 8 | 3 | 4000 | 4800 | 212.4 | 18.83 | 22.60 | 2145 | 9773 | 16 | 0.64 / 0.30 / 1.69 | 0.77 / 0.50 / 1.70 | 6.9
+      per shard job: 000@...5VQCDR 500 req in 25.9s; 001@...ABQNRR 500 req in 29.1s; 002@...P6B3CR 500 req in 28.8s; 003@...ABQNRR 500 req in 24.4s; 004@...5VQCDR 500 req in 26.4s; 005@...ABQNRR 500 req in 25.6s; 006@...P6B3CR 500 req in 25.6s; 007@...5VQCDR 500 req in 26.7s
+  d  default, 16 in flight | r_conc | 2 | 2 | 1000 | 1200 | 23.9 | 41.79 | 50.15 | 4792 | 21857 | 16 | 0.28 / 0.14 / 0.74 | 0.34 / 0.23 / 0.75 | 3.1
+      per shard job: 000@...TWZ40R 500 req in 11.8s; 001@...MQF5RR 500 req in 12.1s
+  a  default, 1 in flight | seqref | 4 | 4 | 1000 | 1200 | 283.1 | 3.53 | 4.24 | 405 | 1844 | 1 | 0.22 / 0.11 / 0.59 | 0.27 / 0.18 / 0.59 | 2.5
+      per shard job: 000@...HEARRR 250 req in 80.8s; 001@...X6WK3R 250 req in 66.2s; 002@...76281R 250 req in 69.5s; 003@...S5FAAR 250 req in 66.5s
+  c1 batch-invariant, 1 in flight (temp 0.7) | r_seed | 4 | 3 | 1000 | 1176 | 848.7 | 1.18 | 1.39 | 141 | 659 | 1 | 0.71 / 0.37 / 1.78 | 0.83 / 0.61 / 1.79 | 7.0
+      per shard job: 000@...1646DR 250 req in 226.3s; 001@...0MV7XR 250 req in 205.7s; 002@...F822XR 250 req in 214.7s; 003@...1646DR 250 req in 202.1s
+  matched on request id: 1000 requests are in all three arms (main, r_conc, seqref); first-call prompt identical in 1000
+     main: first-call latency mean 0.75 s, p50 0.47, p95 1.70; output tokens of those calls 109452
+     r_conc: first-call latency mean 0.32 s, p50 0.21, p95 0.75; output tokens of those calls 109836
+     seqref: first-call latency mean 0.26 s, p50 0.17, p95 0.59; output tokens of those calls 110003
+     paired ratio of first-call latency, batch-invariant 16 in flight / default 16 in flight: median 2.25, p10 1.75, p90 2.53
+     throughput ratio default-16 / batch-invariant-16: requests/s 2.22, output tokens/s 2.23
+     throughput ratio default-16 / default-1: output tokens/s 11.82; batch-invariant-16 / default-1: 5.29
+     batch-invariant arm restricted to the matched requests: 1200 calls, output tokens 114071; default-16 arm on the same requests: 114650 output tokens
+
+== 7B ==
+  layout | arm | shard jobs | containers | requests | calls | busy s (sum over shard jobs) | requests/s | calls/s | output tok/s | output chars/s | max in flight | call latency s mean / p50 / p95 | request latency s mean / p50 / p95 | ms per output token (call latency / output tokens, median)
+  c  batch-invariant, 16 in flight | main_real | 4 | 3 | 1000 | 1200 | 155.2 | 6.44 | 7.73 | 795 | 3511 | 16 | 1.92 / 1.17 / 4.74 | 2.30 / 1.54 / 4.75 | 19.0
+      per shard job: 000@...ABQNRR 250 req in 38.4s; 001@...P6B3CR 250 req in 38.8s; 002@...5VQCDR 250 req in 37.7s; 003@...ABQNRR 250 req in 40.2s
+  d  default, 16 in flight | r_conc_real | 4 | 4 | 1000 | 1200 | 58.0 | 17.24 | 20.69 | 2147 | 9477 | 16 | 0.69 / 0.43 / 1.71 | 0.83 / 0.57 / 1.72 | 6.8
+      per shard job: 000@...KF19NR 250 req in 13.9s; 001@...AZPJTR 250 req in 14.0s; 002@...J6308R 250 req in 15.3s; 003@...720Y8R 250 req in 14.8s
+  a  default, 1 in flight | seqref_real | 4 | 4 | 1000 | 1200 | 759.7 | 1.32 | 1.58 | 164 | 723 | 1 | 0.62 / 0.38 / 1.55 | 0.75 / 0.50 / 1.55 | 6.1
+      per shard job: 000@...XTEJCR 250 req in 179.3s; 001@...MD6HCR 250 req in 199.3s; 002@...7Y9BTR 250 req in 191.6s; 003@...QWCKKR 250 req in 189.5s
+  a  default, 1 in flight, prefix cache off | seqref_real_nopc | 4 | 4 | 1000 | 1200 | 777.1 | 1.29 | 1.54 | 159 | 702 | 1 | 0.64 / 0.39 / 1.56 | 0.76 / 0.52 / 1.56 | 6.3
+      per shard job: 000@...H29YBR 250 req in 182.9s; 001@...17AEZR 250 req in 198.4s; 002@...4P5JKR 250 req in 195.8s; 003@...Q0CXQR 250 req in 200.0s
+  matched on request id: 1000 requests are in all three arms (main_real, r_conc_real, seqref_real); first-call prompt identical in 1000
+     main_real: first-call latency mean 2.21 s, p50 1.54, p95 4.75; output tokens of those calls 118984
+     r_conc_real: first-call latency mean 0.80 s, p50 0.57, p95 1.72; output tokens of those calls 120100
+     seqref_real: first-call latency mean 0.72 s, p50 0.50, p95 1.55; output tokens of those calls 119882
+     paired ratio of first-call latency, batch-invariant 16 in flight / default 16 in flight: median 2.81, p10 2.49, p90 2.94
+     throughput ratio default-16 / batch-invariant-16: requests/s 2.68, output tokens/s 2.70
+     throughput ratio default-16 / default-1: output tokens/s 13.12; batch-invariant-16 / default-1: 4.86
+     batch-invariant arm restricted to the matched requests: 1200 calls, output tokens 123412; default-16 arm on the same requests: 124528 output tokens

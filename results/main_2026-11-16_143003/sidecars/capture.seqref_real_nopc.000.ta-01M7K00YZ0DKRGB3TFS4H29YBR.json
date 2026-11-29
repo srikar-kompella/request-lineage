@@ -1,0 +1,110 @@
+{
+ "arm": "seqref_real_nopc",
+ "attempt": 1,
+ "container_engines": [
+  {
+   "job": "capture.seqref_real_nopc.000",
+   "key": [
+    [
+     "qwen2.5-7b"
+    ],
+    false,
+    false,
+    [
+     [
+      "prefix_caching",
+      false
+     ]
+    ]
+   ]
+  }
+ ],
+ "engine_config": {
+  "batch_invariant": false,
+  "engines": [
+   {
+    "argv": [
+     "--revision",
+     "a09a35458c702b33eeacc393d103063234e8bc28",
+     "--served-model-name",
+     "m",
+     "--seed",
+     "0",
+     "--gpu-memory-utilization",
+     "0.9",
+     "--max-model-len",
+     "4096",
+     "--no-enable-prefix-caching"
+    ],
+    "batch_invariant_actual": false,
+    "flags_dropped": [],
+    "gpu_memory_utilization": 0.9,
+    "healthy": true,
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "port": 8000,
+    "prefix_caching_from_log": false,
+    "ran_as_specified": true,
+    "record_name": "engine.ta-01M7K00YZ0DKRGB3TFS4H29YBR.0",
+    "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "served_name": "m",
+    "start_seconds": 116.1
+   }
+  ],
+  "flags": {
+   "prefix_caching": false
+  },
+  "gpu": {
+   "driver": "610.57.04",
+   "memory": "81559 MiB",
+   "name": "NVIDIA H100 80GB HBM3",
+   "raw": "NVIDIA H100 80GB HBM3, 610.57.04, 81559 MiB"
+  },
+  "help_read": true,
+  "lazy": false,
+  "vllm": "0.33.0"
+ },
+ "engine_mode": "vllm",
+ "function_gpu": "H100",
+ "job": "capture.seqref_real_nopc.000",
+ "kind": "capture",
+ "python": "3.11.12",
+ "reset": false,
+ "result": {
+  "engine": {
+   "batch_invariant": false,
+   "batch_invariant_requested": false,
+   "engine": "router",
+   "engine_records": [
+    "engine.ta-01M7K00YZ0DKRGB3TFS4H29YBR.0"
+   ],
+   "flags": {
+    "prefix_caching": false
+   },
+   "prefix_caching_from_log": [
+    false
+   ],
+   "ran_as_specified": true,
+   "routes": {
+    "Qwen/Qwen2.5-7B-Instruct@a09a35458c702b33eeacc393d103063234e8bc28": {
+     "base_url": "http://127.0.0.1:8000",
+     "engine": "http",
+     "served_name": "m"
+    }
+   }
+  },
+  "n_new": 250,
+  "n_requests": 250,
+  "status": "ok",
+  "task_id": "ta-01M7K00YZ0DKRGB3TFS4H29YBR",
+  "task_ids": [
+   "ta-01M7K00YZ0DKRGB3TFS4H29YBR"
+  ]
+ },
+ "shards": [
+  "000"
+ ],
+ "status": "ok",
+ "t_end": 1794860493.105803,
+ "t_start": 1794860158.020227,
+ "task_id": "ta-01M7K00YZ0DKRGB3TFS4H29YBR"
+}

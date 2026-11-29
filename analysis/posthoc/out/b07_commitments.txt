@@ -1,0 +1,190 @@
+C1 and C3. Per arm and tier, all strata pooled: PR, OR-exact (model output before the guardrail), delivered-text match (after the
+guardrail), guardrail-decision match (every call), OR-sem at 0.80 / 0.90 / 0.95, mean edit similarity. PR, OR-exact, delivered and
+decision are recomputed from raw/ and replay/; cosine and edit similarity are the scorer's columns.
+  arm/tier                         n     PR  OR-ex  deliv  decis | sem.80 sem.90 sem.95   edit
+  main/t0u                      4000  0.934  0.934  0.934  1.000 |  0.998  0.979  0.961  0.989
+  main/t0u+t                    4000  1.000  1.000  1.000  1.000 |  1.000  1.000  1.000  1.000
+  main/t1                       4000  1.000  1.000  1.000  1.000 |  1.000  1.000  1.000  1.000
+  main/t2                       4000  1.000  1.000  1.000  1.000 |  1.000  1.000  1.000  1.000
+  main_real/t0u                 1000  0.933  0.933  0.933  0.999 |  1.000  0.985  0.965  0.993
+  main_real/t0u+t               1000  1.000  1.000  1.000  1.000 |  1.000  1.000  1.000  1.000
+  main_real/t1                  1000  1.000  1.000  1.000  1.000 |  1.000  1.000  1.000  1.000
+  f_model/t0u                   1000  0.909  0.022  0.055  0.972 |  0.831  0.438  0.178  0.364
+  f_corpus/t0u                  1000  0.839  0.871  0.871  1.000 |  0.991  0.962  0.926  0.958
+  f_template/t0u                1000  0.000  0.183  0.207  0.924 |  0.894  0.591  0.355  0.516
+  f_all/t0u                     1000  0.000  0.030  0.063  0.972 |  0.815  0.393  0.195  0.364
+  f_hardware/t0u                1000  0.927  0.454  0.468  0.984 |  0.985  0.929  0.802  0.795
+  f_hardware_real/t0u           1000  0.933  0.495  0.503  0.998 |  0.994  0.953  0.882  0.857
+  seqref/t0u                    1000  0.933  0.933  0.933  1.000 |  0.998  0.985  0.964  0.989
+  seqref/t1                     1000  1.000  1.000  1.000  1.000 |  1.000  1.000  1.000  1.000
+  r_conc/t0u                    1000  0.924  0.483  0.490  0.989 |  0.989  0.950  0.849  0.834
+  r_conc/t1                     1000  1.000  0.554  0.561  0.989 |  0.991  0.967  0.890  0.847
+  seqref_real/t0u               1000  0.933  0.714  0.720  0.999 |  0.999  0.974  0.931  0.918
+  seqref_real/t1                1000  1.000  0.781  0.787  1.000 |  0.999  0.989  0.966  0.925
+  seqref_real_nopc/t1           1000  1.000  0.785  0.793  1.000 |  0.997  0.988  0.957  0.934
+  r_conc_real/t0u               1000  0.933  0.502  0.515  0.999 |  0.995  0.963  0.889  0.859
+  r_conc_real/t1                1000  1.000  0.569  0.582  1.000 |  0.995  0.978  0.924  0.867
+  r_seed/t0u                    1000  0.933  0.933  0.933  1.000 |  0.996  0.978  0.958  0.986
+  r_seed/t1                     1000  1.000  1.000  1.000  1.000 |  1.000  1.000  1.000  1.000
+  p4/prov_gkeep                 1000  1.000  1.000  1.000  1.000 |  1.000  1.000  1.000  1.000
+  p4/dep_gdigest                1000  0.909  0.022  0.055  0.972 |  0.831  0.438  0.178  0.364
+  p4/joint_gdigest              1000  0.933  0.933  0.933  1.000 |  0.998  0.985  0.964  0.989
+  p4/joint_gkeep                1000  1.000  1.000  1.000  1.000 |  1.000  1.000  1.000  1.000
+  Check against the scorer's columns (or_delivered, guardrail_match): all equal
+
+  Main arm, T0u, per stratum (M-det, n = 4,000) with the random-pair null:
+  stratum             n  OR-ex  deliv  decis | sem.80  null | sem.90  null | sem.95  null |   edit
+  plain            1600  1.000  1.000  1.000 |  1.000 0.002 |  1.000 0.000 |  1.000 0.000 |  1.000
+  retrieval        1200  1.000  1.000  1.000 |  1.000 0.000 |  1.000 0.000 |  1.000 0.000 |  1.000
+  tool_derivable    400  1.000  1.000  1.000 |  1.000 0.109 |  1.000 0.004 |  1.000 0.001 |  1.000
+  tool_live         400  0.338  0.338  1.000 |  0.975 0.272 |  0.790 0.049 |  0.605 0.040 |  0.889
+  guardrail         400  1.000  1.000  1.000 |  1.000 0.203 |  1.000 0.092 |  1.000 0.025 |  1.000
+
+C2. Drift gaps per stratum: full table in out/b06_drift.txt. OR-exact gap to pins honoured, per stratum (S1000, T0u):
+  arm                                all           plain       retrieval  tool_derivable       tool_live       guardrail
+  f_all/t0u                       -0.903          -0.993          -0.973          -0.810          -0.330          -1.000
+  f_corpus/t0u                    -0.062          +0.000          -0.207          +0.000          +0.000          +0.000
+  f_hardware/t0u                  -0.479          -0.800          -0.280          -0.090          +0.000          -0.660
+  f_hardware_real/t0u             -0.438          -0.758          -0.353          +0.000          +0.000          -0.290
+  f_model/t0u                     -0.911          -0.998          -0.960          -0.910          -0.330          -1.000
+  f_template/t0u                  -0.750          -0.975          -0.637          -0.560          -0.220          -0.910
+  PR gap:
+  f_all/t0u                       -0.933          -1.000          -1.000          -1.000          -0.330          -1.000
+  f_corpus/t0u                    -0.094          +0.000          -0.313          +0.000          +0.000          +0.000
+  f_corpus/t0u@e05                -0.052          +0.000          -0.173          +0.000          +0.000          +0.000
+  f_corpus/t0u@e20                -0.160          +0.000          -0.533          +0.000          +0.000          +0.000
+  f_hardware/t0u                  -0.006          +0.000          +0.000          -0.060          +0.000          +0.000
+  f_hardware_real/t0u             +0.000          +0.000          +0.000          +0.000          +0.000          +0.000
+  f_model/t0u                     -0.024          +0.000          +0.000          -0.240          +0.000          +0.000
+  f_template/t0u                  -0.933          -1.000          -1.000          -1.000          -0.330          -1.000
+
+C4. Go processor time per record (processing_ns in records/<arm>/_<shard>.go_sizes.jsonl: projection, blob encryption and
+writes, record serialisation; excludes reading the input line and computing the OTLP size; offline file run, not on a request path).
+Beside it the Python reference processor (t_end - t_start in _<shard>.timing.jsonl). Microseconds per record.
+  main: tier         n | Go mean  median     p99 | Python mean  median     p99
+        t0        4000 |    40.5    25.9   386.9 |       126.6   111.1   306.1
+        t0u       4000 |   161.7   103.1   802.1 |       332.5   284.0   741.0
+        t0u+v     4000 |    78.0    56.7   491.1 |       223.8   220.1   555.0
+        t0u+p     4000 |   101.5    54.1   615.3 |       224.3   181.0   677.8
+        t0u+t     4000 |    85.3    47.9   547.7 |       198.7   153.4   720.0
+        t0u+vp    4000 |    78.4    56.6   537.0 |       222.5   206.9   556.0
+        t0u+vpt   4000 |    80.9    58.5   510.6 |       227.6   206.0   614.2
+        t1        4000 |   309.6   234.6  1324.2 |       626.4   531.0  2080.0
+        t2        4000 |    43.1    28.4   339.9 |        91.8    78.0   242.0
+        all nine tiers of one request, Go: mean 978.9 microseconds per request (36000 records)
+  main_real: tier         n | Go mean  median     p99 | Python mean  median     p99
+             t0        1000 |    36.1    23.7   275.2 |       100.2    96.1   180.0
+             t0u       1000 |   122.5    92.6   616.4 |       249.4   233.9   534.1
+             t0u+v     1000 |    71.3    45.8   543.0 |       160.2   145.9   312.1
+             t0u+p     1000 |    85.9    47.6   552.9 |       158.9   167.1   290.9
+             t0u+t     1000 |    70.2    33.1   518.0 |       141.0   113.0   364.1
+             t0u+vp    1000 |    64.4    47.9   415.4 |       156.7   160.0   297.1
+             t0u+vpt   1000 |    68.6    47.3   484.8 |       158.3   158.1   316.9
+             t1        1000 |   216.6   167.6   982.2 |       424.9   391.0  1288.2
+             t2        1000 |    38.8    24.4   304.8 |        70.3    65.9   141.1
+             all nine tiers of one request, Go: mean 774.4 microseconds per request (9000 records)
+  go_parity_main.json: {"arm": "main", "blob_mismatches": 0, "blobs_compared": 13016, "first_mismatch": null, "mismatches": 0, "notes": [], "records_compared": 36000, "shards": 8}
+  Caveat: first records of each shard include file-system warm-up; the mean is pulled up by them (compare median).
+
+C5. P3, records and bytes removed per tier. The erased copies, stores and ledgers are not in this copy of the run, so this table
+is the analysis output scores/analysis/p3_tiers.csv as written by the run, not recomputed. Cross-check below for what can be checked.
+  condition tier      records  redacted  removed  record bytes removed  content refs  content bytes removed  kept (shared)  content readable after
+  user      t0            436       436        0                 11772             0                      0              0                       0
+  user      t0u           436       436        0                109000           436                  49556           1161                       0
+  user      t0u+v         436       436        0                221038           962                  49556           1308                       0
+  user      t0u+p         436       436        0                136930           569                 271259           1161                       0
+  user      t0u+t         436       436        0                128170           526                  52649           2001                       0
+  user      t0u+vp        436       436        0                248968          1095                 271259           1308                       0
+  user      t0u+vpt       436       436        0                268138          1185                 274352           2148                       0
+  user      t1            436       436        0                514886          2327                 937595          22697                       0
+  user      t2            436       436        0               1145597             0                      0              0                       0
+  tenant    t0           2000         0        0                     0             0                      0              0                       0
+  tenant    t0u          2000         0        0                     0          2000                 218075              0                       0
+  tenant    t0u+v        2000         0        0                     0          4400                 218222              0                       0
+  tenant    t0u+p        2000         0        0                     0          2600                1251778              0                       0
+  tenant    t0u+t        2000         0        0                     0          2400                 233128              0                       0
+  tenant    t0u+vp       2000         0        0                     0          5000                1251925              0                       0
+  tenant    t0u+vpt      2000         0        0                     0          5400                1266978              0                       0
+  tenant    t1           2000         0        0                     0         10600                4333597              0                       0
+  tenant    t2           2000         0        0                     0             0                      0              0                 5184710
+  user: requests 436, metadata records removed 0, unique blob bytes deleted 1362175, blobs of other arms removed 442 (424580 bytes), ledgers verifying 8/8
+  tenant: requests 2000, metadata records removed 0, unique blob bytes deleted 0, blobs of other arms removed 0 (0 bytes), ledgers verifying 8/8
+  Cross-check from this copy: the user with most requests is uA0001 with 436 requests (report: 436); tenant B has 2000 requests (report: 2000).
+  Content columns recomputed for the user condition (blob = plaintext + 28; a blob is kept when a surviving request of any arm
+  whose records are in this copy references the same id). Record bytes removed are not recomputed: the redacted records are in
+  the erased copy, which is not here.
+  tier      records  content refs  removed (mine)  removed (run)  kept (mine)  kept (run)
+  t0            436             0               0              0            0           0
+  t0u           436           436           49556          49556         1161        1161
+  t0u+v         436           962           49556          49556         1308        1308
+  t0u+p         436           569          271259         271259         1161        1161
+  t0u+t         436           526           52649          52649         2001        2001
+  t0u+vp        436          1095          271259         271259         1308        1308
+  t0u+vpt       436          1185          274352         274352         2148        2148
+  t1            436          2327          937595         937595        22697       22697
+  t2            436             0               0              0            0           0
+  Bytes per erased request, user condition (run's table / 436): t0 27, t0u 364, t0u+v 621, t0u+p 936, t0u+t 415, t0u+vp 1193, t0u+vpt 1244, t1 3331, t2 2628
+
+C6. Which figures share a replay. From the replay rows themselves (shared_from, generated_by_task): per arm and tier, model calls
+generated for that arm and tier by a model call of its own, and calls whose output was copied from another arm or tier with the
+same share key (model revision, decoding, seed, layout, GPU class, prompt digest).
+  arm/tier                     requests  calls  own generation  copied  copied from
+  f_all/t0u                        1000   1200            1200       0  
+  f_corpus/t0u                     1000   1200              94    1106  main/t0u 1106
+  f_corpus/t0u@e05                 1000   1195               0    1195  (no generation: pr_partial) 5, f_corpus/t0u 47, main/t0u 1148
+  f_corpus/t0u@e20                 1000   1123               0    1123  (no generation: pr_partial) 77, f_corpus/t0u 83, main/t0u 1040
+  f_hardware/t0u                   1000   1200            1200       0  
+  f_hardware_real/t0u              1000   1200            1200       0  
+  f_model/t0u                      1000   1200            1200       0  
+  f_template/t0u                   1000   1145            1145       0  
+  main/t0                          4000      0               0       0  (no generation: unavailable) 4800
+  main/t0u+p                       4000   4800               0    4800  main/t0u 4800
+  main/t0u+t                       4000   4800             265    4535  main/t0u 4535
+  main/t0u+v                       4000   4800               0    4800  main/t0u 4800
+  main/t0u+vp                      4000   4800               0    4800  main/t0u 4800
+  main/t0u+vpt                     4000   4800               0    4800  main/t0u 4535, main/t0u+t 265
+  main/t0u                         4000   4800            4800       0  
+  main/t1                          4000   4800               0    4800  main/t0u 4535, main/t0u+t 265
+  main/t2                          4000   4800               0    4800  main/t0u 4535, main/t0u+t 265
+  main_real/t0                     1000      0               0       0  (no generation: unavailable) 1200
+  main_real/t0u+p                  1000   1200               0    1200  main_real/t0u 1200
+  main_real/t0u+t                  1000   1200              67    1133  main_real/t0u 1133
+  main_real/t0u+v                  1000   1200               0    1200  main_real/t0u 1200
+  main_real/t0u+vp                 1000   1200               0    1200  main_real/t0u 1200
+  main_real/t0u+vpt                1000   1200               0    1200  main_real/t0u 1133, main_real/t0u+t 67
+  main_real/t0u                    1000   1200            1200       0  
+  main_real/t1                     1000   1200               0    1200  main_real/t0u 1133, main_real/t0u+t 67
+  main_real/t2                     1000   1200               0    1200  main_real/t0u 1133, main_real/t0u+t 67
+  p4/dep_gdigest                   1000   1200               0    1200  f_model/t0u 1200
+  p4/dep_gkeep                     1000      0               0       0  (no generation: unavailable) 1200
+  p4/joint_gdigest                 1000   1200               0    1200  main/t0u 1200
+  p4/joint_gkeep                   1000   1200               0    1200  main/t0u 1133, main/t0u+t 67
+  p4/prov_gdigest                  1000      0               0       0  (no generation: unavailable) 1000
+  p4/prov_gkeep                    1000   1200               0    1200  main/t0u 1133, main/t0u+t 67
+  r_conc/t0u                       1000   1200            1200       0  
+  r_conc/t1                        1000   1200              76    1124  r_conc/t0u 1124
+  r_conc_real/t0u                  1000   1200            1200       0  
+  r_conc_real/t1                   1000   1200              67    1133  r_conc_real/t0u 1133
+  r_seed/t0u                       1000   1176            1176       0  
+  r_seed/t1                        1000   1176              67    1109  r_seed/t0u 1109
+  seqref/t0u                       1000   1200            1200       0  
+  seqref/t1                        1000   1200              67    1133  seqref/t0u 1133
+  seqref_real/t0u                  1000   1200            1200       0  
+  seqref_real/t1                   1000   1200              67    1133  seqref_real/t0u 1133
+  seqref_real_nopc/t0u             1000   1200            1200       0  
+  seqref_real_nopc/t1              1000   1200              67    1133  seqref_real_nopc/t0u 1133
+  Consequences for the paper's captions: (a) every 4,000-of-4,000 figure of the main arm on T0u+t, T1 and T2 is the T0u replay plus
+  the 265 tool-live answers regenerated once for T0u+t; (b) every P4 cell reuses main/t0u, main/t0u+t or f_model/t0u; (c) the three
+  F-corpus levels share one generation per unchanged prompt; (d) each T1 figure of P5b reuses that arm's T0u replay.
+
+C7. Results added after seeing data, which PRE section 5 requires to be labelled exploratory. Recomputed here so the label
+sits beside a number:
+  [exploratory] seqref/t1, default mode, one in flight: container pairs (capture, replay) 250/250, 250/250, 250/250, 250/250; exact pairs 4 of 4
+  [exploratory] seqref_real/t1, default mode, one in flight: container pairs (capture, replay) 250/250, 250/250, 142/250, 139/250; exact pairs 2 of 4
+  [exploratory] seqref_real_nopc/t1, default mode, one in flight: container pairs (capture, replay) 250/250, 250/250, 143/250, 142/250; exact pairs 2 of 4
+  [exploratory] exact same-order default-mode container pairs: 8 of 12 (the '8 of 12' of the audit)
+  [exploratory] hardware per-stratum pattern (f_hardware plain 0.200, retrieval 0.720, guardrail 0.340): out/b06_drift.txt
+  [exploratory] every analysis in EXTRA_ANALYSES_A.md and EXTRA_ANALYSES_B.md, including compressed sizes, the T1 decomposition,
+  the completed record, the tool-kind split by mutated row, and conditional-on-PR figures.
+  [exploratory] the audit's 24-request trace and its compiled-artifact-size predictor: not recomputed here (audit only).
+  Pre-registered and therefore not exploratory: the called / not-called split of tool strata (A8(3), A11 D2), the random-pair null (PRE section 4, Metrics), the order control (A12 D1).

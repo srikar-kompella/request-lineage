@@ -1,0 +1,20 @@
+{
+ "corpus": 363594639,
+ "corpus/v1": 207885432,
+ "corpus/v1-e05": 51896486,
+ "corpus/v1-e10": 51915353,
+ "corpus/v1-e20": 51897181,
+ "guardrail": 476,
+ "templates": 6231,
+ "templates/A.guardrail": 281,
+ "templates/A.plain": 323,
+ "templates/A.retrieval": 413,
+ "templates/A.tool": 2039,
+ "templates/B.guardrail": 265,
+ "templates/B.plain": 307,
+ "templates/B.retrieval": 397,
+ "templates/B.tool": 2023,
+ "tools": 12543,
+ "tools/catalog": 9575,
+ "tools/stock": 2968
+}

@@ -1,0 +1,75 @@
+== 1. GPU class (hardware arm): batch-invariant, H100 capture, L4 replay, T0u, requests whose prompt was rebuilt ==
+  f_hardware: 453/927 = 0.489   |   all honoured, same ids (main T0u, H100 to H100): 927/927 = 1.000   |   baseline PR on these ids 927/927
+      all 1000 requests: f_hardware OR-exact 454/1000, PR 927/1000; main T0u on S1000 ids OR-exact 933/1000
+      same ids on main T1: 927/927
+  f_hardware_real: 495/933 = 0.531   |   all honoured, same ids (main_real T0u, H100 to H100): 933/933 = 1.000   |   baseline PR on these ids 933/933
+      all 1000 requests: f_hardware_real OR-exact 495/1000, PR 933/1000; main_real T0u on S1000 ids OR-exact 933/1000
+      same ids on main_real T1: 933/933
+
+== 2. In-flight number (concurrent arm): default mode, capture 16 in flight, replay 1 in flight, T1 ==
+  r_conc: 554/1000 = 0.554   |   all honoured, same ids (seqref T1, default 1 to 1 same order): 1000/1000 = 1.000   |   batch-invariant 16 to 16 on the same ids (main T1): 1000/1000
+      pair ...TWZ40R.0 (single) -> ...845Z8R.0 (single): 261/500   component B equal
+      pair ...MQF5RR.0 (single) -> ...07VXYR.0 (single): 293/500   component B equal
+  r_conc_real: 569/1000 = 0.569   |   all honoured, same ids (seqref_real T1, default 1 to 1 same order): 781/1000 = 0.781   |   batch-invariant 16 to 16 on the same ids (main_real T1): 1000/1000
+      pair ...KF19NR.0 (A) -> ...14REFR.0 (base): 152/250   component B equal
+      pair ...AZPJTR.0 (base) -> ...V19CVR.0 (B): 142/250   component B DIFFERS
+      pair ...J6308R.0 (A) -> ...Z8T26R.0 (B): 146/250   component B DIFFERS
+      pair ...720Y8R.0 (base) -> ...8GT2XR.0 (base): 129/250   component B equal
+
+== 3. Prefix-cache flag: default mode, 1 in flight, same request order, 7B; cache-on engine against cache-off engine (cross-arm) ==
+  same shard split: True; same request order inside every shard: True
+  shard | cache-on engine (variant) | cache-off engine (variant) | exact / same-prompt requests | component B
+  000 | cap ...XTEJCR.0 (base) | cap ...H29YBR.0 (base) | 171/250 = 0.684 | equal
+  000 | cap ...XTEJCR.0 (base) | rep ...JY3ZNR.0 (base) | 171/250 = 0.684 | equal
+  000 | rep ...5KAKKR.0 (base) | cap ...H29YBR.0 (base) | 171/250 = 0.684 | equal
+  000 | rep ...5KAKKR.0 (base) | rep ...JY3ZNR.0 (base) | 171/250 = 0.684 | equal
+  001 | cap ...MD6HCR.0 (base) | cap ...17AEZR.0 (B) | 139/250 = 0.556 | DIFFERS (variant differs)
+  001 | cap ...MD6HCR.0 (base) | rep ...3NVPJR.0 (base) | 190/250 = 0.760 | equal
+  001 | rep ...0F3W1R.0 (base) | cap ...17AEZR.0 (B) | 139/250 = 0.556 | DIFFERS (variant differs)
+  001 | rep ...0F3W1R.0 (base) | rep ...3NVPJR.0 (base) | 190/250 = 0.760 | equal
+  002 | cap ...7Y9BTR.0 (A) | cap ...4P5JKR.0 (A) | 139/250 = 0.556 | equal
+  002 | cap ...7Y9BTR.0 (A) | rep ...D7C5RR.0 (base) | 139/250 = 0.556 | equal (variant differs)
+  002 | rep ...WRWJMR.0 (B) | cap ...4P5JKR.0 (A) | 137/250 = 0.548 | DIFFERS (variant differs)
+  002 | rep ...WRWJMR.0 (B) | rep ...D7C5RR.0 (base) | 137/250 = 0.548 | DIFFERS (variant differs)
+  003 | cap ...QWCKKR.0 (A) | cap ...Q0CXQR.0 (base) | 140/250 = 0.560 | equal (variant differs)
+  003 | cap ...QWCKKR.0 (A) | rep ...EJ8VVR.0 (A+B) | 143/250 = 0.572 | DIFFERS (variant differs)
+  003 | rep ...TCAD3R.0 (A+B) | cap ...Q0CXQR.0 (base) | 137/250 = 0.548 | DIFFERS (variant differs)
+  003 | rep ...TCAD3R.0 (A+B) | rep ...EJ8VVR.0 (A+B) | 142/250 = 0.568 | equal
+  pooled, B differs: 832/1500 = 0.555 over 6 engine pairs
+  pooled, B equal, A differs: 279/500 = 0.558 over 2 engine pairs
+  pooled, variant equal: 1345/2000 = 0.672 over 8 engine pairs
+  all honoured, seqref_real T1 by shard: 000 250/250, 001 250/250, 002 139/250, 003 142/250
+  all honoured, seqref_real_nopc T1 by shard: 000 250/250, 001 142/250, 002 250/250, 003 143/250
+
+== 4. Request order (order control, pre-registered A12 D1): all completed-record fields equal, default mode, 1 in flight both sides ==
+  seqref capture against r_conc replay, first-call outputs: 696/1000 (prompt equal 1000/1000)   |   all honoured and same order (seqref T1 same ids): 1000/1000
+      per engine pair: ...HEARRR.0(single)->...845Z8R.0(single) 70/125; ...HEARRR.0(single)->...07VXYR.0(single) 89/125; ...X6WK3R.0(single)->...845Z8R.0(single) 95/125; ...X6WK3R.0(single)->...07VXYR.0(single) 95/125; ...76281R.0(single)->...845Z8R.0(single) 104/125; ...76281R.0(single)->...07VXYR.0(single) 73/125; ...S5FAAR.0(single)->...845Z8R.0(single) 99/125; ...S5FAAR.0(single)->...07VXYR.0(single) 71/125
+  seqref_real capture against r_conc_real replay, first-call outputs: 581/1000 (prompt equal 1000/1000)   |   all honoured and same order (seqref_real T1 same ids): 781/1000
+      per engine pair: ...XTEJCR.0(base)->...14REFR.0(base) 35/58; ...XTEJCR.0(base)->...V19CVR.0(B) 32/57; ...XTEJCR.0(base)->...Z8T26R.0(B) 41/74; ...XTEJCR.0(base)->...8GT2XR.0(base) 40/61; ...MD6HCR.0(base)->...14REFR.0(base) 39/59; ...MD6HCR.0(base)->...V19CVR.0(B) 41/68; ...MD6HCR.0(base)->...Z8T26R.0(B) 34/61; ...MD6HCR.0(base)->...8GT2XR.0(base) 32/62; ...7Y9BTR.0(A)->...14REFR.0(base) 39/58; ...7Y9BTR.0(A)->...V19CVR.0(B) 39/71; ...7Y9BTR.0(A)->...Z8T26R.0(B) 35/55; ...7Y9BTR.0(A)->...8GT2XR.0(base) 33/66; ...QWCKKR.0(A)->...14REFR.0(base) 50/75; ...QWCKKR.0(A)->...V19CVR.0(B) 24/54; ...QWCKKR.0(A)->...Z8T26R.0(B) 37/60; ...QWCKKR.0(A)->...8GT2XR.0(base) 30/61
+
+== 5. Batch-invariant flag (cross-arm, capture against capture, 16 in flight both, H100): main (flag on) against r_conc (flag off) ==
+  main capture against r_conc capture: 527/994 exact on same-prompt requests (1000 common ids)
+      all honoured on these ids (main T1, flag on both sides): 994/994
+  main_real capture against r_conc_real capture: 584/1000 exact on same-prompt requests (1000 common ids)
+      all honoured on these ids (main_real T1, flag on both sides): 1000/1000
+  two fields (flag and in-flight 16 against 1): main capture against seqref capture: 504/994 (1000 common ids)
+  two fields (flag and in-flight 16 against 1): main_real capture against seqref_real capture: 565/1000 (1000 common ids)
+
+== 6. Model (model swap, F-model): T0u, requests whose prompt was rebuilt ==
+  f_model: 22/909 = 0.024   |   all honoured, same ids (main T0u): 909/909 = 1.000   |   replacement model also drops the repetition penalty and has its own chat template; request adds chat_template_kwargs
+      all 1000: OR-exact 22/1000, PR 909/1000
+
+== 7. Template version (F-template) and corpus version (F-corpus): the prompt changes, so no prompt-fixed subset exists ==
+  f_template: OR-exact 183/1000, PR 0/1000   |   all honoured, same ids (main T0u): OR-exact 933/1000, PR 933/1000
+  f_corpus: OR-exact 871/1000, PR 839/1000   |   all honoured, same ids (main T0u): OR-exact 933/1000, PR 933/1000
+  f_all: OR-exact 30/1000, PR 0/1000   |   all honoured, same ids (main T0u): OR-exact 933/1000, PR 933/1000
+  f_corpus, retrieval requests whose prompt changed: 94; identical output anyway: 32; main T0u on these ids: 94/94
+  f_corpus, prompt unchanged: 839/839 (these are copies of the main T0u generation, not new evidence)
+
+== 8. Recorded seed (R-seed): temperature 0.7, seed honoured on both sides; NO arm replays with a different seed ==
+  r_seed T1: 1000/1000; T0u: 933/1000 (PR 933)
+  for scale only (temperature differs, not the seed): r_seed capture (temperature 0.7) against main capture (temperature 0), same ids, same prompts: 138/962
+  first-call output differs between temperature 0.7 and temperature 0 in 801/1000 requests
+
+== 9. Tool results held (content, not a field): main T0u against T0u+t, tool_live stratum ==
+  tool_live: T0u 135/400; T0u+t 400/400

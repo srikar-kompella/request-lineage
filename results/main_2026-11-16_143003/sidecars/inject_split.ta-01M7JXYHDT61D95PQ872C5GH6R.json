@@ -1,0 +1,30 @@
+{
+ "arm": null,
+ "attempt": 1,
+ "container_engines": null,
+ "engine_config": null,
+ "engine_mode": "vllm",
+ "function_gpu": null,
+ "job": "inject_split",
+ "kind": "inject_split",
+ "python": "3.11.12",
+ "reset": false,
+ "result": {
+  "rows": {
+   "dep_gdigest": 1000,
+   "dep_gkeep": 1000,
+   "handoff": 1000,
+   "joint_gdigest": 1000,
+   "joint_gkeep": 1000,
+   "prov_gdigest": 1000,
+   "prov_gkeep": 1000
+  },
+  "status": "ok",
+  "task_id": "ta-01M7JXYHDT61D95PQ872C5GH6R"
+ },
+ "shards": [],
+ "status": "ok",
+ "t_end": 1794858094.982855,
+ "t_start": 1794858090.437408,
+ "task_id": "ta-01M7JXYHDT61D95PQ872C5GH6R"
+}

@@ -1,0 +1,4807 @@
+{
+ "estimate": {
+  "cpu_seconds": 3895,
+  "critical_path_minutes": 61.4,
+  "dollars": 30.42,
+  "dollars_by_class": {
+   "H100": 28.92,
+   "L4": 1.33
+  },
+  "generation_gpu_seconds": 24133,
+  "gpu_jobs": 97,
+  "gpu_seconds_by_class": {
+   "H100": 26355,
+   "L4": 5980
+  },
+  "jobs": 138,
+  "startup_gpu_seconds": 8202,
+  "wall_minutes_lower_bound": 93.6,
+  "wall_minutes_work_bound": 93.6
+ },
+ "estimated": false,
+ "jobs": [
+  {
+   "arm": null,
+   "depends_on": [],
+   "distinct_from": [],
+   "engine": null,
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 370,
+   "function": "aux_l4",
+   "gpu": "L4",
+   "id": "prepare",
+   "kind": "prepare",
+   "n_requests": 0,
+   "params": {},
+   "priority": 0,
+   "rule": "PREREG section 3 (workload, stores)",
+   "shards": [],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "prepare"
+  },
+  {
+   "arm": "main",
+   "depends_on": [
+    "prepare"
+   ],
+   "distinct_from": [],
+   "engine": {
+    "batch_invariant": true,
+    "models": [
+     "qwen2.5-1.5b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 74.0,
+   "function": "cap_h100",
+   "gpu": "H100",
+   "id": "capture.main.000",
+   "kind": "capture",
+   "n_requests": 500,
+   "params": {},
+   "priority": 1,
+   "rule": "P1, P2, P3, P6",
+   "shards": [
+    "000"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "capture"
+  },
+  {
+   "arm": "main",
+   "depends_on": [
+    "capture.main.000"
+   ],
+   "distinct_from": [],
+   "engine": null,
+   "est_cpu_s": 165.0,
+   "est_gpu_s": 0.0,
+   "function": "cpu",
+   "gpu": null,
+   "id": "process.main.000",
+   "kind": "process",
+   "n_requests": 500,
+   "params": {},
+   "priority": 1,
+   "rule": "stage 1.5 processor (tiers, content tier)",
+   "shards": [
+    "000"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "cpu"
+  },
+  {
+   "arm": "main",
+   "depends_on": [
+    "prepare"
+   ],
+   "distinct_from": [],
+   "engine": {
+    "batch_invariant": true,
+    "models": [
+     "qwen2.5-1.5b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 74.0,
+   "function": "cap_h100",
+   "gpu": "H100",
+   "id": "capture.main.001",
+   "kind": "capture",
+   "n_requests": 500,
+   "params": {},
+   "priority": 1,
+   "rule": "P1, P2, P3, P6",
+   "shards": [
+    "001"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "capture"
+  },
+  {
+   "arm": "main",
+   "depends_on": [
+    "capture.main.001"
+   ],
+   "distinct_from": [],
+   "engine": null,
+   "est_cpu_s": 165.0,
+   "est_gpu_s": 0.0,
+   "function": "cpu",
+   "gpu": null,
+   "id": "process.main.001",
+   "kind": "process",
+   "n_requests": 500,
+   "params": {},
+   "priority": 1,
+   "rule": "stage 1.5 processor (tiers, content tier)",
+   "shards": [
+    "001"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "cpu"
+  },
+  {
+   "arm": "main",
+   "depends_on": [
+    "prepare"
+   ],
+   "distinct_from": [],
+   "engine": {
+    "batch_invariant": true,
+    "models": [
+     "qwen2.5-1.5b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 74.0,
+   "function": "cap_h100",
+   "gpu": "H100",
+   "id": "capture.main.002",
+   "kind": "capture",
+   "n_requests": 500,
+   "params": {},
+   "priority": 1,
+   "rule": "P1, P2, P3, P6",
+   "shards": [
+    "002"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "capture"
+  },
+  {
+   "arm": "main",
+   "depends_on": [
+    "capture.main.002"
+   ],
+   "distinct_from": [],
+   "engine": null,
+   "est_cpu_s": 165.0,
+   "est_gpu_s": 0.0,
+   "function": "cpu",
+   "gpu": null,
+   "id": "process.main.002",
+   "kind": "process",
+   "n_requests": 500,
+   "params": {},
+   "priority": 1,
+   "rule": "stage 1.5 processor (tiers, content tier)",
+   "shards": [
+    "002"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "cpu"
+  },
+  {
+   "arm": "main",
+   "depends_on": [
+    "prepare"
+   ],
+   "distinct_from": [],
+   "engine": {
+    "batch_invariant": true,
+    "models": [
+     "qwen2.5-1.5b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 74.0,
+   "function": "cap_h100",
+   "gpu": "H100",
+   "id": "capture.main.003",
+   "kind": "capture",
+   "n_requests": 500,
+   "params": {},
+   "priority": 1,
+   "rule": "P1, P2, P3, P6",
+   "shards": [
+    "003"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "capture"
+  },
+  {
+   "arm": "main",
+   "depends_on": [
+    "capture.main.003"
+   ],
+   "distinct_from": [],
+   "engine": null,
+   "est_cpu_s": 165.0,
+   "est_gpu_s": 0.0,
+   "function": "cpu",
+   "gpu": null,
+   "id": "process.main.003",
+   "kind": "process",
+   "n_requests": 500,
+   "params": {},
+   "priority": 1,
+   "rule": "stage 1.5 processor (tiers, content tier)",
+   "shards": [
+    "003"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "cpu"
+  },
+  {
+   "arm": "main",
+   "depends_on": [
+    "prepare"
+   ],
+   "distinct_from": [],
+   "engine": {
+    "batch_invariant": true,
+    "models": [
+     "qwen2.5-1.5b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 74.0,
+   "function": "cap_h100",
+   "gpu": "H100",
+   "id": "capture.main.004",
+   "kind": "capture",
+   "n_requests": 500,
+   "params": {},
+   "priority": 1,
+   "rule": "P1, P2, P3, P6",
+   "shards": [
+    "004"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "capture"
+  },
+  {
+   "arm": "main",
+   "depends_on": [
+    "capture.main.004"
+   ],
+   "distinct_from": [],
+   "engine": null,
+   "est_cpu_s": 165.0,
+   "est_gpu_s": 0.0,
+   "function": "cpu",
+   "gpu": null,
+   "id": "process.main.004",
+   "kind": "process",
+   "n_requests": 500,
+   "params": {},
+   "priority": 1,
+   "rule": "stage 1.5 processor (tiers, content tier)",
+   "shards": [
+    "004"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "cpu"
+  },
+  {
+   "arm": "main",
+   "depends_on": [
+    "prepare"
+   ],
+   "distinct_from": [],
+   "engine": {
+    "batch_invariant": true,
+    "models": [
+     "qwen2.5-1.5b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 74.0,
+   "function": "cap_h100",
+   "gpu": "H100",
+   "id": "capture.main.005",
+   "kind": "capture",
+   "n_requests": 500,
+   "params": {},
+   "priority": 1,
+   "rule": "P1, P2, P3, P6",
+   "shards": [
+    "005"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "capture"
+  },
+  {
+   "arm": "main",
+   "depends_on": [
+    "capture.main.005"
+   ],
+   "distinct_from": [],
+   "engine": null,
+   "est_cpu_s": 165.0,
+   "est_gpu_s": 0.0,
+   "function": "cpu",
+   "gpu": null,
+   "id": "process.main.005",
+   "kind": "process",
+   "n_requests": 500,
+   "params": {},
+   "priority": 1,
+   "rule": "stage 1.5 processor (tiers, content tier)",
+   "shards": [
+    "005"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "cpu"
+  },
+  {
+   "arm": "main",
+   "depends_on": [
+    "prepare"
+   ],
+   "distinct_from": [],
+   "engine": {
+    "batch_invariant": true,
+    "models": [
+     "qwen2.5-1.5b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 74.0,
+   "function": "cap_h100",
+   "gpu": "H100",
+   "id": "capture.main.006",
+   "kind": "capture",
+   "n_requests": 500,
+   "params": {},
+   "priority": 1,
+   "rule": "P1, P2, P3, P6",
+   "shards": [
+    "006"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "capture"
+  },
+  {
+   "arm": "main",
+   "depends_on": [
+    "capture.main.006"
+   ],
+   "distinct_from": [],
+   "engine": null,
+   "est_cpu_s": 165.0,
+   "est_gpu_s": 0.0,
+   "function": "cpu",
+   "gpu": null,
+   "id": "process.main.006",
+   "kind": "process",
+   "n_requests": 500,
+   "params": {},
+   "priority": 1,
+   "rule": "stage 1.5 processor (tiers, content tier)",
+   "shards": [
+    "006"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "cpu"
+  },
+  {
+   "arm": "main",
+   "depends_on": [
+    "prepare"
+   ],
+   "distinct_from": [],
+   "engine": {
+    "batch_invariant": true,
+    "models": [
+     "qwen2.5-1.5b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 74.0,
+   "function": "cap_h100",
+   "gpu": "H100",
+   "id": "capture.main.007",
+   "kind": "capture",
+   "n_requests": 500,
+   "params": {},
+   "priority": 1,
+   "rule": "P1, P2, P3, P6",
+   "shards": [
+    "007"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "capture"
+  },
+  {
+   "arm": "main",
+   "depends_on": [
+    "capture.main.007"
+   ],
+   "distinct_from": [],
+   "engine": null,
+   "est_cpu_s": 165.0,
+   "est_gpu_s": 0.0,
+   "function": "cpu",
+   "gpu": null,
+   "id": "process.main.007",
+   "kind": "process",
+   "n_requests": 500,
+   "params": {},
+   "priority": 1,
+   "rule": "stage 1.5 processor (tiers, content tier)",
+   "shards": [
+    "007"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "cpu"
+  },
+  {
+   "arm": "main_real",
+   "depends_on": [
+    "prepare"
+   ],
+   "distinct_from": [],
+   "engine": {
+    "batch_invariant": true,
+    "models": [
+     "qwen2.5-7b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 116.0,
+   "function": "cap_h100",
+   "gpu": "H100",
+   "id": "capture.main_real.000",
+   "kind": "capture",
+   "n_requests": 250,
+   "params": {},
+   "priority": 3,
+   "rule": "M-real",
+   "shards": [
+    "000"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "capture"
+  },
+  {
+   "arm": "main_real",
+   "depends_on": [
+    "capture.main_real.000"
+   ],
+   "distinct_from": [],
+   "engine": null,
+   "est_cpu_s": 90.0,
+   "est_gpu_s": 0.0,
+   "function": "cpu",
+   "gpu": null,
+   "id": "process.main_real.000",
+   "kind": "process",
+   "n_requests": 250,
+   "params": {},
+   "priority": 3,
+   "rule": "stage 1.5 processor (tiers, content tier)",
+   "shards": [
+    "000"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "cpu"
+  },
+  {
+   "arm": "main_real",
+   "depends_on": [
+    "prepare"
+   ],
+   "distinct_from": [],
+   "engine": {
+    "batch_invariant": true,
+    "models": [
+     "qwen2.5-7b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 116.0,
+   "function": "cap_h100",
+   "gpu": "H100",
+   "id": "capture.main_real.001",
+   "kind": "capture",
+   "n_requests": 250,
+   "params": {},
+   "priority": 3,
+   "rule": "M-real",
+   "shards": [
+    "001"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "capture"
+  },
+  {
+   "arm": "main_real",
+   "depends_on": [
+    "capture.main_real.001"
+   ],
+   "distinct_from": [],
+   "engine": null,
+   "est_cpu_s": 90.0,
+   "est_gpu_s": 0.0,
+   "function": "cpu",
+   "gpu": null,
+   "id": "process.main_real.001",
+   "kind": "process",
+   "n_requests": 250,
+   "params": {},
+   "priority": 3,
+   "rule": "stage 1.5 processor (tiers, content tier)",
+   "shards": [
+    "001"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "cpu"
+  },
+  {
+   "arm": "main_real",
+   "depends_on": [
+    "prepare"
+   ],
+   "distinct_from": [],
+   "engine": {
+    "batch_invariant": true,
+    "models": [
+     "qwen2.5-7b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 116.0,
+   "function": "cap_h100",
+   "gpu": "H100",
+   "id": "capture.main_real.002",
+   "kind": "capture",
+   "n_requests": 250,
+   "params": {},
+   "priority": 3,
+   "rule": "M-real",
+   "shards": [
+    "002"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "capture"
+  },
+  {
+   "arm": "main_real",
+   "depends_on": [
+    "capture.main_real.002"
+   ],
+   "distinct_from": [],
+   "engine": null,
+   "est_cpu_s": 90.0,
+   "est_gpu_s": 0.0,
+   "function": "cpu",
+   "gpu": null,
+   "id": "process.main_real.002",
+   "kind": "process",
+   "n_requests": 250,
+   "params": {},
+   "priority": 3,
+   "rule": "stage 1.5 processor (tiers, content tier)",
+   "shards": [
+    "002"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "cpu"
+  },
+  {
+   "arm": "main_real",
+   "depends_on": [
+    "prepare"
+   ],
+   "distinct_from": [],
+   "engine": {
+    "batch_invariant": true,
+    "models": [
+     "qwen2.5-7b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 116.0,
+   "function": "cap_h100",
+   "gpu": "H100",
+   "id": "capture.main_real.003",
+   "kind": "capture",
+   "n_requests": 250,
+   "params": {},
+   "priority": 3,
+   "rule": "M-real",
+   "shards": [
+    "003"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "capture"
+  },
+  {
+   "arm": "main_real",
+   "depends_on": [
+    "capture.main_real.003"
+   ],
+   "distinct_from": [],
+   "engine": null,
+   "est_cpu_s": 90.0,
+   "est_gpu_s": 0.0,
+   "function": "cpu",
+   "gpu": null,
+   "id": "process.main_real.003",
+   "kind": "process",
+   "n_requests": 250,
+   "params": {},
+   "priority": 3,
+   "rule": "stage 1.5 processor (tiers, content tier)",
+   "shards": [
+    "003"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "cpu"
+  },
+  {
+   "arm": "r_conc",
+   "depends_on": [
+    "prepare"
+   ],
+   "distinct_from": [],
+   "engine": {
+    "batch_invariant": false,
+    "models": [
+     "qwen2.5-1.5b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 44.0,
+   "function": "cap_h100_dflt",
+   "gpu": "H100",
+   "id": "capture.r_conc.000",
+   "kind": "capture",
+   "n_requests": 500,
+   "params": {},
+   "priority": 5,
+   "rule": "P5b R-conc",
+   "shards": [
+    "000"
+   ],
+   "single_engine": true,
+   "soft_deps": false,
+   "stage": "capture"
+  },
+  {
+   "arm": "r_conc",
+   "depends_on": [
+    "capture.r_conc.000"
+   ],
+   "distinct_from": [],
+   "engine": null,
+   "est_cpu_s": 165.0,
+   "est_gpu_s": 0.0,
+   "function": "cpu",
+   "gpu": null,
+   "id": "process.r_conc.000",
+   "kind": "process",
+   "n_requests": 500,
+   "params": {},
+   "priority": 5,
+   "rule": "stage 1.5 processor (tiers, content tier)",
+   "shards": [
+    "000"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "cpu"
+  },
+  {
+   "arm": "r_conc",
+   "depends_on": [
+    "prepare"
+   ],
+   "distinct_from": [],
+   "engine": {
+    "batch_invariant": false,
+    "models": [
+     "qwen2.5-1.5b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 44.0,
+   "function": "cap_h100_dflt",
+   "gpu": "H100",
+   "id": "capture.r_conc.001",
+   "kind": "capture",
+   "n_requests": 500,
+   "params": {},
+   "priority": 5,
+   "rule": "P5b R-conc",
+   "shards": [
+    "001"
+   ],
+   "single_engine": true,
+   "soft_deps": false,
+   "stage": "capture"
+  },
+  {
+   "arm": "r_conc",
+   "depends_on": [
+    "capture.r_conc.001"
+   ],
+   "distinct_from": [],
+   "engine": null,
+   "est_cpu_s": 165.0,
+   "est_gpu_s": 0.0,
+   "function": "cpu",
+   "gpu": null,
+   "id": "process.r_conc.001",
+   "kind": "process",
+   "n_requests": 500,
+   "params": {},
+   "priority": 5,
+   "rule": "stage 1.5 processor (tiers, content tier)",
+   "shards": [
+    "001"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "cpu"
+  },
+  {
+   "arm": "r_conc_real",
+   "depends_on": [
+    "prepare"
+   ],
+   "distinct_from": [],
+   "engine": {
+    "batch_invariant": false,
+    "models": [
+     "qwen2.5-7b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 53.0,
+   "function": "cap_h100_dflt",
+   "gpu": "H100",
+   "id": "capture.r_conc_real.000",
+   "kind": "capture",
+   "n_requests": 250,
+   "params": {},
+   "priority": 5,
+   "rule": "P5b R-conc (A7 decision 3)",
+   "shards": [
+    "000"
+   ],
+   "single_engine": true,
+   "soft_deps": false,
+   "stage": "capture"
+  },
+  {
+   "arm": "r_conc_real",
+   "depends_on": [
+    "capture.r_conc_real.000"
+   ],
+   "distinct_from": [],
+   "engine": null,
+   "est_cpu_s": 90.0,
+   "est_gpu_s": 0.0,
+   "function": "cpu",
+   "gpu": null,
+   "id": "process.r_conc_real.000",
+   "kind": "process",
+   "n_requests": 250,
+   "params": {},
+   "priority": 5,
+   "rule": "stage 1.5 processor (tiers, content tier)",
+   "shards": [
+    "000"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "cpu"
+  },
+  {
+   "arm": "r_conc_real",
+   "depends_on": [
+    "prepare"
+   ],
+   "distinct_from": [],
+   "engine": {
+    "batch_invariant": false,
+    "models": [
+     "qwen2.5-7b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 53.0,
+   "function": "cap_h100_dflt",
+   "gpu": "H100",
+   "id": "capture.r_conc_real.001",
+   "kind": "capture",
+   "n_requests": 250,
+   "params": {},
+   "priority": 5,
+   "rule": "P5b R-conc (A7 decision 3)",
+   "shards": [
+    "001"
+   ],
+   "single_engine": true,
+   "soft_deps": false,
+   "stage": "capture"
+  },
+  {
+   "arm": "r_conc_real",
+   "depends_on": [
+    "capture.r_conc_real.001"
+   ],
+   "distinct_from": [],
+   "engine": null,
+   "est_cpu_s": 90.0,
+   "est_gpu_s": 0.0,
+   "function": "cpu",
+   "gpu": null,
+   "id": "process.r_conc_real.001",
+   "kind": "process",
+   "n_requests": 250,
+   "params": {},
+   "priority": 5,
+   "rule": "stage 1.5 processor (tiers, content tier)",
+   "shards": [
+    "001"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "cpu"
+  },
+  {
+   "arm": "r_conc_real",
+   "depends_on": [
+    "prepare"
+   ],
+   "distinct_from": [],
+   "engine": {
+    "batch_invariant": false,
+    "models": [
+     "qwen2.5-7b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 53.0,
+   "function": "cap_h100_dflt",
+   "gpu": "H100",
+   "id": "capture.r_conc_real.002",
+   "kind": "capture",
+   "n_requests": 250,
+   "params": {},
+   "priority": 5,
+   "rule": "P5b R-conc (A7 decision 3)",
+   "shards": [
+    "002"
+   ],
+   "single_engine": true,
+   "soft_deps": false,
+   "stage": "capture"
+  },
+  {
+   "arm": "r_conc_real",
+   "depends_on": [
+    "capture.r_conc_real.002"
+   ],
+   "distinct_from": [],
+   "engine": null,
+   "est_cpu_s": 90.0,
+   "est_gpu_s": 0.0,
+   "function": "cpu",
+   "gpu": null,
+   "id": "process.r_conc_real.002",
+   "kind": "process",
+   "n_requests": 250,
+   "params": {},
+   "priority": 5,
+   "rule": "stage 1.5 processor (tiers, content tier)",
+   "shards": [
+    "002"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "cpu"
+  },
+  {
+   "arm": "r_conc_real",
+   "depends_on": [
+    "prepare"
+   ],
+   "distinct_from": [],
+   "engine": {
+    "batch_invariant": false,
+    "models": [
+     "qwen2.5-7b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 53.0,
+   "function": "cap_h100_dflt",
+   "gpu": "H100",
+   "id": "capture.r_conc_real.003",
+   "kind": "capture",
+   "n_requests": 250,
+   "params": {},
+   "priority": 5,
+   "rule": "P5b R-conc (A7 decision 3)",
+   "shards": [
+    "003"
+   ],
+   "single_engine": true,
+   "soft_deps": false,
+   "stage": "capture"
+  },
+  {
+   "arm": "r_conc_real",
+   "depends_on": [
+    "capture.r_conc_real.003"
+   ],
+   "distinct_from": [],
+   "engine": null,
+   "est_cpu_s": 90.0,
+   "est_gpu_s": 0.0,
+   "function": "cpu",
+   "gpu": null,
+   "id": "process.r_conc_real.003",
+   "kind": "process",
+   "n_requests": 250,
+   "params": {},
+   "priority": 5,
+   "rule": "stage 1.5 processor (tiers, content tier)",
+   "shards": [
+    "003"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "cpu"
+  },
+  {
+   "arm": "r_seed",
+   "depends_on": [
+    "prepare"
+   ],
+   "distinct_from": [],
+   "engine": {
+    "batch_invariant": true,
+    "models": [
+     "qwen2.5-1.5b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 386.0,
+   "function": "cap_h100",
+   "gpu": "H100",
+   "id": "capture.r_seed.000",
+   "kind": "capture",
+   "n_requests": 250,
+   "params": {},
+   "priority": 5,
+   "rule": "P5b R-seed",
+   "shards": [
+    "000"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "capture"
+  },
+  {
+   "arm": "r_seed",
+   "depends_on": [
+    "capture.r_seed.000"
+   ],
+   "distinct_from": [],
+   "engine": null,
+   "est_cpu_s": 90.0,
+   "est_gpu_s": 0.0,
+   "function": "cpu",
+   "gpu": null,
+   "id": "process.r_seed.000",
+   "kind": "process",
+   "n_requests": 250,
+   "params": {},
+   "priority": 5,
+   "rule": "stage 1.5 processor (tiers, content tier)",
+   "shards": [
+    "000"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "cpu"
+  },
+  {
+   "arm": "r_seed",
+   "depends_on": [
+    "prepare"
+   ],
+   "distinct_from": [],
+   "engine": {
+    "batch_invariant": true,
+    "models": [
+     "qwen2.5-1.5b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 386.0,
+   "function": "cap_h100",
+   "gpu": "H100",
+   "id": "capture.r_seed.001",
+   "kind": "capture",
+   "n_requests": 250,
+   "params": {},
+   "priority": 5,
+   "rule": "P5b R-seed",
+   "shards": [
+    "001"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "capture"
+  },
+  {
+   "arm": "r_seed",
+   "depends_on": [
+    "capture.r_seed.001"
+   ],
+   "distinct_from": [],
+   "engine": null,
+   "est_cpu_s": 90.0,
+   "est_gpu_s": 0.0,
+   "function": "cpu",
+   "gpu": null,
+   "id": "process.r_seed.001",
+   "kind": "process",
+   "n_requests": 250,
+   "params": {},
+   "priority": 5,
+   "rule": "stage 1.5 processor (tiers, content tier)",
+   "shards": [
+    "001"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "cpu"
+  },
+  {
+   "arm": "r_seed",
+   "depends_on": [
+    "prepare"
+   ],
+   "distinct_from": [],
+   "engine": {
+    "batch_invariant": true,
+    "models": [
+     "qwen2.5-1.5b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 386.0,
+   "function": "cap_h100",
+   "gpu": "H100",
+   "id": "capture.r_seed.002",
+   "kind": "capture",
+   "n_requests": 250,
+   "params": {},
+   "priority": 5,
+   "rule": "P5b R-seed",
+   "shards": [
+    "002"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "capture"
+  },
+  {
+   "arm": "r_seed",
+   "depends_on": [
+    "capture.r_seed.002"
+   ],
+   "distinct_from": [],
+   "engine": null,
+   "est_cpu_s": 90.0,
+   "est_gpu_s": 0.0,
+   "function": "cpu",
+   "gpu": null,
+   "id": "process.r_seed.002",
+   "kind": "process",
+   "n_requests": 250,
+   "params": {},
+   "priority": 5,
+   "rule": "stage 1.5 processor (tiers, content tier)",
+   "shards": [
+    "002"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "cpu"
+  },
+  {
+   "arm": "r_seed",
+   "depends_on": [
+    "prepare"
+   ],
+   "distinct_from": [],
+   "engine": {
+    "batch_invariant": true,
+    "models": [
+     "qwen2.5-1.5b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 386.0,
+   "function": "cap_h100",
+   "gpu": "H100",
+   "id": "capture.r_seed.003",
+   "kind": "capture",
+   "n_requests": 250,
+   "params": {},
+   "priority": 5,
+   "rule": "P5b R-seed",
+   "shards": [
+    "003"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "capture"
+  },
+  {
+   "arm": "r_seed",
+   "depends_on": [
+    "capture.r_seed.003"
+   ],
+   "distinct_from": [],
+   "engine": null,
+   "est_cpu_s": 90.0,
+   "est_gpu_s": 0.0,
+   "function": "cpu",
+   "gpu": null,
+   "id": "process.r_seed.003",
+   "kind": "process",
+   "n_requests": 250,
+   "params": {},
+   "priority": 5,
+   "rule": "stage 1.5 processor (tiers, content tier)",
+   "shards": [
+    "003"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "cpu"
+  },
+  {
+   "arm": "seqref",
+   "depends_on": [
+    "prepare"
+   ],
+   "distinct_from": [],
+   "engine": {
+    "batch_invariant": false,
+    "models": [
+     "qwen2.5-1.5b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 149.0,
+   "function": "cap_h100_dflt",
+   "gpu": "H100",
+   "id": "capture.seqref.000",
+   "kind": "capture",
+   "n_requests": 250,
+   "params": {},
+   "priority": 5,
+   "rule": "A5 (2) sequential reference",
+   "shards": [
+    "000"
+   ],
+   "single_engine": true,
+   "soft_deps": false,
+   "stage": "capture"
+  },
+  {
+   "arm": "seqref",
+   "depends_on": [
+    "capture.seqref.000"
+   ],
+   "distinct_from": [],
+   "engine": null,
+   "est_cpu_s": 90.0,
+   "est_gpu_s": 0.0,
+   "function": "cpu",
+   "gpu": null,
+   "id": "process.seqref.000",
+   "kind": "process",
+   "n_requests": 250,
+   "params": {},
+   "priority": 5,
+   "rule": "stage 1.5 processor (tiers, content tier)",
+   "shards": [
+    "000"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "cpu"
+  },
+  {
+   "arm": "seqref",
+   "depends_on": [
+    "prepare"
+   ],
+   "distinct_from": [],
+   "engine": {
+    "batch_invariant": false,
+    "models": [
+     "qwen2.5-1.5b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 149.0,
+   "function": "cap_h100_dflt",
+   "gpu": "H100",
+   "id": "capture.seqref.001",
+   "kind": "capture",
+   "n_requests": 250,
+   "params": {},
+   "priority": 5,
+   "rule": "A5 (2) sequential reference",
+   "shards": [
+    "001"
+   ],
+   "single_engine": true,
+   "soft_deps": false,
+   "stage": "capture"
+  },
+  {
+   "arm": "seqref",
+   "depends_on": [
+    "capture.seqref.001"
+   ],
+   "distinct_from": [],
+   "engine": null,
+   "est_cpu_s": 90.0,
+   "est_gpu_s": 0.0,
+   "function": "cpu",
+   "gpu": null,
+   "id": "process.seqref.001",
+   "kind": "process",
+   "n_requests": 250,
+   "params": {},
+   "priority": 5,
+   "rule": "stage 1.5 processor (tiers, content tier)",
+   "shards": [
+    "001"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "cpu"
+  },
+  {
+   "arm": "seqref",
+   "depends_on": [
+    "prepare"
+   ],
+   "distinct_from": [],
+   "engine": {
+    "batch_invariant": false,
+    "models": [
+     "qwen2.5-1.5b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 149.0,
+   "function": "cap_h100_dflt",
+   "gpu": "H100",
+   "id": "capture.seqref.002",
+   "kind": "capture",
+   "n_requests": 250,
+   "params": {},
+   "priority": 5,
+   "rule": "A5 (2) sequential reference",
+   "shards": [
+    "002"
+   ],
+   "single_engine": true,
+   "soft_deps": false,
+   "stage": "capture"
+  },
+  {
+   "arm": "seqref",
+   "depends_on": [
+    "capture.seqref.002"
+   ],
+   "distinct_from": [],
+   "engine": null,
+   "est_cpu_s": 90.0,
+   "est_gpu_s": 0.0,
+   "function": "cpu",
+   "gpu": null,
+   "id": "process.seqref.002",
+   "kind": "process",
+   "n_requests": 250,
+   "params": {},
+   "priority": 5,
+   "rule": "stage 1.5 processor (tiers, content tier)",
+   "shards": [
+    "002"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "cpu"
+  },
+  {
+   "arm": "seqref",
+   "depends_on": [
+    "prepare"
+   ],
+   "distinct_from": [],
+   "engine": {
+    "batch_invariant": false,
+    "models": [
+     "qwen2.5-1.5b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 149.0,
+   "function": "cap_h100_dflt",
+   "gpu": "H100",
+   "id": "capture.seqref.003",
+   "kind": "capture",
+   "n_requests": 250,
+   "params": {},
+   "priority": 5,
+   "rule": "A5 (2) sequential reference",
+   "shards": [
+    "003"
+   ],
+   "single_engine": true,
+   "soft_deps": false,
+   "stage": "capture"
+  },
+  {
+   "arm": "seqref",
+   "depends_on": [
+    "capture.seqref.003"
+   ],
+   "distinct_from": [],
+   "engine": null,
+   "est_cpu_s": 90.0,
+   "est_gpu_s": 0.0,
+   "function": "cpu",
+   "gpu": null,
+   "id": "process.seqref.003",
+   "kind": "process",
+   "n_requests": 250,
+   "params": {},
+   "priority": 5,
+   "rule": "stage 1.5 processor (tiers, content tier)",
+   "shards": [
+    "003"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "cpu"
+  },
+  {
+   "arm": "seqref_real",
+   "depends_on": [
+    "prepare"
+   ],
+   "distinct_from": [],
+   "engine": {
+    "batch_invariant": false,
+    "models": [
+     "qwen2.5-7b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 404.0,
+   "function": "cap_h100_dflt",
+   "gpu": "H100",
+   "id": "capture.seqref_real.000",
+   "kind": "capture",
+   "n_requests": 250,
+   "params": {},
+   "priority": 5,
+   "rule": "P5b sequential reference, M-real (A10 D2)",
+   "shards": [
+    "000"
+   ],
+   "single_engine": true,
+   "soft_deps": false,
+   "stage": "capture"
+  },
+  {
+   "arm": "seqref_real",
+   "depends_on": [
+    "capture.seqref_real.000"
+   ],
+   "distinct_from": [],
+   "engine": null,
+   "est_cpu_s": 90.0,
+   "est_gpu_s": 0.0,
+   "function": "cpu",
+   "gpu": null,
+   "id": "process.seqref_real.000",
+   "kind": "process",
+   "n_requests": 250,
+   "params": {},
+   "priority": 5,
+   "rule": "stage 1.5 processor (tiers, content tier)",
+   "shards": [
+    "000"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "cpu"
+  },
+  {
+   "arm": "seqref_real",
+   "depends_on": [
+    "prepare"
+   ],
+   "distinct_from": [],
+   "engine": {
+    "batch_invariant": false,
+    "models": [
+     "qwen2.5-7b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 404.0,
+   "function": "cap_h100_dflt",
+   "gpu": "H100",
+   "id": "capture.seqref_real.001",
+   "kind": "capture",
+   "n_requests": 250,
+   "params": {},
+   "priority": 5,
+   "rule": "P5b sequential reference, M-real (A10 D2)",
+   "shards": [
+    "001"
+   ],
+   "single_engine": true,
+   "soft_deps": false,
+   "stage": "capture"
+  },
+  {
+   "arm": "seqref_real",
+   "depends_on": [
+    "capture.seqref_real.001"
+   ],
+   "distinct_from": [],
+   "engine": null,
+   "est_cpu_s": 90.0,
+   "est_gpu_s": 0.0,
+   "function": "cpu",
+   "gpu": null,
+   "id": "process.seqref_real.001",
+   "kind": "process",
+   "n_requests": 250,
+   "params": {},
+   "priority": 5,
+   "rule": "stage 1.5 processor (tiers, content tier)",
+   "shards": [
+    "001"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "cpu"
+  },
+  {
+   "arm": "seqref_real",
+   "depends_on": [
+    "prepare"
+   ],
+   "distinct_from": [],
+   "engine": {
+    "batch_invariant": false,
+    "models": [
+     "qwen2.5-7b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 404.0,
+   "function": "cap_h100_dflt",
+   "gpu": "H100",
+   "id": "capture.seqref_real.002",
+   "kind": "capture",
+   "n_requests": 250,
+   "params": {},
+   "priority": 5,
+   "rule": "P5b sequential reference, M-real (A10 D2)",
+   "shards": [
+    "002"
+   ],
+   "single_engine": true,
+   "soft_deps": false,
+   "stage": "capture"
+  },
+  {
+   "arm": "seqref_real",
+   "depends_on": [
+    "capture.seqref_real.002"
+   ],
+   "distinct_from": [],
+   "engine": null,
+   "est_cpu_s": 90.0,
+   "est_gpu_s": 0.0,
+   "function": "cpu",
+   "gpu": null,
+   "id": "process.seqref_real.002",
+   "kind": "process",
+   "n_requests": 250,
+   "params": {},
+   "priority": 5,
+   "rule": "stage 1.5 processor (tiers, content tier)",
+   "shards": [
+    "002"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "cpu"
+  },
+  {
+   "arm": "seqref_real",
+   "depends_on": [
+    "prepare"
+   ],
+   "distinct_from": [],
+   "engine": {
+    "batch_invariant": false,
+    "models": [
+     "qwen2.5-7b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 404.0,
+   "function": "cap_h100_dflt",
+   "gpu": "H100",
+   "id": "capture.seqref_real.003",
+   "kind": "capture",
+   "n_requests": 250,
+   "params": {},
+   "priority": 5,
+   "rule": "P5b sequential reference, M-real (A10 D2)",
+   "shards": [
+    "003"
+   ],
+   "single_engine": true,
+   "soft_deps": false,
+   "stage": "capture"
+  },
+  {
+   "arm": "seqref_real",
+   "depends_on": [
+    "capture.seqref_real.003"
+   ],
+   "distinct_from": [],
+   "engine": null,
+   "est_cpu_s": 90.0,
+   "est_gpu_s": 0.0,
+   "function": "cpu",
+   "gpu": null,
+   "id": "process.seqref_real.003",
+   "kind": "process",
+   "n_requests": 250,
+   "params": {},
+   "priority": 5,
+   "rule": "stage 1.5 processor (tiers, content tier)",
+   "shards": [
+    "003"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "cpu"
+  },
+  {
+   "arm": "seqref_real_nopc",
+   "depends_on": [
+    "prepare"
+   ],
+   "distinct_from": [],
+   "engine": {
+    "batch_invariant": false,
+    "flags": {
+     "prefix_caching": false
+    },
+    "models": [
+     "qwen2.5-7b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 404.0,
+   "function": "cap_h100_dflt",
+   "gpu": "H100",
+   "id": "capture.seqref_real_nopc.000",
+   "kind": "capture",
+   "n_requests": 250,
+   "params": {},
+   "priority": 5,
+   "rule": "P5b cache-state control, M-real (A12 D1; the A11 D6 arm, prefix caching off)",
+   "shards": [
+    "000"
+   ],
+   "single_engine": true,
+   "soft_deps": false,
+   "stage": "capture"
+  },
+  {
+   "arm": "seqref_real_nopc",
+   "depends_on": [
+    "capture.seqref_real_nopc.000"
+   ],
+   "distinct_from": [],
+   "engine": null,
+   "est_cpu_s": 90.0,
+   "est_gpu_s": 0.0,
+   "function": "cpu",
+   "gpu": null,
+   "id": "process.seqref_real_nopc.000",
+   "kind": "process",
+   "n_requests": 250,
+   "params": {},
+   "priority": 5,
+   "rule": "stage 1.5 processor (tiers, content tier)",
+   "shards": [
+    "000"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "cpu"
+  },
+  {
+   "arm": "seqref_real_nopc",
+   "depends_on": [
+    "prepare"
+   ],
+   "distinct_from": [],
+   "engine": {
+    "batch_invariant": false,
+    "flags": {
+     "prefix_caching": false
+    },
+    "models": [
+     "qwen2.5-7b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 404.0,
+   "function": "cap_h100_dflt",
+   "gpu": "H100",
+   "id": "capture.seqref_real_nopc.001",
+   "kind": "capture",
+   "n_requests": 250,
+   "params": {},
+   "priority": 5,
+   "rule": "P5b cache-state control, M-real (A12 D1; the A11 D6 arm, prefix caching off)",
+   "shards": [
+    "001"
+   ],
+   "single_engine": true,
+   "soft_deps": false,
+   "stage": "capture"
+  },
+  {
+   "arm": "seqref_real_nopc",
+   "depends_on": [
+    "capture.seqref_real_nopc.001"
+   ],
+   "distinct_from": [],
+   "engine": null,
+   "est_cpu_s": 90.0,
+   "est_gpu_s": 0.0,
+   "function": "cpu",
+   "gpu": null,
+   "id": "process.seqref_real_nopc.001",
+   "kind": "process",
+   "n_requests": 250,
+   "params": {},
+   "priority": 5,
+   "rule": "stage 1.5 processor (tiers, content tier)",
+   "shards": [
+    "001"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "cpu"
+  },
+  {
+   "arm": "seqref_real_nopc",
+   "depends_on": [
+    "prepare"
+   ],
+   "distinct_from": [],
+   "engine": {
+    "batch_invariant": false,
+    "flags": {
+     "prefix_caching": false
+    },
+    "models": [
+     "qwen2.5-7b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 404.0,
+   "function": "cap_h100_dflt",
+   "gpu": "H100",
+   "id": "capture.seqref_real_nopc.002",
+   "kind": "capture",
+   "n_requests": 250,
+   "params": {},
+   "priority": 5,
+   "rule": "P5b cache-state control, M-real (A12 D1; the A11 D6 arm, prefix caching off)",
+   "shards": [
+    "002"
+   ],
+   "single_engine": true,
+   "soft_deps": false,
+   "stage": "capture"
+  },
+  {
+   "arm": "seqref_real_nopc",
+   "depends_on": [
+    "capture.seqref_real_nopc.002"
+   ],
+   "distinct_from": [],
+   "engine": null,
+   "est_cpu_s": 90.0,
+   "est_gpu_s": 0.0,
+   "function": "cpu",
+   "gpu": null,
+   "id": "process.seqref_real_nopc.002",
+   "kind": "process",
+   "n_requests": 250,
+   "params": {},
+   "priority": 5,
+   "rule": "stage 1.5 processor (tiers, content tier)",
+   "shards": [
+    "002"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "cpu"
+  },
+  {
+   "arm": "seqref_real_nopc",
+   "depends_on": [
+    "prepare"
+   ],
+   "distinct_from": [],
+   "engine": {
+    "batch_invariant": false,
+    "flags": {
+     "prefix_caching": false
+    },
+    "models": [
+     "qwen2.5-7b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 404.0,
+   "function": "cap_h100_dflt",
+   "gpu": "H100",
+   "id": "capture.seqref_real_nopc.003",
+   "kind": "capture",
+   "n_requests": 250,
+   "params": {},
+   "priority": 5,
+   "rule": "P5b cache-state control, M-real (A12 D1; the A11 D6 arm, prefix caching off)",
+   "shards": [
+    "003"
+   ],
+   "single_engine": true,
+   "soft_deps": false,
+   "stage": "capture"
+  },
+  {
+   "arm": "seqref_real_nopc",
+   "depends_on": [
+    "capture.seqref_real_nopc.003"
+   ],
+   "distinct_from": [],
+   "engine": null,
+   "est_cpu_s": 90.0,
+   "est_gpu_s": 0.0,
+   "function": "cpu",
+   "gpu": null,
+   "id": "process.seqref_real_nopc.003",
+   "kind": "process",
+   "n_requests": 250,
+   "params": {},
+   "priority": 5,
+   "rule": "stage 1.5 processor (tiers, content tier)",
+   "shards": [
+    "003"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "cpu"
+  },
+  {
+   "arm": "p0_det",
+   "depends_on": [
+    "prepare"
+   ],
+   "distinct_from": [],
+   "engine": {
+    "batch_invariant": true,
+    "models": [
+     "qwen2.5-1.5b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 155.0,
+   "function": "cap_h100_a",
+   "gpu": "H100",
+   "id": "p0.p0_det.000.A",
+   "kind": "p0",
+   "n_requests": 500,
+   "params": {
+    "group": "A"
+   },
+   "priority": 1,
+   "rule": "P0",
+   "shards": [
+    "000"
+   ],
+   "single_engine": true,
+   "soft_deps": false,
+   "stage": "capture"
+  },
+  {
+   "arm": "p0_det",
+   "depends_on": [
+    "prepare"
+   ],
+   "distinct_from": [
+    "p0.p0_det.000.A"
+   ],
+   "engine": {
+    "batch_invariant": true,
+    "models": [
+     "qwen2.5-1.5b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 65.0,
+   "function": "cap_h100_b",
+   "gpu": "H100",
+   "id": "p0.p0_det.000.B",
+   "kind": "p0",
+   "n_requests": 500,
+   "params": {
+    "group": "B"
+   },
+   "priority": 1,
+   "rule": "P0",
+   "shards": [
+    "000"
+   ],
+   "single_engine": true,
+   "soft_deps": false,
+   "stage": "capture"
+  },
+  {
+   "arm": "p0_det",
+   "depends_on": [
+    "prepare"
+   ],
+   "distinct_from": [
+    "p0.p0_det.000.A",
+    "p0.p0_det.000.B"
+   ],
+   "engine": {
+    "batch_invariant": true,
+    "models": [
+     "qwen2.5-1.5b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 65.0,
+   "function": "cap_h100_c",
+   "gpu": "H100",
+   "id": "p0.p0_det.000.C",
+   "kind": "p0",
+   "n_requests": 500,
+   "params": {
+    "group": "C"
+   },
+   "priority": 1,
+   "rule": "P0",
+   "shards": [
+    "000"
+   ],
+   "single_engine": true,
+   "soft_deps": false,
+   "stage": "capture"
+  },
+  {
+   "arm": "p0_real",
+   "depends_on": [
+    "prepare"
+   ],
+   "distinct_from": [],
+   "engine": {
+    "batch_invariant": true,
+    "models": [
+     "qwen2.5-7b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 260.0,
+   "function": "cap_h100_a",
+   "gpu": "H100",
+   "id": "p0.p0_real.000.A",
+   "kind": "p0",
+   "n_requests": 250,
+   "params": {
+    "group": "A"
+   },
+   "priority": 3,
+   "rule": "P0",
+   "shards": [
+    "000"
+   ],
+   "single_engine": true,
+   "soft_deps": false,
+   "stage": "capture"
+  },
+  {
+   "arm": "p0_real",
+   "depends_on": [
+    "prepare"
+   ],
+   "distinct_from": [
+    "p0.p0_real.000.A"
+   ],
+   "engine": {
+    "batch_invariant": true,
+    "models": [
+     "qwen2.5-7b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 100.0,
+   "function": "cap_h100_b",
+   "gpu": "H100",
+   "id": "p0.p0_real.000.B",
+   "kind": "p0",
+   "n_requests": 250,
+   "params": {
+    "group": "B"
+   },
+   "priority": 3,
+   "rule": "P0",
+   "shards": [
+    "000"
+   ],
+   "single_engine": true,
+   "soft_deps": false,
+   "stage": "capture"
+  },
+  {
+   "arm": "p0_real",
+   "depends_on": [
+    "prepare"
+   ],
+   "distinct_from": [
+    "p0.p0_real.000.A",
+    "p0.p0_real.000.B"
+   ],
+   "engine": {
+    "batch_invariant": true,
+    "models": [
+     "qwen2.5-7b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 100.0,
+   "function": "cap_h100_c",
+   "gpu": "H100",
+   "id": "p0.p0_real.000.C",
+   "kind": "p0",
+   "n_requests": 250,
+   "params": {
+    "group": "C"
+   },
+   "priority": 3,
+   "rule": "P0",
+   "shards": [
+    "000"
+   ],
+   "single_engine": true,
+   "soft_deps": false,
+   "stage": "capture"
+  },
+  {
+   "arm": "p0_real",
+   "depends_on": [
+    "prepare"
+   ],
+   "distinct_from": [
+    "p0.p0_real.000.A",
+    "p0.p0_real.000.B",
+    "p0.p0_real.000.C"
+   ],
+   "engine": {
+    "batch_invariant": true,
+    "models": [
+     "qwen2.5-7b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 260.0,
+   "function": "cap_h100_a",
+   "gpu": "H100",
+   "id": "p0.p0_real.001.A",
+   "kind": "p0",
+   "n_requests": 250,
+   "params": {
+    "group": "A"
+   },
+   "priority": 3,
+   "rule": "P0",
+   "shards": [
+    "001"
+   ],
+   "single_engine": true,
+   "soft_deps": false,
+   "stage": "capture"
+  },
+  {
+   "arm": "p0_real",
+   "depends_on": [
+    "prepare"
+   ],
+   "distinct_from": [
+    "p0.p0_real.001.A",
+    "p0.p0_real.000.A",
+    "p0.p0_real.000.B",
+    "p0.p0_real.000.C"
+   ],
+   "engine": {
+    "batch_invariant": true,
+    "models": [
+     "qwen2.5-7b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 100.0,
+   "function": "cap_h100_b",
+   "gpu": "H100",
+   "id": "p0.p0_real.001.B",
+   "kind": "p0",
+   "n_requests": 250,
+   "params": {
+    "group": "B"
+   },
+   "priority": 3,
+   "rule": "P0",
+   "shards": [
+    "001"
+   ],
+   "single_engine": true,
+   "soft_deps": false,
+   "stage": "capture"
+  },
+  {
+   "arm": "p0_real",
+   "depends_on": [
+    "prepare"
+   ],
+   "distinct_from": [
+    "p0.p0_real.001.A",
+    "p0.p0_real.001.B",
+    "p0.p0_real.000.A",
+    "p0.p0_real.000.B",
+    "p0.p0_real.000.C"
+   ],
+   "engine": {
+    "batch_invariant": true,
+    "models": [
+     "qwen2.5-7b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 100.0,
+   "function": "cap_h100_c",
+   "gpu": "H100",
+   "id": "p0.p0_real.001.C",
+   "kind": "p0",
+   "n_requests": 250,
+   "params": {
+    "group": "C"
+   },
+   "priority": 3,
+   "rule": "P0",
+   "shards": [
+    "001"
+   ],
+   "single_engine": true,
+   "soft_deps": false,
+   "stage": "capture"
+  },
+  {
+   "arm": null,
+   "depends_on": [
+    "prepare"
+   ],
+   "distinct_from": [],
+   "engine": null,
+   "est_cpu_s": 20,
+   "est_gpu_s": 0.0,
+   "function": "cpu",
+   "gpu": null,
+   "id": "inject_stores",
+   "kind": "inject_stores",
+   "n_requests": 0,
+   "params": {},
+   "priority": 1,
+   "rule": "section 2 unversioned changes, P5 drift stores",
+   "shards": [],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "cpu"
+  },
+  {
+   "arm": "main",
+   "depends_on": [
+    "process.main.000",
+    "process.main.001",
+    "process.main.002",
+    "process.main.003",
+    "process.main.004",
+    "process.main.005",
+    "process.main.006",
+    "process.main.007"
+   ],
+   "distinct_from": [],
+   "engine": null,
+   "est_cpu_s": 10,
+   "est_gpu_s": 0.0,
+   "function": "cpu",
+   "gpu": null,
+   "id": "ledger.main.t0",
+   "kind": "ledger",
+   "n_requests": 0,
+   "params": {
+    "tier": "t0"
+   },
+   "priority": 2,
+   "rule": "P2 hash chain, P3, P6",
+   "shards": [],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "cpu"
+  },
+  {
+   "arm": "main",
+   "depends_on": [
+    "process.main.000",
+    "process.main.001",
+    "process.main.002",
+    "process.main.003",
+    "process.main.004",
+    "process.main.005",
+    "process.main.006",
+    "process.main.007"
+   ],
+   "distinct_from": [],
+   "engine": null,
+   "est_cpu_s": 10,
+   "est_gpu_s": 0.0,
+   "function": "cpu",
+   "gpu": null,
+   "id": "ledger.main.t0u",
+   "kind": "ledger",
+   "n_requests": 0,
+   "params": {
+    "tier": "t0u"
+   },
+   "priority": 2,
+   "rule": "P2 hash chain, P3, P6",
+   "shards": [],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "cpu"
+  },
+  {
+   "arm": "main",
+   "depends_on": [
+    "process.main.000",
+    "process.main.001",
+    "process.main.002",
+    "process.main.003",
+    "process.main.004",
+    "process.main.005",
+    "process.main.006",
+    "process.main.007"
+   ],
+   "distinct_from": [],
+   "engine": null,
+   "est_cpu_s": 10,
+   "est_gpu_s": 0.0,
+   "function": "cpu",
+   "gpu": null,
+   "id": "ledger.main.t1",
+   "kind": "ledger",
+   "n_requests": 0,
+   "params": {
+    "tier": "t1"
+   },
+   "priority": 2,
+   "rule": "P2 hash chain, P3, P6",
+   "shards": [],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "cpu"
+  },
+  {
+   "arm": "main",
+   "depends_on": [
+    "process.main.000",
+    "process.main.001",
+    "process.main.002",
+    "process.main.003",
+    "process.main.004",
+    "process.main.005",
+    "process.main.006",
+    "process.main.007"
+   ],
+   "distinct_from": [],
+   "engine": null,
+   "est_cpu_s": 10,
+   "est_gpu_s": 0.0,
+   "function": "cpu",
+   "gpu": null,
+   "id": "ledger.main.t2",
+   "kind": "ledger",
+   "n_requests": 0,
+   "params": {
+    "tier": "t2"
+   },
+   "priority": 2,
+   "rule": "P2 hash chain, P3, P6",
+   "shards": [],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "cpu"
+  },
+  {
+   "arm": null,
+   "depends_on": [
+    "process.main.000",
+    "process.main.001",
+    "process.main.002",
+    "process.main.003",
+    "process.main.004",
+    "process.main.005",
+    "process.main.006",
+    "process.main.007"
+   ],
+   "distinct_from": [],
+   "engine": null,
+   "est_cpu_s": 10,
+   "est_gpu_s": 0.0,
+   "function": "cpu",
+   "gpu": null,
+   "id": "inject_split",
+   "kind": "inject_split",
+   "n_requests": 0,
+   "params": {},
+   "priority": 6,
+   "rule": "P4 partitions",
+   "shards": [],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "cpu"
+  },
+  {
+   "arm": "main",
+   "depends_on": [
+    "inject_stores",
+    "process.main.000",
+    "process.main.001",
+    "process.main.002",
+    "process.main.003",
+    "process.main.004",
+    "process.main.005",
+    "process.main.006",
+    "process.main.007"
+   ],
+   "distinct_from": [
+    "capture.main.000",
+    "capture.main.001",
+    "capture.main.002",
+    "capture.main.003",
+    "capture.main.004",
+    "capture.main.005",
+    "capture.main.006",
+    "capture.main.007"
+   ],
+   "engine": {
+    "batch_invariant": true,
+    "models": [
+     "qwen2.5-1.5b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 94.412,
+   "function": "rep_h100",
+   "gpu": "H100",
+   "id": "replay.main.000",
+   "kind": "replay",
+   "n_requests": 500,
+   "params": {},
+   "priority": 2,
+   "rule": "P1 (ladder), P2",
+   "shards": [
+    "000"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "replay"
+  },
+  {
+   "arm": "main",
+   "depends_on": [
+    "inject_stores",
+    "process.main.000",
+    "process.main.001",
+    "process.main.002",
+    "process.main.003",
+    "process.main.004",
+    "process.main.005",
+    "process.main.006",
+    "process.main.007"
+   ],
+   "distinct_from": [
+    "capture.main.000",
+    "capture.main.001",
+    "capture.main.002",
+    "capture.main.003",
+    "capture.main.004",
+    "capture.main.005",
+    "capture.main.006",
+    "capture.main.007"
+   ],
+   "engine": {
+    "batch_invariant": true,
+    "models": [
+     "qwen2.5-1.5b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 94.412,
+   "function": "rep_h100",
+   "gpu": "H100",
+   "id": "replay.main.001",
+   "kind": "replay",
+   "n_requests": 500,
+   "params": {},
+   "priority": 2,
+   "rule": "P1 (ladder), P2",
+   "shards": [
+    "001"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "replay"
+  },
+  {
+   "arm": "main",
+   "depends_on": [
+    "inject_stores",
+    "process.main.000",
+    "process.main.001",
+    "process.main.002",
+    "process.main.003",
+    "process.main.004",
+    "process.main.005",
+    "process.main.006",
+    "process.main.007"
+   ],
+   "distinct_from": [
+    "capture.main.000",
+    "capture.main.001",
+    "capture.main.002",
+    "capture.main.003",
+    "capture.main.004",
+    "capture.main.005",
+    "capture.main.006",
+    "capture.main.007"
+   ],
+   "engine": {
+    "batch_invariant": true,
+    "models": [
+     "qwen2.5-1.5b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 94.412,
+   "function": "rep_h100",
+   "gpu": "H100",
+   "id": "replay.main.002",
+   "kind": "replay",
+   "n_requests": 500,
+   "params": {},
+   "priority": 2,
+   "rule": "P1 (ladder), P2",
+   "shards": [
+    "002"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "replay"
+  },
+  {
+   "arm": "main",
+   "depends_on": [
+    "inject_stores",
+    "process.main.000",
+    "process.main.001",
+    "process.main.002",
+    "process.main.003",
+    "process.main.004",
+    "process.main.005",
+    "process.main.006",
+    "process.main.007"
+   ],
+   "distinct_from": [
+    "capture.main.000",
+    "capture.main.001",
+    "capture.main.002",
+    "capture.main.003",
+    "capture.main.004",
+    "capture.main.005",
+    "capture.main.006",
+    "capture.main.007"
+   ],
+   "engine": {
+    "batch_invariant": true,
+    "models": [
+     "qwen2.5-1.5b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 94.412,
+   "function": "rep_h100",
+   "gpu": "H100",
+   "id": "replay.main.003",
+   "kind": "replay",
+   "n_requests": 500,
+   "params": {},
+   "priority": 2,
+   "rule": "P1 (ladder), P2",
+   "shards": [
+    "003"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "replay"
+  },
+  {
+   "arm": "main",
+   "depends_on": [
+    "inject_stores",
+    "process.main.000",
+    "process.main.001",
+    "process.main.002",
+    "process.main.003",
+    "process.main.004",
+    "process.main.005",
+    "process.main.006",
+    "process.main.007"
+   ],
+   "distinct_from": [
+    "capture.main.000",
+    "capture.main.001",
+    "capture.main.002",
+    "capture.main.003",
+    "capture.main.004",
+    "capture.main.005",
+    "capture.main.006",
+    "capture.main.007"
+   ],
+   "engine": {
+    "batch_invariant": true,
+    "models": [
+     "qwen2.5-1.5b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 94.412,
+   "function": "rep_h100",
+   "gpu": "H100",
+   "id": "replay.main.004",
+   "kind": "replay",
+   "n_requests": 500,
+   "params": {},
+   "priority": 2,
+   "rule": "P1 (ladder), P2",
+   "shards": [
+    "004"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "replay"
+  },
+  {
+   "arm": "main",
+   "depends_on": [
+    "inject_stores",
+    "process.main.000",
+    "process.main.001",
+    "process.main.002",
+    "process.main.003",
+    "process.main.004",
+    "process.main.005",
+    "process.main.006",
+    "process.main.007"
+   ],
+   "distinct_from": [
+    "capture.main.000",
+    "capture.main.001",
+    "capture.main.002",
+    "capture.main.003",
+    "capture.main.004",
+    "capture.main.005",
+    "capture.main.006",
+    "capture.main.007"
+   ],
+   "engine": {
+    "batch_invariant": true,
+    "models": [
+     "qwen2.5-1.5b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 94.412,
+   "function": "rep_h100",
+   "gpu": "H100",
+   "id": "replay.main.005",
+   "kind": "replay",
+   "n_requests": 500,
+   "params": {},
+   "priority": 2,
+   "rule": "P1 (ladder), P2",
+   "shards": [
+    "005"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "replay"
+  },
+  {
+   "arm": "main",
+   "depends_on": [
+    "inject_stores",
+    "process.main.000",
+    "process.main.001",
+    "process.main.002",
+    "process.main.003",
+    "process.main.004",
+    "process.main.005",
+    "process.main.006",
+    "process.main.007"
+   ],
+   "distinct_from": [
+    "capture.main.000",
+    "capture.main.001",
+    "capture.main.002",
+    "capture.main.003",
+    "capture.main.004",
+    "capture.main.005",
+    "capture.main.006",
+    "capture.main.007"
+   ],
+   "engine": {
+    "batch_invariant": true,
+    "models": [
+     "qwen2.5-1.5b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 94.412,
+   "function": "rep_h100",
+   "gpu": "H100",
+   "id": "replay.main.006",
+   "kind": "replay",
+   "n_requests": 500,
+   "params": {},
+   "priority": 2,
+   "rule": "P1 (ladder), P2",
+   "shards": [
+    "006"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "replay"
+  },
+  {
+   "arm": "main",
+   "depends_on": [
+    "inject_stores",
+    "process.main.000",
+    "process.main.001",
+    "process.main.002",
+    "process.main.003",
+    "process.main.004",
+    "process.main.005",
+    "process.main.006",
+    "process.main.007"
+   ],
+   "distinct_from": [
+    "capture.main.000",
+    "capture.main.001",
+    "capture.main.002",
+    "capture.main.003",
+    "capture.main.004",
+    "capture.main.005",
+    "capture.main.006",
+    "capture.main.007"
+   ],
+   "engine": {
+    "batch_invariant": true,
+    "models": [
+     "qwen2.5-1.5b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 94.412,
+   "function": "rep_h100",
+   "gpu": "H100",
+   "id": "replay.main.007",
+   "kind": "replay",
+   "n_requests": 500,
+   "params": {},
+   "priority": 2,
+   "rule": "P1 (ladder), P2",
+   "shards": [
+    "007"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "replay"
+  },
+  {
+   "arm": "main_real",
+   "depends_on": [
+    "inject_stores",
+    "process.main_real.000",
+    "process.main_real.001",
+    "process.main_real.002",
+    "process.main_real.003"
+   ],
+   "distinct_from": [
+    "capture.main_real.000",
+    "capture.main_real.001",
+    "capture.main_real.002",
+    "capture.main_real.003"
+   ],
+   "engine": {
+    "batch_invariant": true,
+    "models": [
+     "qwen2.5-7b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 152.288,
+   "function": "rep_h100",
+   "gpu": "H100",
+   "id": "replay.main_real.000",
+   "kind": "replay",
+   "n_requests": 250,
+   "params": {},
+   "priority": 3,
+   "rule": "M-real",
+   "shards": [
+    "000"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "replay"
+  },
+  {
+   "arm": "main_real",
+   "depends_on": [
+    "inject_stores",
+    "process.main_real.000",
+    "process.main_real.001",
+    "process.main_real.002",
+    "process.main_real.003"
+   ],
+   "distinct_from": [
+    "capture.main_real.000",
+    "capture.main_real.001",
+    "capture.main_real.002",
+    "capture.main_real.003"
+   ],
+   "engine": {
+    "batch_invariant": true,
+    "models": [
+     "qwen2.5-7b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 152.288,
+   "function": "rep_h100",
+   "gpu": "H100",
+   "id": "replay.main_real.001",
+   "kind": "replay",
+   "n_requests": 250,
+   "params": {},
+   "priority": 3,
+   "rule": "M-real",
+   "shards": [
+    "001"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "replay"
+  },
+  {
+   "arm": "main_real",
+   "depends_on": [
+    "inject_stores",
+    "process.main_real.000",
+    "process.main_real.001",
+    "process.main_real.002",
+    "process.main_real.003"
+   ],
+   "distinct_from": [
+    "capture.main_real.000",
+    "capture.main_real.001",
+    "capture.main_real.002",
+    "capture.main_real.003"
+   ],
+   "engine": {
+    "batch_invariant": true,
+    "models": [
+     "qwen2.5-7b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 152.288,
+   "function": "rep_h100",
+   "gpu": "H100",
+   "id": "replay.main_real.002",
+   "kind": "replay",
+   "n_requests": 250,
+   "params": {},
+   "priority": 3,
+   "rule": "M-real",
+   "shards": [
+    "002"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "replay"
+  },
+  {
+   "arm": "main_real",
+   "depends_on": [
+    "inject_stores",
+    "process.main_real.000",
+    "process.main_real.001",
+    "process.main_real.002",
+    "process.main_real.003"
+   ],
+   "distinct_from": [
+    "capture.main_real.000",
+    "capture.main_real.001",
+    "capture.main_real.002",
+    "capture.main_real.003"
+   ],
+   "engine": {
+    "batch_invariant": true,
+    "models": [
+     "qwen2.5-7b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 152.288,
+   "function": "rep_h100",
+   "gpu": "H100",
+   "id": "replay.main_real.003",
+   "kind": "replay",
+   "n_requests": 250,
+   "params": {},
+   "priority": 3,
+   "rule": "M-real",
+   "shards": [
+    "003"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "replay"
+  },
+  {
+   "arm": "f_model",
+   "depends_on": [
+    "inject_stores",
+    "process.main.000",
+    "process.main.001",
+    "process.main.002",
+    "process.main.003",
+    "process.main.004",
+    "process.main.005",
+    "process.main.006",
+    "process.main.007"
+   ],
+   "distinct_from": [
+    "capture.main.000",
+    "capture.main.001",
+    "capture.main.002",
+    "capture.main.003",
+    "capture.main.004",
+    "capture.main.005",
+    "capture.main.006",
+    "capture.main.007"
+   ],
+   "engine": {
+    "batch_invariant": true,
+    "models": [
+     "qwen3-1.7b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 100.72999999999999,
+   "function": "rep_h100",
+   "gpu": "H100",
+   "id": "replay.f_model.000",
+   "kind": "replay",
+   "n_requests": 500,
+   "params": {},
+   "priority": 4,
+   "rule": "P5 F-model",
+   "shards": [
+    "000"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "replay"
+  },
+  {
+   "arm": "f_model",
+   "depends_on": [
+    "inject_stores",
+    "process.main.000",
+    "process.main.001",
+    "process.main.002",
+    "process.main.003",
+    "process.main.004",
+    "process.main.005",
+    "process.main.006",
+    "process.main.007"
+   ],
+   "distinct_from": [
+    "capture.main.000",
+    "capture.main.001",
+    "capture.main.002",
+    "capture.main.003",
+    "capture.main.004",
+    "capture.main.005",
+    "capture.main.006",
+    "capture.main.007"
+   ],
+   "engine": {
+    "batch_invariant": true,
+    "models": [
+     "qwen3-1.7b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 100.72999999999999,
+   "function": "rep_h100",
+   "gpu": "H100",
+   "id": "replay.f_model.001",
+   "kind": "replay",
+   "n_requests": 500,
+   "params": {},
+   "priority": 4,
+   "rule": "P5 F-model",
+   "shards": [
+    "001"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "replay"
+  },
+  {
+   "arm": "f_corpus",
+   "depends_on": [
+    "inject_stores",
+    "process.main.000",
+    "process.main.001",
+    "process.main.002",
+    "process.main.003",
+    "process.main.004",
+    "process.main.005",
+    "process.main.006",
+    "process.main.007",
+    "replay.main.000",
+    "replay.main.001",
+    "replay.main.002",
+    "replay.main.003",
+    "replay.main.004",
+    "replay.main.005",
+    "replay.main.006",
+    "replay.main.007"
+   ],
+   "distinct_from": [
+    "capture.main.000",
+    "capture.main.001",
+    "capture.main.002",
+    "capture.main.003",
+    "capture.main.004",
+    "capture.main.005",
+    "capture.main.006",
+    "capture.main.007"
+   ],
+   "engine": {
+    "batch_invariant": true,
+    "models": [
+     "qwen2.5-1.5b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 27.02,
+   "function": "rep_h100",
+   "gpu": "H100",
+   "id": "replay.f_corpus.000",
+   "kind": "replay",
+   "n_requests": 500,
+   "params": {},
+   "priority": 4,
+   "rule": "P5 F-corpus",
+   "shards": [
+    "000"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "replay"
+  },
+  {
+   "arm": "f_corpus",
+   "depends_on": [
+    "inject_stores",
+    "process.main.000",
+    "process.main.001",
+    "process.main.002",
+    "process.main.003",
+    "process.main.004",
+    "process.main.005",
+    "process.main.006",
+    "process.main.007",
+    "replay.main.000",
+    "replay.main.001",
+    "replay.main.002",
+    "replay.main.003",
+    "replay.main.004",
+    "replay.main.005",
+    "replay.main.006",
+    "replay.main.007"
+   ],
+   "distinct_from": [
+    "capture.main.000",
+    "capture.main.001",
+    "capture.main.002",
+    "capture.main.003",
+    "capture.main.004",
+    "capture.main.005",
+    "capture.main.006",
+    "capture.main.007"
+   ],
+   "engine": {
+    "batch_invariant": true,
+    "models": [
+     "qwen2.5-1.5b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 27.02,
+   "function": "rep_h100",
+   "gpu": "H100",
+   "id": "replay.f_corpus.001",
+   "kind": "replay",
+   "n_requests": 500,
+   "params": {},
+   "priority": 4,
+   "rule": "P5 F-corpus",
+   "shards": [
+    "001"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "replay"
+  },
+  {
+   "arm": "f_template",
+   "depends_on": [
+    "inject_stores",
+    "process.main.000",
+    "process.main.001",
+    "process.main.002",
+    "process.main.003",
+    "process.main.004",
+    "process.main.005",
+    "process.main.006",
+    "process.main.007"
+   ],
+   "distinct_from": [
+    "capture.main.000",
+    "capture.main.001",
+    "capture.main.002",
+    "capture.main.003",
+    "capture.main.004",
+    "capture.main.005",
+    "capture.main.006",
+    "capture.main.007"
+   ],
+   "engine": {
+    "batch_invariant": true,
+    "models": [
+     "qwen2.5-1.5b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 90.2,
+   "function": "rep_h100",
+   "gpu": "H100",
+   "id": "replay.f_template.000",
+   "kind": "replay",
+   "n_requests": 500,
+   "params": {},
+   "priority": 4,
+   "rule": "P5 F-template",
+   "shards": [
+    "000"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "replay"
+  },
+  {
+   "arm": "f_template",
+   "depends_on": [
+    "inject_stores",
+    "process.main.000",
+    "process.main.001",
+    "process.main.002",
+    "process.main.003",
+    "process.main.004",
+    "process.main.005",
+    "process.main.006",
+    "process.main.007"
+   ],
+   "distinct_from": [
+    "capture.main.000",
+    "capture.main.001",
+    "capture.main.002",
+    "capture.main.003",
+    "capture.main.004",
+    "capture.main.005",
+    "capture.main.006",
+    "capture.main.007"
+   ],
+   "engine": {
+    "batch_invariant": true,
+    "models": [
+     "qwen2.5-1.5b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 90.2,
+   "function": "rep_h100",
+   "gpu": "H100",
+   "id": "replay.f_template.001",
+   "kind": "replay",
+   "n_requests": 500,
+   "params": {},
+   "priority": 4,
+   "rule": "P5 F-template",
+   "shards": [
+    "001"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "replay"
+  },
+  {
+   "arm": "f_all",
+   "depends_on": [
+    "inject_stores",
+    "process.main.000",
+    "process.main.001",
+    "process.main.002",
+    "process.main.003",
+    "process.main.004",
+    "process.main.005",
+    "process.main.006",
+    "process.main.007"
+   ],
+   "distinct_from": [
+    "capture.main.000",
+    "capture.main.001",
+    "capture.main.002",
+    "capture.main.003",
+    "capture.main.004",
+    "capture.main.005",
+    "capture.main.006",
+    "capture.main.007"
+   ],
+   "engine": {
+    "batch_invariant": true,
+    "models": [
+     "qwen3-1.7b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 100.72999999999999,
+   "function": "rep_h100",
+   "gpu": "H100",
+   "id": "replay.f_all.000",
+   "kind": "replay",
+   "n_requests": 500,
+   "params": {},
+   "priority": 4,
+   "rule": "P5 F-all",
+   "shards": [
+    "000"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "replay"
+  },
+  {
+   "arm": "f_all",
+   "depends_on": [
+    "inject_stores",
+    "process.main.000",
+    "process.main.001",
+    "process.main.002",
+    "process.main.003",
+    "process.main.004",
+    "process.main.005",
+    "process.main.006",
+    "process.main.007"
+   ],
+   "distinct_from": [
+    "capture.main.000",
+    "capture.main.001",
+    "capture.main.002",
+    "capture.main.003",
+    "capture.main.004",
+    "capture.main.005",
+    "capture.main.006",
+    "capture.main.007"
+   ],
+   "engine": {
+    "batch_invariant": true,
+    "models": [
+     "qwen3-1.7b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 100.72999999999999,
+   "function": "rep_h100",
+   "gpu": "H100",
+   "id": "replay.f_all.001",
+   "kind": "replay",
+   "n_requests": 500,
+   "params": {},
+   "priority": 4,
+   "rule": "P5 F-all",
+   "shards": [
+    "001"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "replay"
+  },
+  {
+   "arm": "f_hardware",
+   "depends_on": [
+    "inject_stores",
+    "process.main.000",
+    "process.main.001",
+    "process.main.002",
+    "process.main.003",
+    "process.main.004",
+    "process.main.005",
+    "process.main.006",
+    "process.main.007"
+   ],
+   "distinct_from": [
+    "capture.main.000",
+    "capture.main.001",
+    "capture.main.002",
+    "capture.main.003",
+    "capture.main.004",
+    "capture.main.005",
+    "capture.main.006",
+    "capture.main.007"
+   ],
+   "engine": {
+    "batch_invariant": true,
+    "models": [
+     "qwen2.5-1.5b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 222.8,
+   "function": "rep_l4",
+   "gpu": "L4",
+   "id": "replay.f_hardware.000",
+   "kind": "replay",
+   "n_requests": 500,
+   "params": {},
+   "priority": 4,
+   "rule": "P5 F-hardware (A7 decision 2)",
+   "shards": [
+    "000"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "replay"
+  },
+  {
+   "arm": "f_hardware",
+   "depends_on": [
+    "inject_stores",
+    "process.main.000",
+    "process.main.001",
+    "process.main.002",
+    "process.main.003",
+    "process.main.004",
+    "process.main.005",
+    "process.main.006",
+    "process.main.007"
+   ],
+   "distinct_from": [
+    "capture.main.000",
+    "capture.main.001",
+    "capture.main.002",
+    "capture.main.003",
+    "capture.main.004",
+    "capture.main.005",
+    "capture.main.006",
+    "capture.main.007"
+   ],
+   "engine": {
+    "batch_invariant": true,
+    "models": [
+     "qwen2.5-1.5b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 222.8,
+   "function": "rep_l4",
+   "gpu": "L4",
+   "id": "replay.f_hardware.001",
+   "kind": "replay",
+   "n_requests": 500,
+   "params": {},
+   "priority": 4,
+   "rule": "P5 F-hardware (A7 decision 2)",
+   "shards": [
+    "001"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "replay"
+  },
+  {
+   "arm": "f_hardware_real",
+   "depends_on": [
+    "inject_stores",
+    "process.main_real.000",
+    "process.main_real.001",
+    "process.main_real.002",
+    "process.main_real.003"
+   ],
+   "distinct_from": [
+    "capture.main_real.000",
+    "capture.main_real.001",
+    "capture.main_real.002",
+    "capture.main_real.003"
+   ],
+   "engine": {
+    "batch_invariant": true,
+    "models": [
+     "qwen2.5-7b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 503.6,
+   "function": "rep_l4",
+   "gpu": "L4",
+   "id": "replay.f_hardware_real.000",
+   "kind": "replay",
+   "n_requests": 250,
+   "params": {},
+   "priority": 4,
+   "rule": "P5 F-hardware (A7 decision 2)",
+   "shards": [
+    "000"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "replay"
+  },
+  {
+   "arm": "f_hardware_real",
+   "depends_on": [
+    "inject_stores",
+    "process.main_real.000",
+    "process.main_real.001",
+    "process.main_real.002",
+    "process.main_real.003"
+   ],
+   "distinct_from": [
+    "capture.main_real.000",
+    "capture.main_real.001",
+    "capture.main_real.002",
+    "capture.main_real.003"
+   ],
+   "engine": {
+    "batch_invariant": true,
+    "models": [
+     "qwen2.5-7b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 503.6,
+   "function": "rep_l4",
+   "gpu": "L4",
+   "id": "replay.f_hardware_real.001",
+   "kind": "replay",
+   "n_requests": 250,
+   "params": {},
+   "priority": 4,
+   "rule": "P5 F-hardware (A7 decision 2)",
+   "shards": [
+    "001"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "replay"
+  },
+  {
+   "arm": "f_hardware_real",
+   "depends_on": [
+    "inject_stores",
+    "process.main_real.000",
+    "process.main_real.001",
+    "process.main_real.002",
+    "process.main_real.003"
+   ],
+   "distinct_from": [
+    "capture.main_real.000",
+    "capture.main_real.001",
+    "capture.main_real.002",
+    "capture.main_real.003"
+   ],
+   "engine": {
+    "batch_invariant": true,
+    "models": [
+     "qwen2.5-7b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 503.6,
+   "function": "rep_l4",
+   "gpu": "L4",
+   "id": "replay.f_hardware_real.002",
+   "kind": "replay",
+   "n_requests": 250,
+   "params": {},
+   "priority": 4,
+   "rule": "P5 F-hardware (A7 decision 2)",
+   "shards": [
+    "002"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "replay"
+  },
+  {
+   "arm": "f_hardware_real",
+   "depends_on": [
+    "inject_stores",
+    "process.main_real.000",
+    "process.main_real.001",
+    "process.main_real.002",
+    "process.main_real.003"
+   ],
+   "distinct_from": [
+    "capture.main_real.000",
+    "capture.main_real.001",
+    "capture.main_real.002",
+    "capture.main_real.003"
+   ],
+   "engine": {
+    "batch_invariant": true,
+    "models": [
+     "qwen2.5-7b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 503.6,
+   "function": "rep_l4",
+   "gpu": "L4",
+   "id": "replay.f_hardware_real.003",
+   "kind": "replay",
+   "n_requests": 250,
+   "params": {},
+   "priority": 4,
+   "rule": "P5 F-hardware (A7 decision 2)",
+   "shards": [
+    "003"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "replay"
+  },
+  {
+   "arm": "seqref",
+   "depends_on": [
+    "inject_stores",
+    "process.seqref.000",
+    "process.seqref.001",
+    "process.seqref.002",
+    "process.seqref.003"
+   ],
+   "distinct_from": [
+    "capture.seqref.000",
+    "capture.seqref.001",
+    "capture.seqref.002",
+    "capture.seqref.003"
+   ],
+   "engine": {
+    "batch_invariant": false,
+    "models": [
+     "qwen2.5-1.5b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 156.74,
+   "function": "rep_h100_dflt",
+   "gpu": "H100",
+   "id": "replay.seqref.000",
+   "kind": "replay",
+   "n_requests": 250,
+   "params": {},
+   "priority": 5,
+   "rule": "A5 (2) sequential reference",
+   "shards": [
+    "000"
+   ],
+   "single_engine": true,
+   "soft_deps": false,
+   "stage": "replay"
+  },
+  {
+   "arm": "seqref",
+   "depends_on": [
+    "inject_stores",
+    "process.seqref.000",
+    "process.seqref.001",
+    "process.seqref.002",
+    "process.seqref.003"
+   ],
+   "distinct_from": [
+    "capture.seqref.000",
+    "capture.seqref.001",
+    "capture.seqref.002",
+    "capture.seqref.003"
+   ],
+   "engine": {
+    "batch_invariant": false,
+    "models": [
+     "qwen2.5-1.5b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 156.74,
+   "function": "rep_h100_dflt",
+   "gpu": "H100",
+   "id": "replay.seqref.001",
+   "kind": "replay",
+   "n_requests": 250,
+   "params": {},
+   "priority": 5,
+   "rule": "A5 (2) sequential reference",
+   "shards": [
+    "001"
+   ],
+   "single_engine": true,
+   "soft_deps": false,
+   "stage": "replay"
+  },
+  {
+   "arm": "seqref",
+   "depends_on": [
+    "inject_stores",
+    "process.seqref.000",
+    "process.seqref.001",
+    "process.seqref.002",
+    "process.seqref.003"
+   ],
+   "distinct_from": [
+    "capture.seqref.000",
+    "capture.seqref.001",
+    "capture.seqref.002",
+    "capture.seqref.003"
+   ],
+   "engine": {
+    "batch_invariant": false,
+    "models": [
+     "qwen2.5-1.5b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 156.74,
+   "function": "rep_h100_dflt",
+   "gpu": "H100",
+   "id": "replay.seqref.002",
+   "kind": "replay",
+   "n_requests": 250,
+   "params": {},
+   "priority": 5,
+   "rule": "A5 (2) sequential reference",
+   "shards": [
+    "002"
+   ],
+   "single_engine": true,
+   "soft_deps": false,
+   "stage": "replay"
+  },
+  {
+   "arm": "seqref",
+   "depends_on": [
+    "inject_stores",
+    "process.seqref.000",
+    "process.seqref.001",
+    "process.seqref.002",
+    "process.seqref.003"
+   ],
+   "distinct_from": [
+    "capture.seqref.000",
+    "capture.seqref.001",
+    "capture.seqref.002",
+    "capture.seqref.003"
+   ],
+   "engine": {
+    "batch_invariant": false,
+    "models": [
+     "qwen2.5-1.5b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 156.74,
+   "function": "rep_h100_dflt",
+   "gpu": "H100",
+   "id": "replay.seqref.003",
+   "kind": "replay",
+   "n_requests": 250,
+   "params": {},
+   "priority": 5,
+   "rule": "A5 (2) sequential reference",
+   "shards": [
+    "003"
+   ],
+   "single_engine": true,
+   "soft_deps": false,
+   "stage": "replay"
+  },
+  {
+   "arm": "r_conc",
+   "depends_on": [
+    "inject_stores",
+    "process.r_conc.000",
+    "process.r_conc.001"
+   ],
+   "distinct_from": [
+    "capture.r_conc.000",
+    "capture.r_conc.001"
+   ],
+   "engine": {
+    "batch_invariant": false,
+    "models": [
+     "qwen2.5-1.5b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 293.48,
+   "function": "rep_h100_dflt",
+   "gpu": "H100",
+   "id": "replay.r_conc.000",
+   "kind": "replay",
+   "n_requests": 500,
+   "params": {},
+   "priority": 5,
+   "rule": "P5b R-conc",
+   "shards": [
+    "000"
+   ],
+   "single_engine": true,
+   "soft_deps": false,
+   "stage": "replay"
+  },
+  {
+   "arm": "r_conc",
+   "depends_on": [
+    "inject_stores",
+    "process.r_conc.000",
+    "process.r_conc.001"
+   ],
+   "distinct_from": [
+    "capture.r_conc.000",
+    "capture.r_conc.001"
+   ],
+   "engine": {
+    "batch_invariant": false,
+    "models": [
+     "qwen2.5-1.5b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 293.48,
+   "function": "rep_h100_dflt",
+   "gpu": "H100",
+   "id": "replay.r_conc.001",
+   "kind": "replay",
+   "n_requests": 500,
+   "params": {},
+   "priority": 5,
+   "rule": "P5b R-conc",
+   "shards": [
+    "001"
+   ],
+   "single_engine": true,
+   "soft_deps": false,
+   "stage": "replay"
+  },
+  {
+   "arm": "r_conc_real",
+   "depends_on": [
+    "inject_stores",
+    "process.r_conc_real.000",
+    "process.r_conc_real.001",
+    "process.r_conc_real.002",
+    "process.r_conc_real.003"
+   ],
+   "distinct_from": [
+    "capture.r_conc_real.000",
+    "capture.r_conc_real.001",
+    "capture.r_conc_real.002",
+    "capture.r_conc_real.003"
+   ],
+   "engine": {
+    "batch_invariant": false,
+    "models": [
+     "qwen2.5-7b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 427.04,
+   "function": "rep_h100_dflt",
+   "gpu": "H100",
+   "id": "replay.r_conc_real.000",
+   "kind": "replay",
+   "n_requests": 250,
+   "params": {},
+   "priority": 5,
+   "rule": "P5b R-conc",
+   "shards": [
+    "000"
+   ],
+   "single_engine": true,
+   "soft_deps": false,
+   "stage": "replay"
+  },
+  {
+   "arm": "r_conc_real",
+   "depends_on": [
+    "inject_stores",
+    "process.r_conc_real.000",
+    "process.r_conc_real.001",
+    "process.r_conc_real.002",
+    "process.r_conc_real.003"
+   ],
+   "distinct_from": [
+    "capture.r_conc_real.000",
+    "capture.r_conc_real.001",
+    "capture.r_conc_real.002",
+    "capture.r_conc_real.003"
+   ],
+   "engine": {
+    "batch_invariant": false,
+    "models": [
+     "qwen2.5-7b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 427.04,
+   "function": "rep_h100_dflt",
+   "gpu": "H100",
+   "id": "replay.r_conc_real.001",
+   "kind": "replay",
+   "n_requests": 250,
+   "params": {},
+   "priority": 5,
+   "rule": "P5b R-conc",
+   "shards": [
+    "001"
+   ],
+   "single_engine": true,
+   "soft_deps": false,
+   "stage": "replay"
+  },
+  {
+   "arm": "r_conc_real",
+   "depends_on": [
+    "inject_stores",
+    "process.r_conc_real.000",
+    "process.r_conc_real.001",
+    "process.r_conc_real.002",
+    "process.r_conc_real.003"
+   ],
+   "distinct_from": [
+    "capture.r_conc_real.000",
+    "capture.r_conc_real.001",
+    "capture.r_conc_real.002",
+    "capture.r_conc_real.003"
+   ],
+   "engine": {
+    "batch_invariant": false,
+    "models": [
+     "qwen2.5-7b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 427.04,
+   "function": "rep_h100_dflt",
+   "gpu": "H100",
+   "id": "replay.r_conc_real.002",
+   "kind": "replay",
+   "n_requests": 250,
+   "params": {},
+   "priority": 5,
+   "rule": "P5b R-conc",
+   "shards": [
+    "002"
+   ],
+   "single_engine": true,
+   "soft_deps": false,
+   "stage": "replay"
+  },
+  {
+   "arm": "r_conc_real",
+   "depends_on": [
+    "inject_stores",
+    "process.r_conc_real.000",
+    "process.r_conc_real.001",
+    "process.r_conc_real.002",
+    "process.r_conc_real.003"
+   ],
+   "distinct_from": [
+    "capture.r_conc_real.000",
+    "capture.r_conc_real.001",
+    "capture.r_conc_real.002",
+    "capture.r_conc_real.003"
+   ],
+   "engine": {
+    "batch_invariant": false,
+    "models": [
+     "qwen2.5-7b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 427.04,
+   "function": "rep_h100_dflt",
+   "gpu": "H100",
+   "id": "replay.r_conc_real.003",
+   "kind": "replay",
+   "n_requests": 250,
+   "params": {},
+   "priority": 5,
+   "rule": "P5b R-conc",
+   "shards": [
+    "003"
+   ],
+   "single_engine": true,
+   "soft_deps": false,
+   "stage": "replay"
+  },
+  {
+   "arm": "seqref_real",
+   "depends_on": [
+    "inject_stores",
+    "process.seqref_real.000",
+    "process.seqref_real.001",
+    "process.seqref_real.002",
+    "process.seqref_real.003"
+   ],
+   "distinct_from": [
+    "capture.seqref_real.000",
+    "capture.seqref_real.001",
+    "capture.seqref_real.002",
+    "capture.seqref_real.003"
+   ],
+   "engine": {
+    "batch_invariant": false,
+    "models": [
+     "qwen2.5-7b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 427.04,
+   "function": "rep_h100_dflt",
+   "gpu": "H100",
+   "id": "replay.seqref_real.000",
+   "kind": "replay",
+   "n_requests": 250,
+   "params": {},
+   "priority": 5,
+   "rule": "P5b sequential reference, M-real (A10 D2)",
+   "shards": [
+    "000"
+   ],
+   "single_engine": true,
+   "soft_deps": false,
+   "stage": "replay"
+  },
+  {
+   "arm": "seqref_real",
+   "depends_on": [
+    "inject_stores",
+    "process.seqref_real.000",
+    "process.seqref_real.001",
+    "process.seqref_real.002",
+    "process.seqref_real.003"
+   ],
+   "distinct_from": [
+    "capture.seqref_real.000",
+    "capture.seqref_real.001",
+    "capture.seqref_real.002",
+    "capture.seqref_real.003"
+   ],
+   "engine": {
+    "batch_invariant": false,
+    "models": [
+     "qwen2.5-7b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 427.04,
+   "function": "rep_h100_dflt",
+   "gpu": "H100",
+   "id": "replay.seqref_real.001",
+   "kind": "replay",
+   "n_requests": 250,
+   "params": {},
+   "priority": 5,
+   "rule": "P5b sequential reference, M-real (A10 D2)",
+   "shards": [
+    "001"
+   ],
+   "single_engine": true,
+   "soft_deps": false,
+   "stage": "replay"
+  },
+  {
+   "arm": "seqref_real",
+   "depends_on": [
+    "inject_stores",
+    "process.seqref_real.000",
+    "process.seqref_real.001",
+    "process.seqref_real.002",
+    "process.seqref_real.003"
+   ],
+   "distinct_from": [
+    "capture.seqref_real.000",
+    "capture.seqref_real.001",
+    "capture.seqref_real.002",
+    "capture.seqref_real.003"
+   ],
+   "engine": {
+    "batch_invariant": false,
+    "models": [
+     "qwen2.5-7b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 427.04,
+   "function": "rep_h100_dflt",
+   "gpu": "H100",
+   "id": "replay.seqref_real.002",
+   "kind": "replay",
+   "n_requests": 250,
+   "params": {},
+   "priority": 5,
+   "rule": "P5b sequential reference, M-real (A10 D2)",
+   "shards": [
+    "002"
+   ],
+   "single_engine": true,
+   "soft_deps": false,
+   "stage": "replay"
+  },
+  {
+   "arm": "seqref_real",
+   "depends_on": [
+    "inject_stores",
+    "process.seqref_real.000",
+    "process.seqref_real.001",
+    "process.seqref_real.002",
+    "process.seqref_real.003"
+   ],
+   "distinct_from": [
+    "capture.seqref_real.000",
+    "capture.seqref_real.001",
+    "capture.seqref_real.002",
+    "capture.seqref_real.003"
+   ],
+   "engine": {
+    "batch_invariant": false,
+    "models": [
+     "qwen2.5-7b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 427.04,
+   "function": "rep_h100_dflt",
+   "gpu": "H100",
+   "id": "replay.seqref_real.003",
+   "kind": "replay",
+   "n_requests": 250,
+   "params": {},
+   "priority": 5,
+   "rule": "P5b sequential reference, M-real (A10 D2)",
+   "shards": [
+    "003"
+   ],
+   "single_engine": true,
+   "soft_deps": false,
+   "stage": "replay"
+  },
+  {
+   "arm": "seqref_real_nopc",
+   "depends_on": [
+    "inject_stores",
+    "process.seqref_real_nopc.000",
+    "process.seqref_real_nopc.001",
+    "process.seqref_real_nopc.002",
+    "process.seqref_real_nopc.003"
+   ],
+   "distinct_from": [
+    "capture.seqref_real_nopc.000",
+    "capture.seqref_real_nopc.001",
+    "capture.seqref_real_nopc.002",
+    "capture.seqref_real_nopc.003"
+   ],
+   "engine": {
+    "batch_invariant": false,
+    "flags": {
+     "prefix_caching": false
+    },
+    "models": [
+     "qwen2.5-7b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 427.04,
+   "function": "rep_h100_dflt",
+   "gpu": "H100",
+   "id": "replay.seqref_real_nopc.000",
+   "kind": "replay",
+   "n_requests": 250,
+   "params": {},
+   "priority": 5,
+   "rule": "P5b cache-state control, M-real (A12 D1; the A11 D6 arm, prefix caching off)",
+   "shards": [
+    "000"
+   ],
+   "single_engine": true,
+   "soft_deps": false,
+   "stage": "replay"
+  },
+  {
+   "arm": "seqref_real_nopc",
+   "depends_on": [
+    "inject_stores",
+    "process.seqref_real_nopc.000",
+    "process.seqref_real_nopc.001",
+    "process.seqref_real_nopc.002",
+    "process.seqref_real_nopc.003"
+   ],
+   "distinct_from": [
+    "capture.seqref_real_nopc.000",
+    "capture.seqref_real_nopc.001",
+    "capture.seqref_real_nopc.002",
+    "capture.seqref_real_nopc.003"
+   ],
+   "engine": {
+    "batch_invariant": false,
+    "flags": {
+     "prefix_caching": false
+    },
+    "models": [
+     "qwen2.5-7b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 427.04,
+   "function": "rep_h100_dflt",
+   "gpu": "H100",
+   "id": "replay.seqref_real_nopc.001",
+   "kind": "replay",
+   "n_requests": 250,
+   "params": {},
+   "priority": 5,
+   "rule": "P5b cache-state control, M-real (A12 D1; the A11 D6 arm, prefix caching off)",
+   "shards": [
+    "001"
+   ],
+   "single_engine": true,
+   "soft_deps": false,
+   "stage": "replay"
+  },
+  {
+   "arm": "seqref_real_nopc",
+   "depends_on": [
+    "inject_stores",
+    "process.seqref_real_nopc.000",
+    "process.seqref_real_nopc.001",
+    "process.seqref_real_nopc.002",
+    "process.seqref_real_nopc.003"
+   ],
+   "distinct_from": [
+    "capture.seqref_real_nopc.000",
+    "capture.seqref_real_nopc.001",
+    "capture.seqref_real_nopc.002",
+    "capture.seqref_real_nopc.003"
+   ],
+   "engine": {
+    "batch_invariant": false,
+    "flags": {
+     "prefix_caching": false
+    },
+    "models": [
+     "qwen2.5-7b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 427.04,
+   "function": "rep_h100_dflt",
+   "gpu": "H100",
+   "id": "replay.seqref_real_nopc.002",
+   "kind": "replay",
+   "n_requests": 250,
+   "params": {},
+   "priority": 5,
+   "rule": "P5b cache-state control, M-real (A12 D1; the A11 D6 arm, prefix caching off)",
+   "shards": [
+    "002"
+   ],
+   "single_engine": true,
+   "soft_deps": false,
+   "stage": "replay"
+  },
+  {
+   "arm": "seqref_real_nopc",
+   "depends_on": [
+    "inject_stores",
+    "process.seqref_real_nopc.000",
+    "process.seqref_real_nopc.001",
+    "process.seqref_real_nopc.002",
+    "process.seqref_real_nopc.003"
+   ],
+   "distinct_from": [
+    "capture.seqref_real_nopc.000",
+    "capture.seqref_real_nopc.001",
+    "capture.seqref_real_nopc.002",
+    "capture.seqref_real_nopc.003"
+   ],
+   "engine": {
+    "batch_invariant": false,
+    "flags": {
+     "prefix_caching": false
+    },
+    "models": [
+     "qwen2.5-7b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 427.04,
+   "function": "rep_h100_dflt",
+   "gpu": "H100",
+   "id": "replay.seqref_real_nopc.003",
+   "kind": "replay",
+   "n_requests": 250,
+   "params": {},
+   "priority": 5,
+   "rule": "P5b cache-state control, M-real (A12 D1; the A11 D6 arm, prefix caching off)",
+   "shards": [
+    "003"
+   ],
+   "single_engine": true,
+   "soft_deps": false,
+   "stage": "replay"
+  },
+  {
+   "arm": "r_seed",
+   "depends_on": [
+    "inject_stores",
+    "process.r_seed.000",
+    "process.r_seed.001",
+    "process.r_seed.002",
+    "process.r_seed.003"
+   ],
+   "distinct_from": [
+    "capture.r_seed.000",
+    "capture.r_seed.001",
+    "capture.r_seed.002",
+    "capture.r_seed.003"
+   ],
+   "engine": {
+    "batch_invariant": true,
+    "models": [
+     "qwen2.5-1.5b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 407.96000000000004,
+   "function": "rep_h100",
+   "gpu": "H100",
+   "id": "replay.r_seed.000",
+   "kind": "replay",
+   "n_requests": 250,
+   "params": {},
+   "priority": 5,
+   "rule": "P5b R-seed",
+   "shards": [
+    "000"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "replay"
+  },
+  {
+   "arm": "r_seed",
+   "depends_on": [
+    "inject_stores",
+    "process.r_seed.000",
+    "process.r_seed.001",
+    "process.r_seed.002",
+    "process.r_seed.003"
+   ],
+   "distinct_from": [
+    "capture.r_seed.000",
+    "capture.r_seed.001",
+    "capture.r_seed.002",
+    "capture.r_seed.003"
+   ],
+   "engine": {
+    "batch_invariant": true,
+    "models": [
+     "qwen2.5-1.5b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 407.96000000000004,
+   "function": "rep_h100",
+   "gpu": "H100",
+   "id": "replay.r_seed.001",
+   "kind": "replay",
+   "n_requests": 250,
+   "params": {},
+   "priority": 5,
+   "rule": "P5b R-seed",
+   "shards": [
+    "001"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "replay"
+  },
+  {
+   "arm": "r_seed",
+   "depends_on": [
+    "inject_stores",
+    "process.r_seed.000",
+    "process.r_seed.001",
+    "process.r_seed.002",
+    "process.r_seed.003"
+   ],
+   "distinct_from": [
+    "capture.r_seed.000",
+    "capture.r_seed.001",
+    "capture.r_seed.002",
+    "capture.r_seed.003"
+   ],
+   "engine": {
+    "batch_invariant": true,
+    "models": [
+     "qwen2.5-1.5b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 407.96000000000004,
+   "function": "rep_h100",
+   "gpu": "H100",
+   "id": "replay.r_seed.002",
+   "kind": "replay",
+   "n_requests": 250,
+   "params": {},
+   "priority": 5,
+   "rule": "P5b R-seed",
+   "shards": [
+    "002"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "replay"
+  },
+  {
+   "arm": "r_seed",
+   "depends_on": [
+    "inject_stores",
+    "process.r_seed.000",
+    "process.r_seed.001",
+    "process.r_seed.002",
+    "process.r_seed.003"
+   ],
+   "distinct_from": [
+    "capture.r_seed.000",
+    "capture.r_seed.001",
+    "capture.r_seed.002",
+    "capture.r_seed.003"
+   ],
+   "engine": {
+    "batch_invariant": true,
+    "models": [
+     "qwen2.5-1.5b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 407.96000000000004,
+   "function": "rep_h100",
+   "gpu": "H100",
+   "id": "replay.r_seed.003",
+   "kind": "replay",
+   "n_requests": 250,
+   "params": {},
+   "priority": 5,
+   "rule": "P5b R-seed",
+   "shards": [
+    "003"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "replay"
+  },
+  {
+   "arm": "p4",
+   "depends_on": [
+    "inject_stores",
+    "process.main.000",
+    "process.main.001",
+    "process.main.002",
+    "process.main.003",
+    "process.main.004",
+    "process.main.005",
+    "process.main.006",
+    "process.main.007",
+    "inject_split",
+    "replay.main.000",
+    "replay.main.001",
+    "replay.main.002",
+    "replay.main.003",
+    "replay.main.004",
+    "replay.main.005",
+    "replay.main.006",
+    "replay.main.007",
+    "replay.f_model.000",
+    "replay.f_model.001"
+   ],
+   "distinct_from": [
+    "capture.main.000",
+    "capture.main.001",
+    "capture.main.002",
+    "capture.main.003",
+    "capture.main.004",
+    "capture.main.005",
+    "capture.main.006",
+    "capture.main.007"
+   ],
+   "engine": {
+    "batch_invariant": true,
+    "lazy": true,
+    "models": [
+     "qwen2.5-1.5b",
+     "qwen3-1.7b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 20.0,
+   "function": "rep_h100",
+   "gpu": "H100",
+   "id": "replay.p4.000",
+   "kind": "replay",
+   "n_requests": 500,
+   "params": {},
+   "priority": 6,
+   "rule": "P4",
+   "shards": [
+    "000"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "replay"
+  },
+  {
+   "arm": "p4",
+   "depends_on": [
+    "inject_stores",
+    "process.main.000",
+    "process.main.001",
+    "process.main.002",
+    "process.main.003",
+    "process.main.004",
+    "process.main.005",
+    "process.main.006",
+    "process.main.007",
+    "inject_split",
+    "replay.main.000",
+    "replay.main.001",
+    "replay.main.002",
+    "replay.main.003",
+    "replay.main.004",
+    "replay.main.005",
+    "replay.main.006",
+    "replay.main.007",
+    "replay.f_model.000",
+    "replay.f_model.001"
+   ],
+   "distinct_from": [
+    "capture.main.000",
+    "capture.main.001",
+    "capture.main.002",
+    "capture.main.003",
+    "capture.main.004",
+    "capture.main.005",
+    "capture.main.006",
+    "capture.main.007"
+   ],
+   "engine": {
+    "batch_invariant": true,
+    "lazy": true,
+    "models": [
+     "qwen2.5-1.5b",
+     "qwen3-1.7b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 20.0,
+   "function": "rep_h100",
+   "gpu": "H100",
+   "id": "replay.p4.001",
+   "kind": "replay",
+   "n_requests": 500,
+   "params": {},
+   "priority": 6,
+   "rule": "P4",
+   "shards": [
+    "001"
+   ],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "replay"
+  },
+  {
+   "arm": "p3,p3_tenant",
+   "depends_on": [
+    "inject_stores",
+    "ledger.main.t0",
+    "ledger.main.t0u",
+    "ledger.main.t1",
+    "ledger.main.t2",
+    "replay.main.000",
+    "replay.main.001",
+    "replay.main.002",
+    "replay.main.003",
+    "replay.main.004",
+    "replay.main.005",
+    "replay.main.006",
+    "replay.main.007",
+    "process.main.000",
+    "process.main.001",
+    "process.main.002",
+    "process.main.003",
+    "process.main.004",
+    "process.main.005",
+    "process.main.006",
+    "process.main.007",
+    "process.main_real.000",
+    "process.main_real.001",
+    "process.main_real.002",
+    "process.main_real.003",
+    "process.r_conc.000",
+    "process.r_conc.001",
+    "process.r_conc_real.000",
+    "process.r_conc_real.001",
+    "process.r_conc_real.002",
+    "process.r_conc_real.003",
+    "process.r_seed.000",
+    "process.r_seed.001",
+    "process.r_seed.002",
+    "process.r_seed.003",
+    "process.seqref.000",
+    "process.seqref.001",
+    "process.seqref.002",
+    "process.seqref.003",
+    "process.seqref_real.000",
+    "process.seqref_real.001",
+    "process.seqref_real.002",
+    "process.seqref_real.003",
+    "process.seqref_real_nopc.000",
+    "process.seqref_real_nopc.001",
+    "process.seqref_real_nopc.002",
+    "process.seqref_real_nopc.003",
+    "inject_split"
+   ],
+   "distinct_from": [
+    "capture.main.000",
+    "capture.main.001",
+    "capture.main.002",
+    "capture.main.003",
+    "capture.main.004",
+    "capture.main.005",
+    "capture.main.006",
+    "capture.main.007"
+   ],
+   "engine": {
+    "batch_invariant": true,
+    "models": [
+     "qwen2.5-1.5b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 540.4,
+   "function": "rep_h100",
+   "gpu": "H100",
+   "id": "p3.tenant",
+   "kind": "p3",
+   "n_requests": 1000,
+   "params": {
+    "arms": [
+     "p3",
+     "p3_tenant"
+    ],
+    "condition": "tenant"
+   },
+   "priority": 7,
+   "rule": "P3 erasure",
+   "shards": [],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "post"
+  },
+  {
+   "arm": "p3,p3_user",
+   "depends_on": [
+    "inject_stores",
+    "ledger.main.t0",
+    "ledger.main.t0u",
+    "ledger.main.t1",
+    "ledger.main.t2",
+    "replay.main.000",
+    "replay.main.001",
+    "replay.main.002",
+    "replay.main.003",
+    "replay.main.004",
+    "replay.main.005",
+    "replay.main.006",
+    "replay.main.007",
+    "process.main.000",
+    "process.main.001",
+    "process.main.002",
+    "process.main.003",
+    "process.main.004",
+    "process.main.005",
+    "process.main.006",
+    "process.main.007",
+    "process.main_real.000",
+    "process.main_real.001",
+    "process.main_real.002",
+    "process.main_real.003",
+    "process.r_conc.000",
+    "process.r_conc.001",
+    "process.r_conc_real.000",
+    "process.r_conc_real.001",
+    "process.r_conc_real.002",
+    "process.r_conc_real.003",
+    "process.r_seed.000",
+    "process.r_seed.001",
+    "process.r_seed.002",
+    "process.r_seed.003",
+    "process.seqref.000",
+    "process.seqref.001",
+    "process.seqref.002",
+    "process.seqref.003",
+    "process.seqref_real.000",
+    "process.seqref_real.001",
+    "process.seqref_real.002",
+    "process.seqref_real.003",
+    "process.seqref_real_nopc.000",
+    "process.seqref_real_nopc.001",
+    "process.seqref_real_nopc.002",
+    "process.seqref_real_nopc.003",
+    "inject_split"
+   ],
+   "distinct_from": [
+    "capture.main.000",
+    "capture.main.001",
+    "capture.main.002",
+    "capture.main.003",
+    "capture.main.004",
+    "capture.main.005",
+    "capture.main.006",
+    "capture.main.007"
+   ],
+   "engine": {
+    "batch_invariant": true,
+    "models": [
+     "qwen2.5-1.5b"
+    ]
+   },
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 540.4,
+   "function": "rep_h100",
+   "gpu": "H100",
+   "id": "p3.user",
+   "kind": "p3",
+   "n_requests": 1000,
+   "params": {
+    "arms": [
+     "p3",
+     "p3_user"
+    ],
+    "condition": "user"
+   },
+   "priority": 7,
+   "rule": "P3 erasure",
+   "shards": [],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "post"
+  },
+  {
+   "arm": null,
+   "depends_on": [
+    "ledger.main.t0",
+    "ledger.main.t0u",
+    "ledger.main.t1",
+    "ledger.main.t2"
+   ],
+   "distinct_from": [],
+   "engine": null,
+   "est_cpu_s": 15,
+   "est_gpu_s": 0.0,
+   "function": "cpu",
+   "gpu": null,
+   "id": "p6",
+   "kind": "p6",
+   "n_requests": 0,
+   "params": {},
+   "priority": 7,
+   "rule": "P6 tamper evidence",
+   "shards": [],
+   "single_engine": false,
+   "soft_deps": false,
+   "stage": "post"
+  },
+  {
+   "arm": null,
+   "depends_on": [
+    "prepare",
+    "capture.main.000",
+    "process.main.000",
+    "capture.main.001",
+    "process.main.001",
+    "capture.main.002",
+    "process.main.002",
+    "capture.main.003",
+    "process.main.003",
+    "capture.main.004",
+    "process.main.004",
+    "capture.main.005",
+    "process.main.005",
+    "capture.main.006",
+    "process.main.006",
+    "capture.main.007",
+    "process.main.007",
+    "capture.main_real.000",
+    "process.main_real.000",
+    "capture.main_real.001",
+    "process.main_real.001",
+    "capture.main_real.002",
+    "process.main_real.002",
+    "capture.main_real.003",
+    "process.main_real.003",
+    "capture.r_conc.000",
+    "process.r_conc.000",
+    "capture.r_conc.001",
+    "process.r_conc.001",
+    "capture.r_conc_real.000",
+    "process.r_conc_real.000",
+    "capture.r_conc_real.001",
+    "process.r_conc_real.001",
+    "capture.r_conc_real.002",
+    "process.r_conc_real.002",
+    "capture.r_conc_real.003",
+    "process.r_conc_real.003",
+    "capture.r_seed.000",
+    "process.r_seed.000",
+    "capture.r_seed.001",
+    "process.r_seed.001",
+    "capture.r_seed.002",
+    "process.r_seed.002",
+    "capture.r_seed.003",
+    "process.r_seed.003",
+    "capture.seqref.000",
+    "process.seqref.000",
+    "capture.seqref.001",
+    "process.seqref.001",
+    "capture.seqref.002",
+    "process.seqref.002",
+    "capture.seqref.003",
+    "process.seqref.003",
+    "capture.seqref_real.000",
+    "process.seqref_real.000",
+    "capture.seqref_real.001",
+    "process.seqref_real.001",
+    "capture.seqref_real.002",
+    "process.seqref_real.002",
+    "capture.seqref_real.003",
+    "process.seqref_real.003",
+    "capture.seqref_real_nopc.000",
+    "process.seqref_real_nopc.000",
+    "capture.seqref_real_nopc.001",
+    "process.seqref_real_nopc.001",
+    "capture.seqref_real_nopc.002",
+    "process.seqref_real_nopc.002",
+    "capture.seqref_real_nopc.003",
+    "process.seqref_real_nopc.003",
+    "p0.p0_det.000.A",
+    "p0.p0_det.000.B",
+    "p0.p0_det.000.C",
+    "p0.p0_real.000.A",
+    "p0.p0_real.000.B",
+    "p0.p0_real.000.C",
+    "p0.p0_real.001.A",
+    "p0.p0_real.001.B",
+    "p0.p0_real.001.C",
+    "inject_stores",
+    "ledger.main.t0",
+    "ledger.main.t0u",
+    "ledger.main.t1",
+    "ledger.main.t2",
+    "inject_split",
+    "replay.main.000",
+    "replay.main.001",
+    "replay.main.002",
+    "replay.main.003",
+    "replay.main.004",
+    "replay.main.005",
+    "replay.main.006",
+    "replay.main.007",
+    "replay.main_real.000",
+    "replay.main_real.001",
+    "replay.main_real.002",
+    "replay.main_real.003",
+    "replay.f_model.000",
+    "replay.f_model.001",
+    "replay.f_corpus.000",
+    "replay.f_corpus.001",
+    "replay.f_template.000",
+    "replay.f_template.001",
+    "replay.f_all.000",
+    "replay.f_all.001",
+    "replay.f_hardware.000",
+    "replay.f_hardware.001",
+    "replay.f_hardware_real.000",
+    "replay.f_hardware_real.001",
+    "replay.f_hardware_real.002",
+    "replay.f_hardware_real.003",
+    "replay.seqref.000",
+    "replay.seqref.001",
+    "replay.seqref.002",
+    "replay.seqref.003",
+    "replay.r_conc.000",
+    "replay.r_conc.001",
+    "replay.r_conc_real.000",
+    "replay.r_conc_real.001",
+    "replay.r_conc_real.002",
+    "replay.r_conc_real.003",
+    "replay.seqref_real.000",
+    "replay.seqref_real.001",
+    "replay.seqref_real.002",
+    "replay.seqref_real.003",
+    "replay.seqref_real_nopc.000",
+    "replay.seqref_real_nopc.001",
+    "replay.seqref_real_nopc.002",
+    "replay.seqref_real_nopc.003",
+    "replay.r_seed.000",
+    "replay.r_seed.001",
+    "replay.r_seed.002",
+    "replay.r_seed.003",
+    "replay.p4.000",
+    "replay.p4.001",
+    "p3.tenant",
+    "p3.user",
+    "p6"
+   ],
+   "distinct_from": [],
+   "engine": null,
+   "est_cpu_s": 0.0,
+   "est_gpu_s": 2277.0,
+   "function": "aux_l4",
+   "gpu": "L4",
+   "id": "score",
+   "kind": "score",
+   "n_requests": 0,
+   "params": {},
+   "priority": 8,
+   "rule": "scores, P0 tables, byte tables, summary",
+   "shards": [],
+   "single_engine": false,
+   "soft_deps": true,
+   "stage": "score"
+  }
+ ],
+ "seed": 20261114,
+ "smoke": false,
+ "smoke_k": null
+}

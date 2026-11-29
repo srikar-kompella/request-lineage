@@ -1,0 +1,90 @@
+1. Attributes present in the stored T0 records (4,000 records, 4800 chat spans)
+   resource: lineage.capture.task_id (4000), lineage.engine.batch_invariant (4000), lineage.engine.layout (4000), lineage.hardware.driver (4000), lineage.hardware.gpu_class (4000), lineage.model.revision (4000), lineage.request.id (4000), lineage.tenant.id (4000), lineage.tenant.policy_version (4000), lineage.user.id (4000)
+   chat span: gen_ai.operation.name (4800), gen_ai.prompt.name (4800), gen_ai.prompt.version (4800), gen_ai.request.max_tokens (4800), gen_ai.request.model (4800), gen_ai.request.seed (4800), gen_ai.request.temperature (4800), gen_ai.request.top_p (4800), gen_ai.response.finish_reasons (4800), gen_ai.response.model (4800), gen_ai.usage.input_tokens (4800), gen_ai.usage.output_tokens (4800), lineage.evidence.origin (4800), lineage.guardrail.decision (4800), lineage.guardrail.ruleset_version (4800), lineage.output.sha256 (4800), lineage.prompt.sha256 (4800)
+   - engine name: missing
+   - engine version: missing
+   - serving mode (batch-invariant flag): held (resource)  [lineage.engine.batch_invariant = true]
+   - in-flight setting: held only as a harness code ('c' = batch-invariant, 16 in flight; the number is not in the record)  [lineage.engine.layout = "c"]
+   - prefix-cache flag: missing
+   - temperature: held (chat span, value the client sent)  [gen_ai.request.temperature = 0.0]
+   - top_p: held (chat span, value the client sent)  [gen_ai.request.top_p = 1.0]
+   - max_tokens: held (chat span)  [gen_ai.request.max_tokens = 256]
+   - seed: held (chat span)  [gen_ai.request.seed = 301035696]
+   - repetition_penalty (applied by the engine from generation_config.json): missing
+   - top_k (applied by the engine from generation_config.json): missing
+   - GPU class: held (resource)  [lineage.hardware.gpu_class = "H100"]
+   - GPU driver version: held (resource)  [lineage.hardware.driver = "610.57.04"]
+   - model revision: held (resource)  [lineage.model.revision = "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"]
+   - parser / template-engine (application) version: missing, and in no file of the run
+   - chat-template digest: missing, and in no file of the run
+
+2. Values in the engine records of the main capture (one line per distinct combination; count = capture containers; 8 shards ran in these)
+   3 containers: engine vllm 0.33.0; batch_invariant_actual True; in_flight 16; prefix caching (from log) True;
+      generation_config.json defaults applied by the engine {"repetition_penalty": 1.1, "temperature": 0.7, "top_k": 20, "top_p": 0.8}; decoding sent by the client {"temperature": 0.0, "top_p": 1.0} plus max_tokens and seed per request;
+      GPU NVIDIA H100 80GB HBM3, driver 610.57.04
+   Effective decoding of a main-arm call therefore: temperature 0.0, top_p 1.0, max_tokens 256, seed as sent (client values
+   override the defaults); top_k 20 and repetition_penalty 1.1 from the model's generation_config.json (the client sent neither).
+   Not in any file of this copy of the run: a version of the harness code that assembles prompts and parses tool calls
+   (sidecars give only python 3.11.12 and the vLLM version), the transformers / jinja2 versions, and the chat template or its digest.
+
+3. Re-projection. Added attributes (record's own style):
+   resource (once per request): lineage.engine.name, lineage.engine.version, lineage.engine.in_flight (int),
+     lineage.engine.prefix_caching (bool), lineage.app.version (40-hex placeholder), lineage.prompt.chat_template.sha256 (64-hex placeholder)
+   each chat span: gen_ai.request.top_k (int, the registry's name), lineage.request.repetition_penalty (double)
+   example resource after completion: {"lineage.app.version":"0000000000000000000000000000000000000000","lineage.capture.task_id":"ta-01M7JXS531CAF09ZMXJK5VQCDR","lineage.engine.batch_invariant":true,"lineage.engine.in_flight":16,"lineage.engine.layout":"c","lineage.engine.name":"vllm","lineage.engine.prefix_caching":true,"lineage.engine.version":"0.33.0","lineage.hardware.driver":"610.57.04","lineage.hardware.gpu_class":"H100","lineage.model.revision":"989aa7980e4cf806f80c7fef2b1adb7bc71aa306","lineage.prompt.chat_template.sha256":"0000000000000000000000000000000000000000000000000000000000000000","lineage.request.id":"r00000","lineage.tenant.id":"B","lineage.tenant.policy_version":"B-policy-2026-09","lineage.user.id":"uB0003"}
+
+   tier t0 (n = 4000)
+     canonical JSON record: before mean  1678.2  median  1524.5  p99  2532  max  2532
+                            after  mean  2058.6  median  1891.5  p99  2966  max  2966
+       added per request: mean 380.4, by number of model calls: 367 bytes x 3200 requests, 434 bytes x 800 requests
+     OTLP protobuf:         before mean  1797.0  median  1637.5  p99  2678  max  2678
+                            after  mean  2199.4  median  2024.5  p99  3142  max  3142
+       added per request: mean 402.4, 387 x 3200, 464 x 800
+     stored (record + blobs): before mean  1678.2  median  1524.5  p99  2532  max  2532
+                              after  mean  2058.6  median  1891.5  p99  2966  max  2966
+
+   tier t0u (n = 4000)
+     canonical JSON record: before mean  1902.2  median  1748.5  p99  2756  max  2756
+                            after  mean  2282.6  median  2115.5  p99  3190  max  3190
+       added per request: mean 380.4, by number of model calls: 367 bytes x 3200 requests, 434 bytes x 800 requests
+     OTLP protobuf:         before mean  2050.0  median  1890.5  p99  2931  max  2931
+                            after  mean  2452.4  median  2277.5  p99  3395  max  3395
+       added per request: mean 402.4, 387 x 3200, 464 x 800
+     stored (record + blobs): before mean  2022.0  median  2013.0  p99  2843  max  3381
+                              after  mean  2402.4  median  2380.0  p99  3277  max  3748
+
+   tier t0u+t (n = 4000)
+     canonical JSON record: before mean  1946.8  median  1750.5  p99  2971  max  2971
+                            after  mean  2327.2  median  2117.5  p99  3405  max  3405
+       added per request: mean 380.4, by number of model calls: 367 bytes x 3200 requests, 434 bytes x 800 requests
+     OTLP protobuf:         before mean  2097.6  median  1892.5  p99  3161  max  3161
+                            after  mean  2500.0  median  2279.5  p99  3625  max  3625
+       added per request: mean 402.4, 387 x 3200, 464 x 800
+     stored (record + blobs): before mean  2075.5  median  2015.0  p99  3104  max  3383
+                              after  mean  2455.9  median  2382.0  p99  3538  max  3750
+
+   tier t2 (n = 4000)
+     canonical JSON record: before mean  4252.9  median  3588.5  p99  8848  max 12293
+                            after  mean  4633.3  median  3955.5  p99  9215  max 12660
+       added per request: mean 380.4, by number of model calls: 367 bytes x 3200 requests, 434 bytes x 800 requests
+     OTLP protobuf:         before mean  4392.7  median  3720.0  p99  8980  max 12424
+                            after  mean  4795.1  median  4107.0  p99  9367  max 12811
+       added per request: mean 402.4, 387 x 3200, 464 x 800
+     stored (record + blobs): before mean  4252.9  median  3588.5  p99  8848  max 12293
+                              after  mean  4633.3  median  3955.5  p99  9215  max 12660
+
+4. Corrected headline figures (mean bytes per request, n = 4,000)
+   T0 canonical JSON:   1678.2 -> 2058.6   (+380.4)
+   T0 OTLP protobuf:    1797.0 -> 2199.4   (+402.4)
+   T0u+t stored:        2075.5 -> 2455.9
+   T2 stored:           4252.9 as measured; 4633.3 if T2 carries the same added attributes
+   ratio T0u+t / T2:    0.488 as reported; 0.577 against T2 as measured; 0.530 with both completed (the like-for-like figure)
+   T0 at most 4,096 bytes: canonical JSON mean 2058.6 yes, p99 2966, max 2966; OTLP mean 2199.4 yes, p99 3142, max 3142; records over 4,096: JSON 0, OTLP 0 of 4,000
+
+5. Sensitivity. If the two placeholder fields are left out (only values the run actually recorded):
+   T0 canonical JSON mean 1888.6 (+210.4)
+   If the record also restated, per chat span, that the four client-sent values are the effective ones (one boolean
+   attribute lineage.decoding.effective = true):
+   T0 canonical JSON mean 2099.4 (+421.2)
+
+6. M-real (main_real, n = 1000): engine defaults {'{"repetition_penalty": 1.05, "temperature": 0.7, "top_k": 20, "top_p": 0.8}'}; T0 canonical JSON mean 1671.1 -> 2052.7

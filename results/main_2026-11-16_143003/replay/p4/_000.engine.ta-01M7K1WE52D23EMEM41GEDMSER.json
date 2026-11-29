@@ -1,0 +1,36 @@
+{
+ "arm": "p4",
+ "engine": {
+  "batch_invariant": null,
+  "batch_invariant_requested": true,
+  "engine": "lazy-router",
+  "engine_records": [],
+  "flags": {},
+  "planned": [
+   "Qwen/Qwen2.5-1.5B-Instruct@989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+   "Qwen/Qwen3-1.7B@70d244cc86ccca08cf5af4e1e306ecf908b1ad5e"
+  ],
+  "prefix_caching_from_log": [],
+  "ran_as_specified": null,
+  "started": {}
+ },
+ "epoch_ms": 1797437609000,
+ "generate": "engine",
+ "gpu_class": "H100",
+ "layout": "c",
+ "shard": "000",
+ "share_from": [
+  "main",
+  "f_model"
+ ],
+ "task_id": "ta-01M7K1WE52D23EMEM41GEDMSER",
+ "tiers": [
+  "prov_gkeep",
+  "prov_gdigest",
+  "dep_gkeep",
+  "dep_gdigest",
+  "joint_gkeep",
+  "joint_gdigest"
+ ],
+ "window": 16
+}

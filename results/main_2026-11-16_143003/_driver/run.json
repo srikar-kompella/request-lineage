@@ -1,0 +1,13 @@
+{
+ "driver_id": "ta-01M7JXD1JJH1XPQJB6MF6CBRMR",
+ "launch_id": "fc-01M7JXD1358ESNMH0PQ97XCR9T",
+ "run_id": "main_2026-11-16_143003",
+ "seed": 20261114,
+ "sessions": 1,
+ "smoke": false,
+ "smoke_k": null,
+ "state": "ended",
+ "status": "complete",
+ "t_end": 1794869322.478704,
+ "t_start": 1794857407.010086
+}

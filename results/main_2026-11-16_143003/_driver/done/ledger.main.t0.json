@@ -1,0 +1,1 @@
+{"n_new": 4000, "status": "ok", "task_id": "ta-01M7JXYHDT61D95PQ872C5GH6R", "tenants": {"A": {"db_bytes": 4947968, "records": 2000, "witness_bytes": 391}, "B": {"db_bytes": 4931584, "records": 2000, "witness_bytes": 391}}}

@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+# run directories written by the Modal fetch and by local runs
+runs/
+# Go build outputs (the static binary under processor/go/bin/ is tracked)
+processor/go/_build/
+processor/go/.tools/
+# never commit tenant keys or encrypted content of a run
+keys/
+content/
+*.key
+# launch logs can hold local paths and account names
+*_launch.log
+.DS_Store

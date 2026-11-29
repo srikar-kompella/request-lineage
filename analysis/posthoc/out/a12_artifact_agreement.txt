@@ -1,0 +1,99 @@
+== artifact sizes, default-mode engines (batch-invariant engines log no artifact line) ==
+   ('Qwen2.5-1.5B-Instruct', '3952455', 'small') x 2
+   ('Qwen2.5-1.5B-Instruct', '3952457', 'small') x 5
+   ('Qwen2.5-1.5B-Instruct', '3952459', 'small') x 5
+   ('Qwen2.5-7B-Instruct', '3889402', 'base') x 5
+   ('Qwen2.5-7B-Instruct', '3889404', 'base') x 2
+   ('Qwen2.5-7B-Instruct', '3889406', 'base') x 6
+   ('Qwen2.5-7B-Instruct', '3920562', 'A') x 2
+   ('Qwen2.5-7B-Instruct', '3920564', 'A') x 1
+   ('Qwen2.5-7B-Instruct', '3920566', 'A') x 2
+   ('Qwen2.5-7B-Instruct', '3944878', 'B') x 4
+   ('Qwen2.5-7B-Instruct', '3976038', 'A+B') x 2
+   decomposition check: 3920562-3889402 = 31160 ; 3944878-3889402 = 55476 ; sum + base = 3976038 (observed 3976038)
+
+== 1. same-order pairs with the artifact variant of each side ==
+  seqref            000 cap ...HEARRR small (3952459) | rep ...K4PMXR small (3952457) | 250/250 EXACT | B differs: False | variant differs: False
+  seqref            001 cap ...X6WK3R small (3952459) | rep ...S25ZTR small (3952457) | 250/250 EXACT | B differs: False | variant differs: False
+  seqref            002 cap ...76281R small (3952457) | rep ...R4VB8R small (3952459) | 250/250 EXACT | B differs: False | variant differs: False
+  seqref            003 cap ...S5FAAR small (3952455) | rep ...V4QP1R small (3952459) | 250/250 EXACT | B differs: False | variant differs: False
+  seqref_real       000 cap ...XTEJCR base  (3889406) | rep ...5KAKKR base  (3889406) | 250/250 EXACT | B differs: False | variant differs: False
+  seqref_real       001 cap ...MD6HCR base  (3889406) | rep ...0F3W1R base  (3889402) | 250/250 EXACT | B differs: False | variant differs: False
+  seqref_real       002 cap ...7Y9BTR A     (3920562) | rep ...WRWJMR B     (3944878) | 139/250 inexact | B differs: True | variant differs: True
+  seqref_real       003 cap ...QWCKKR A     (3920564) | rep ...TCAD3R A+B   (3976038) | 142/250 inexact | B differs: True | variant differs: True
+  seqref_real_nopc  000 cap ...H29YBR base  (3889406) | rep ...JY3ZNR base  (3889404) | 250/250 EXACT | B differs: False | variant differs: False
+  seqref_real_nopc  001 cap ...17AEZR B     (3944878) | rep ...3NVPJR base  (3889406) | 142/250 inexact | B differs: True | variant differs: True
+  seqref_real_nopc  002 cap ...4P5JKR A     (3920566) | rep ...D7C5RR base  (3889402) | 250/250 EXACT | B differs: False | variant differs: True
+  seqref_real_nopc  003 cap ...Q0CXQR base  (3889406) | rep ...EJ8VVR A+B   (3976038) | 143/250 inexact | B differs: True | variant differs: True
+  7B: 'B present on exactly one side' predicts inexact in 8/8 pairs; 'variant differs' predicts inexact in 7/8 pairs
+  1.5B: one variant only (3,952,455 to 3,952,459 bytes) in all 12 default-mode engines; 4/4 pairs exact.
+  Chance check (post hoc, the feature was picked after looking): 4 of the 16 containers carry B, one in each of 4 pairs;
+  if the 4 inexact pairs were unrelated to B, the chance that they are exactly those 4 pairs is 1/C(8,4) = 1/70 = 0.014.
+
+== 2. 7B, one in flight, default mode: all container pairs with >= 20 identical prompts ==
+  cache setting | request order | B component | pooled exact / shared prompts | container pairs | min..max over pairs
+  cache off/off | same order | B differs |   371/  583 = 0.636 |  2 | 0.632..0.640
+  cache off/off | same order | B equal   |   590/  590 = 1.000 |  2 | 1.000..1.000
+  cache on/off  | diff order | B differs |   888/ 1327 = 0.669 | 16 | 0.551..0.736
+  cache on/off  | diff order | B equal   |   917/ 1268 = 0.723 | 16 | 0.645..0.893
+  cache on/off  | same order | B differs |  1086/ 1750 = 0.621 |  6 | 0.604..0.637
+  cache on/off  | same order | B equal   |  2140/ 3009 = 0.711 | 10 | 0.611..0.805
+  cache on/on   | diff order | B differs |   854/ 1315 = 0.649 | 16 | 0.551..0.718
+  cache on/on   | diff order | B equal   |   888/ 1280 = 0.694 | 16 | 0.560..0.811
+  cache on/on   | same order | B differs |   359/  577 = 0.622 |  2 | 0.611..0.634
+  cache on/on   | same order | B equal   |   596/  596 = 1.000 |  2 | 1.000..1.000
+  detail (same-order pairs only):
+    shard 000 seqref_real_nopc:cap ...H29YBR [base] x seqref_real_nopc:rep ...JY3ZNR [base] cache off/off B equal: 305/305 = 1.000
+    shard 000 seqref_real:cap ...XTEJCR [base] x seqref_real_nopc:cap ...H29YBR [base] cache on/off B equal: 227/305 = 0.744
+    shard 000 seqref_real:cap ...XTEJCR [base] x seqref_real_nopc:rep ...JY3ZNR [base] cache on/off B equal: 227/305 = 0.744
+    shard 000 seqref_real_nopc:cap ...H29YBR [base] x seqref_real:rep ...5KAKKR [base] cache on/off B equal: 227/305 = 0.744
+    shard 000 seqref_real:rep ...5KAKKR [base] x seqref_real_nopc:rep ...JY3ZNR [base] cache on/off B equal: 251/329 = 0.763
+    shard 000 seqref_real:cap ...XTEJCR [base] x seqref_real:rep ...5KAKKR [base] cache on/on B equal: 305/305 = 1.000
+    shard 001 seqref_real_nopc:cap ...17AEZR [B] x seqref_real_nopc:rep ...3NVPJR [base] cache off/off B differs: 184/291 = 0.632
+    shard 001 seqref_real:cap ...MD6HCR [base] x seqref_real_nopc:cap ...17AEZR [B] cache on/off B differs: 181/291 = 0.622
+    shard 001 seqref_real_nopc:cap ...17AEZR [B] x seqref_real:rep ...0F3W1R [base] cache on/off B differs: 181/291 = 0.622
+    shard 001 seqref_real:cap ...MD6HCR [base] x seqref_real_nopc:rep ...3NVPJR [base] cache on/off B equal: 231/291 = 0.794
+    shard 001 seqref_real:rep ...0F3W1R [base] x seqref_real_nopc:rep ...3NVPJR [base] cache on/off B equal: 248/308 = 0.805
+    shard 001 seqref_real:cap ...MD6HCR [base] x seqref_real:rep ...0F3W1R [base] cache on/on B equal: 291/291 = 1.000
+    shard 002 seqref_real_nopc:cap ...4P5JKR [A] x seqref_real_nopc:rep ...D7C5RR [base] cache off/off B equal: 285/285 = 1.000
+    shard 002 seqref_real_nopc:cap ...4P5JKR [A] x seqref_real:rep ...WRWJMR [B] cache on/off B differs: 172/285 = 0.604
+    shard 002 seqref_real:rep ...WRWJMR [B] x seqref_real_nopc:rep ...D7C5RR [base] cache on/off B differs: 186/299 = 0.622
+    shard 002 seqref_real:cap ...7Y9BTR [A] x seqref_real_nopc:cap ...4P5JKR [A] cache on/off B equal: 174/285 = 0.611
+    shard 002 seqref_real:cap ...7Y9BTR [A] x seqref_real_nopc:rep ...D7C5RR [base] cache on/off B equal: 174/285 = 0.611
+    shard 002 seqref_real:cap ...7Y9BTR [A] x seqref_real:rep ...WRWJMR [B] cache on/on B differs: 174/285 = 0.611
+    shard 003 seqref_real_nopc:cap ...Q0CXQR [base] x seqref_real_nopc:rep ...EJ8VVR [A+B] cache off/off B differs: 187/292 = 0.640
+    shard 003 seqref_real:cap ...QWCKKR [A] x seqref_real_nopc:rep ...EJ8VVR [A+B] cache on/off B differs: 186/292 = 0.637
+    shard 003 seqref_real_nopc:cap ...Q0CXQR [base] x seqref_real:rep ...TCAD3R [A+B] cache on/off B differs: 180/292 = 0.616
+    shard 003 seqref_real:cap ...QWCKKR [A] x seqref_real_nopc:cap ...Q0CXQR [base] cache on/off B equal: 183/292 = 0.627
+    shard 003 seqref_real:rep ...TCAD3R [A+B] x seqref_real_nopc:rep ...EJ8VVR [A+B] cache on/off B equal: 198/304 = 0.651
+    shard 003 seqref_real:cap ...QWCKKR [A] x seqref_real:rep ...TCAD3R [A+B] cache on/on B differs: 185/292 = 0.634
+
+== 3. same prompt generated more than once inside one container (default mode, both models) ==
+   (identical prompt_sha256, temperature 0; repeats come from requests that share a first-call prompt)
+   ('Qwen2.5-1.5B-Instruct', 'batch-invariant, 16 in flight', 'cache on'): repeated generations 621, with an output different from the first 0
+   ('Qwen2.5-1.5B-Instruct', 'default, 1 in flight', 'cache on'): repeated generations 100, with an output different from the first 0
+   ('Qwen2.5-1.5B-Instruct', 'default, 16 in flight', 'cache on'): repeated generations 44, with an output different from the first 3
+   ('Qwen2.5-7B-Instruct', 'batch-invariant, 16 in flight', 'cache on'): repeated generations 112, with an output different from the first 0
+   ('Qwen2.5-7B-Instruct', 'default, 1 in flight', 'cache off'): repeated generations 54, with an output different from the first 0
+   ('Qwen2.5-7B-Instruct', 'default, 1 in flight', 'cache on'): repeated generations 77, with an output different from the first 12
+   ('Qwen2.5-7B-Instruct', 'default, 16 in flight', 'cache on'): repeated generations 23, with an output different from the first 2
+   ('Qwen3-1.7B', 'batch-invariant, 16 in flight', 'cache on'): repeated generations 88, with an output different from the first 0
+   note: for containers that served both models the cache flag is read from engine 0 of the container; all batch-invariant
+   engines ran with prefix caching on.
+
+== 4. small model (1.5B): is the order control (0.696) order or container? ==
+   order control by container pair (seqref capture x r_conc one-at-a-time replay, first call):
+     cap ...HEARRR [3952459] x rep ...845Z8R [3952459]: 70/125 = 0.560
+     cap ...HEARRR [3952459] x rep ...07VXYR [3952455]: 89/125 = 0.712
+     cap ...X6WK3R [3952459] x rep ...845Z8R [3952459]: 95/125 = 0.760
+     cap ...X6WK3R [3952459] x rep ...07VXYR [3952455]: 95/125 = 0.760
+     cap ...76281R [3952457] x rep ...845Z8R [3952459]: 104/125 = 0.832
+     cap ...76281R [3952457] x rep ...07VXYR [3952455]: 73/125 = 0.584
+     cap ...S5FAAR [3952455] x rep ...845Z8R [3952459]: 99/125 = 0.792
+     cap ...S5FAAR [3952455] x rep ...07VXYR [3952455]: 71/125 = 0.568
+   total 696/1000
+   order control by decile of position in the r_conc replay container: 81/100, 77/100, 79/100, 73/100, 63/100, 59/100, 68/100, 66/100, 70/100, 60/100
+   first 10 requests of each r_conc replay container: 18/20 exact
+   all 12 small-model default-mode engines logged the same artifact variant, and the 4 same-order pairs are 250/250.
+   So the 0.696 cannot be put down to the artifact variant; what differs between seqref and the order control is the
+   request order and shard partition (2 shards of 500 against 4 of 250), hence the prefix-cache state at each request.

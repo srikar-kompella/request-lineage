@@ -1,0 +1,36 @@
+stratum,tier,evaluated_on,elements,or_exact_k,or_exact_n,or_exact_p,or_exact_lo,or_exact_hi,threshold,reaches,stored_bytes_mean,bytes_n
+plain,t0u,all,user_turn,1600,1600,1.000000,0.997605,1.000000,0.900000,1,1720.481875,1600
+plain,t0u+v,all,user_turn+prompt_vars,1600,1600,1.000000,0.997605,1.000000,0.900000,1,1984.481875,1600
+plain,t0u+p,all,user_turn+passages,1600,1600,1.000000,0.997605,1.000000,0.900000,1,1722.481875,1600
+plain,t0u+t,all,user_turn+tool_result,1600,1600,1.000000,0.997605,1.000000,0.900000,1,1722.481875,1600
+plain,t0u+vp,all,user_turn+prompt_vars+passages,1600,1600,1.000000,0.997605,1.000000,0.900000,1,1985.481875,1600
+plain,t0u+vpt,all,user_turn+prompt_vars+passages+tool_result,1600,1600,1.000000,0.997605,1.000000,0.900000,1,1986.481875,1600
+plain,t1,all,all content (T1),1600,1600,1.000000,0.997605,1.000000,0.900000,1,3815.145000,1600
+retrieval,t0u,all,user_turn,1200,1200,1.000000,0.996809,1.000000,0.900000,1,2026.901667,1200
+retrieval,t0u+v,all,user_turn+prompt_vars,1200,1200,1.000000,0.996809,1.000000,0.900000,1,2290.901667,1200
+retrieval,t0u+p,all,user_turn+passages,1200,1200,1.000000,0.996809,1.000000,0.900000,1,3930.230000,1200
+retrieval,t0u+t,all,user_turn+tool_result,1200,1200,1.000000,0.996809,1.000000,0.900000,1,2028.901667,1200
+retrieval,t0u+vp,all,user_turn+prompt_vars+passages,1200,1200,1.000000,0.996809,1.000000,0.900000,1,4193.230000,1200
+retrieval,t0u+vpt,all,user_turn+prompt_vars+passages+tool_result,1200,1200,1.000000,0.996809,1.000000,0.900000,1,4194.230000,1200
+retrieval,t1,all,all content (T1),1200,1200,1.000000,0.996809,1.000000,0.900000,1,7019.760833,1200
+tool_derivable,t0u,called=1,user_turn,400,400,1.000000,0.990488,1.000000,0.900000,1,2803.025000,400
+tool_derivable,t0u+v,called=1,user_turn+prompt_vars,400,400,1.000000,0.990488,1.000000,0.900000,1,3280.025000,400
+tool_derivable,t0u+p,called=1,user_turn+passages,400,400,1.000000,0.990488,1.000000,0.900000,1,2805.025000,400
+tool_derivable,t0u+t,called=1,user_turn+tool_result,400,400,1.000000,0.990488,1.000000,0.900000,1,3058.262500,400
+tool_derivable,t0u+vp,called=1,user_turn+prompt_vars+passages,400,400,1.000000,0.990488,1.000000,0.900000,1,3281.025000,400
+tool_derivable,t0u+vpt,called=1,user_turn+prompt_vars+passages+tool_result,400,400,1.000000,0.990488,1.000000,0.900000,1,3535.262500,400
+tool_derivable,t1,called=1,all content (T1),400,400,1.000000,0.990488,1.000000,0.900000,1,7601.485000,400
+tool_live,t0u,called=1,user_turn,135,400,0.337500,0.292902,0.385190,0.900000,0,2772.957500,400
+tool_live,t0u+v,called=1,user_turn+prompt_vars,135,400,0.337500,0.292902,0.385190,0.900000,0,3249.957500,400
+tool_live,t0u+p,called=1,user_turn+passages,135,400,0.337500,0.292902,0.385190,0.900000,0,2774.957500,400
+tool_live,t0u+t,called=1,user_turn+tool_result,400,400,1.000000,0.990488,1.000000,0.900000,1,3036.850000,400
+tool_live,t0u+vp,called=1,user_turn+prompt_vars+passages,135,400,0.337500,0.292902,0.385190,0.900000,0,3250.957500,400
+tool_live,t0u+vpt,called=1,user_turn+prompt_vars+passages+tool_result,400,400,1.000000,0.990488,1.000000,0.900000,1,3513.850000,400
+tool_live,t1,called=1,all content (T1),400,400,1.000000,0.990488,1.000000,0.900000,1,7466.440000,400
+guardrail,t0u,all,user_turn,400,400,1.000000,0.990488,1.000000,0.900000,1,1681.605000,400
+guardrail,t0u+v,all,user_turn+prompt_vars,400,400,1.000000,0.990488,1.000000,0.900000,1,1945.605000,400
+guardrail,t0u+p,all,user_turn+passages,400,400,1.000000,0.990488,1.000000,0.900000,1,1683.605000,400
+guardrail,t0u+t,all,user_turn+tool_result,400,400,1.000000,0.990488,1.000000,0.900000,1,1683.605000,400
+guardrail,t0u+vp,all,user_turn+prompt_vars+passages,400,400,1.000000,0.990488,1.000000,0.900000,1,1946.605000,400
+guardrail,t0u+vpt,all,user_turn+prompt_vars+passages+tool_result,400,400,1.000000,0.990488,1.000000,0.900000,1,1947.605000,400
+guardrail,t1,all,all content (T1),400,400,1.000000,0.990488,1.000000,0.900000,1,3170.457500,400

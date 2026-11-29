@@ -1,0 +1,6 @@
+stratum,evaluated_on,n_requests,n_tool_called,evaluable,c_det,threshold,t0u_or_exact_k,t0u_or_exact_n,t0u_or_exact_p,t0u_or_exact_lo,t0u_or_exact_hi,not_called_t0u_or_exact_k,not_called_t0u_or_exact_n,not_called_t0u_or_exact_p,not_called_t0u_or_exact_lo,not_called_t0u_or_exact_hi,holds,minimal_tier,minimal_elements,element_named,minimal_stored_bytes_mean,t0u_top_failing_element
+plain,all,1600,,1,1.000000,0.900000,1600,1600,1.000000,0.997605,1.000000,,,,,,1,t0u,user_turn,,1720.481875,
+retrieval,all,1200,,1,1.000000,0.900000,1200,1200,1.000000,0.996809,1.000000,,,,,,1,t0u,user_turn,,2026.901667,
+tool_derivable,called=1,400,400,1,1.000000,0.900000,400,400,1.000000,0.990488,1.000000,,0,,,,1,t0u,user_turn,,2803.025000,
+tool_live,called=1,400,400,1,1.000000,0.900000,135,400,0.337500,0.292902,0.385190,,0,,,,0,t0u+t,user_turn+tool_result,tool_result,3036.850000,tool_result
+guardrail,all,400,,1,1.000000,0.900000,400,400,1.000000,0.990488,1.000000,,,,,,1,t0u,user_turn,,1681.605000,

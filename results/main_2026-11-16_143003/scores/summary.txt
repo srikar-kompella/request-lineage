@@ -1,0 +1,118 @@
+
+== main (P1 (ladder), P2)  cells: PR/OR-exact (n)
+tier                           plain             retrieval        tool_derivable             tool_live             guardrail
+t0                  0.00/0.00 (1600)      0.00/0.00 (1200)       0.00/0.00 (400)       0.00/0.00 (400)       0.00/0.00 (400)
+t0u                 1.00/1.00 (1600)      1.00/1.00 (1200)       1.00/1.00 (400)       0.34/0.34 (400)       1.00/1.00 (400)
+t0u+p               1.00/1.00 (1600)      1.00/1.00 (1200)       1.00/1.00 (400)       0.34/0.34 (400)       1.00/1.00 (400)
+t0u+t               1.00/1.00 (1600)      1.00/1.00 (1200)       1.00/1.00 (400)       1.00/1.00 (400)       1.00/1.00 (400)
+t0u+v               1.00/1.00 (1600)      1.00/1.00 (1200)       1.00/1.00 (400)       0.34/0.34 (400)       1.00/1.00 (400)
+t0u+vp              1.00/1.00 (1600)      1.00/1.00 (1200)       1.00/1.00 (400)       0.34/0.34 (400)       1.00/1.00 (400)
+t0u+vpt             1.00/1.00 (1600)      1.00/1.00 (1200)       1.00/1.00 (400)       1.00/1.00 (400)       1.00/1.00 (400)
+t1                  1.00/1.00 (1600)      1.00/1.00 (1200)       1.00/1.00 (400)       1.00/1.00 (400)       1.00/1.00 (400)
+t2                  1.00/1.00 (1600)      1.00/1.00 (1200)       1.00/1.00 (400)       1.00/1.00 (400)       1.00/1.00 (400)
+
+== main_real (M-real)  cells: PR/OR-exact (n)
+tier                           plain             retrieval        tool_derivable             tool_live             guardrail
+t0                   0.00/0.00 (400)       0.00/0.00 (300)       0.00/0.00 (100)       0.00/0.00 (100)       0.00/0.00 (100)
+t0u                  1.00/1.00 (400)       1.00/1.00 (300)       1.00/1.00 (100)       0.33/0.33 (100)       1.00/1.00 (100)
+t0u+p                1.00/1.00 (400)       1.00/1.00 (300)       1.00/1.00 (100)       0.33/0.33 (100)       1.00/1.00 (100)
+t0u+t                1.00/1.00 (400)       1.00/1.00 (300)       1.00/1.00 (100)       1.00/1.00 (100)       1.00/1.00 (100)
+t0u+v                1.00/1.00 (400)       1.00/1.00 (300)       1.00/1.00 (100)       0.33/0.33 (100)       1.00/1.00 (100)
+t0u+vp               1.00/1.00 (400)       1.00/1.00 (300)       1.00/1.00 (100)       0.33/0.33 (100)       1.00/1.00 (100)
+t0u+vpt              1.00/1.00 (400)       1.00/1.00 (300)       1.00/1.00 (100)       1.00/1.00 (100)       1.00/1.00 (100)
+t1                   1.00/1.00 (400)       1.00/1.00 (300)       1.00/1.00 (100)       1.00/1.00 (100)       1.00/1.00 (100)
+t2                   1.00/1.00 (400)       1.00/1.00 (300)       1.00/1.00 (100)       1.00/1.00 (100)       1.00/1.00 (100)
+
+== f_model (P5 F-model)  cells: PR/OR-exact (n)
+tier                           plain             retrieval        tool_derivable             tool_live             guardrail
+t0u                  1.00/0.00 (400)       1.00/0.04 (300)       0.76/0.09 (100)       0.33/0.00 (100)       1.00/0.00 (100)
+
+== f_corpus (P5 F-corpus)  cells: PR/OR-exact (n)
+tier                           plain             retrieval        tool_derivable             tool_live             guardrail
+t0u                  1.00/1.00 (400)       0.69/0.79 (300)       1.00/1.00 (100)       0.33/0.33 (100)       1.00/1.00 (100)
+t0u@e05                1.00/-- (400)         0.83/-- (300)         1.00/-- (100)         0.33/-- (100)         1.00/-- (100)
+t0u@e20                1.00/-- (400)         0.47/-- (300)         1.00/-- (100)         0.33/-- (100)         1.00/-- (100)
+
+== f_template (P5 F-template)  cells: PR/OR-exact (n)
+tier                           plain             retrieval        tool_derivable             tool_live             guardrail
+t0u                  0.00/0.03 (400)       0.00/0.36 (300)       0.00/0.44 (100)       0.00/0.11 (100)       0.00/0.09 (100)
+
+== f_all (P5 F-all)  cells: PR/OR-exact (n)
+tier                           plain             retrieval        tool_derivable             tool_live             guardrail
+t0u                  0.00/0.01 (400)       0.00/0.03 (300)       0.00/0.19 (100)       0.00/0.00 (100)       0.00/0.00 (100)
+
+== f_hardware (P5 F-hardware (A7 decision 2))  cells: PR/OR-exact (n)
+tier                           plain             retrieval        tool_derivable             tool_live             guardrail
+t0u                  1.00/0.20 (400)       1.00/0.72 (300)       0.94/0.91 (100)       0.33/0.33 (100)       1.00/0.34 (100)
+
+== f_hardware_real (P5 F-hardware (A7 decision 2))  cells: PR/OR-exact (n)
+tier                           plain             retrieval        tool_derivable             tool_live             guardrail
+t0u                  1.00/0.24 (400)       1.00/0.65 (300)       1.00/1.00 (100)       0.33/0.33 (100)       1.00/0.71 (100)
+
+== seqref (A5 (2) sequential reference)  cells: PR/OR-exact (n)
+tier                           plain             retrieval        tool_derivable             tool_live             guardrail
+t0u                  1.00/1.00 (400)       1.00/1.00 (300)       1.00/1.00 (100)       0.33/0.33 (100)       1.00/1.00 (100)
+t1                   1.00/1.00 (400)       1.00/1.00 (300)       1.00/1.00 (100)       1.00/1.00 (100)       1.00/1.00 (100)
+
+== r_conc (P5b R-conc)  cells: PR/OR-exact (n)
+tier                           plain             retrieval        tool_derivable             tool_live             guardrail
+t0u                  1.00/0.23 (400)       1.00/0.75 (300)       0.91/0.83 (100)       0.33/0.33 (100)       1.00/0.48 (100)
+t1                   1.00/0.23 (400)       1.00/0.75 (300)       1.00/0.88 (100)       1.00/0.99 (100)       1.00/0.48 (100)
+
+== r_conc_real (P5b R-conc)  cells: PR/OR-exact (n)
+tier                           plain             retrieval        tool_derivable             tool_live             guardrail
+t0u                  1.00/0.23 (400)       1.00/0.69 (300)       1.00/1.00 (100)       0.33/0.33 (100)       1.00/0.70 (100)
+t1                   1.00/0.23 (400)       1.00/0.69 (300)       1.00/1.00 (100)       1.00/1.00 (100)       1.00/0.70 (100)
+
+== seqref_real (P5b sequential reference, M-real (A10 D2))  cells: PR/OR-exact (n)
+tier                           plain             retrieval        tool_derivable             tool_live             guardrail
+t0u                  1.00/0.62 (400)       1.00/0.83 (300)       1.00/1.00 (100)       0.33/0.33 (100)       1.00/0.83 (100)
+t1                   1.00/0.62 (400)       1.00/0.83 (300)       1.00/1.00 (100)       1.00/1.00 (100)       1.00/0.83 (100)
+
+== seqref_real_nopc (P5b cache-state control, M-real (A12 D1; the A11 D6 arm, prefix caching off))  cells: PR/OR-exact (n)
+tier                           plain             retrieval        tool_derivable             tool_live             guardrail
+t0u                  1.00/0.62 (400)       1.00/0.85 (300)       1.00/1.00 (100)       0.33/0.33 (100)       1.00/0.83 (100)
+t1                   1.00/0.62 (400)       1.00/0.85 (300)       1.00/1.00 (100)       1.00/1.00 (100)       1.00/0.83 (100)
+
+== r_seed (P5b R-seed)  cells: PR/OR-exact (n)
+tier                           plain             retrieval        tool_derivable             tool_live             guardrail
+t0u                  1.00/1.00 (400)       1.00/1.00 (300)       1.00/1.00 (100)       0.33/0.33 (100)       1.00/1.00 (100)
+t1                   1.00/1.00 (400)       1.00/1.00 (300)       1.00/1.00 (100)       1.00/1.00 (100)       1.00/1.00 (100)
+
+== p4 (P4)  cells: PR/OR-exact (n)
+tier                           plain             retrieval        tool_derivable             tool_live             guardrail
+dep_gdigest          1.00/0.00 (400)       1.00/0.04 (300)       0.76/0.09 (100)       0.33/0.00 (100)       1.00/0.00 (100)
+dep_gkeep            0.00/0.00 (400)       0.00/0.00 (300)       0.00/0.00 (100)       0.00/0.00 (100)       0.00/0.00 (100)
+joint_gdigest        1.00/1.00 (400)       1.00/1.00 (300)       1.00/1.00 (100)       0.33/0.33 (100)       1.00/1.00 (100)
+joint_gkeep          1.00/1.00 (400)       1.00/1.00 (300)       1.00/1.00 (100)       1.00/1.00 (100)       1.00/1.00 (100)
+prov_gdigest         0.00/0.00 (400)       0.00/0.00 (300)       0.00/0.00 (100)       0.00/0.00 (100)       0.00/0.00 (100)
+prov_gkeep           1.00/1.00 (400)       1.00/1.00 (300)       1.00/1.00 (100)       1.00/1.00 (100)       1.00/1.00 (100)
+p0_det: c_within=1.000 c=1.000 (n=500)
+p0_real: c_within=1.000 c=1.000 (n=500)
+P2 mean bytes per request (main): tier, record, content plaintext, content blobs, record free-text / ident+num, content free-text / ident+num
+  t0          1678       0       0       45 /    574        0 /      0
+  t0u         1902      92     120       45 /    741       92 /      0
+  t0u+p       1967     591     627       45 /    793      590 /      0
+  t0u+t       1947      95     129       45 /    777       94 /      1
+  t0u+v       2160     113     169       45 /    945       92 /     12
+  t0u+vp      2224     612     676       45 /    995      590 /     12
+  t0u+vpt     2267     615     685       45 /   1030      592 /     13
+  t1          2824    2489    2632       45 /   1470     2180 /    110
+  t2          4253       0       0     2224 /    661        0 /      0
+Go processor parity main: ok, 36000 records compared, 0 mismatched, 13016 blobs compared, 0 mismatched
+Go processor parity main_real: ok, 9000 records compared, 0 mismatched, 3331 blobs compared, 0 mismatched
+Go processor parity r_conc: ok, 9000 records compared, 0 mismatched, 3264 blobs compared, 0 mismatched
+Go processor parity r_conc_real: ok, 9000 records compared, 0 mismatched, 3333 blobs compared, 0 mismatched
+Go processor parity r_seed: ok, 9000 records compared, 0 mismatched, 3264 blobs compared, 0 mismatched
+Go processor parity seqref: ok, 9000 records compared, 0 mismatched, 3341 blobs compared, 0 mismatched
+Go processor parity seqref_real: ok, 9000 records compared, 0 mismatched, 3316 blobs compared, 0 mismatched
+Go processor parity seqref_real_nopc: ok, 9000 records compared, 0 mismatched, 3314 blobs compared, 0 mismatched
+P6 tamper edits detected: 1000/1000  payload=334/334, payload+chain=333/333, payload+digest=333/333
+P3 erase user: erased=436 (in main capture 436) survivor rows=10692 changed=0 erased T0u PR=0.00 ledgers verify=True readability=None
+   generation path p3_user: survivors=893 PR=0.93 OR=0.93 paired PR=1.00 paired OR=1.00 generated in the P3 container=893 shared=0
+   per tier (records touched, record bytes removed, content bytes removed, kept shared): t0 436,11772,0,0; t0u 436,109000,49556,1161; t0u+p 436,136930,271259,1161; t0u+t 436,128170,52649,2001; t0u+v 436,221038,49556,1308; t0u+vp 436,248968,271259,1308; t0u+vpt 436,268138,274352,2148; t1 436,514886,937595,22697; t2 436,1145597,0,0
+   other arms: blobs removed=442 bytes=424580; content bytes still in clear in the erased records: t0 0; t0u 0; t0u+p 0; t0u+t 0; t0u+v 0; t0u+vp 0; t0u+vpt 0; t1 0; t2 0
+P3 erase tenant: erased=2000 (in main capture 2000) survivor rows=6000 changed=0 erased T0u PR=0.00 ledgers verify=True readability={'sampled': 50, 'statuses': {'no_key': 50}}
+   generation path p3_tenant: survivors=490 PR=0.93 OR=0.93 paired PR=1.00 paired OR=1.00 generated in the P3 container=490 shared=0
+   per tier (records touched, record bytes removed, content bytes removed, kept shared): t0 2000,0,0,0; t0u 2000,0,218075,0; t0u+p 2000,0,1251778,0; t0u+t 2000,0,233128,0; t0u+v 2000,0,218222,0; t0u+vp 2000,0,1251925,0; t0u+vpt 2000,0,1266978,0; t1 2000,0,4333597,0; t2 2000,0,0,0
+   other arms: blobs removed=0 bytes=0; content bytes still in clear in the erased records: t0 0; t0u 0; t0u+p 0; t0u+t 0; t0u+v 0; t0u+vp 0; t0u+vpt 0; t1 0; t2 5184710

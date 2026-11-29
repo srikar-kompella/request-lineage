@@ -1,0 +1,5 @@
+condition,metric,k,n,p,lo,hi
+user,paired_pr_equal,893,893,1.000000,0.995717,1.000000
+user,paired_or_equal,893,893,1.000000,0.995717,1.000000
+tenant,paired_pr_equal,490,490,1.000000,0.992221,1.000000
+tenant,paired_or_equal,490,490,1.000000,0.992221,1.000000

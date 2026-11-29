@@ -1,0 +1,71 @@
+
+main/t0: n = 4000 records (leaves of the record); leaf bytes 2474666, free-text leaf bytes 178600, share 0.072 (report: 0.072); span-name free text is 0.027 of all record bytes (44.6 of 1678.2 bytes per record)
+  free-text leaves by field:
+    span.name                                  178600 bytes  1.000 of free text; distinct values 5: "chat Qwen/Qwen2.5-1.5B-Instruct" x4800; "execute_tool stock_lookup" x200; "execute_tool catalog_lookup" x200; "execute_tool calculator" x200; "execute_tool clock" x200
+  identifier and number leaves by field (bytes, share of all leaf bytes):
+    span.lineage.output.sha256                 316800  0.128
+    span.lineage.prompt.sha256                 316800  0.128
+    resource.lineage.model.revision            168000  0.068
+    span.start_time_unix_nano                  142800  0.058
+    span.gen_ai.request.model                  134400  0.054
+    span.gen_ai.response.model                 134400  0.054
+    span.lineage.evidence.origin               124400  0.050
+    resource.lineage.capture.task_id           124000  0.050
+    lineage.record.version                      72000  0.029
+    resource.lineage.tenant.policy_version      72000  0.029
+    span.lineage.guardrail.ruleset_version      72000  0.029
+    span.gen_ai.retrieval.documents             67144  0.027
+    span.gen_ai.operation.name                  53200  0.021
+    span.gen_ai.prompt.name                     48000  0.019
+    span.gen_ai.request.seed                    45590  0.018
+    resource.lineage.hardware.driver            44000  0.018
+    span.lineage.guardrail.decision             33962  0.014
+    resource.lineage.request.id                 32000  0.013
+    resource.lineage.user.id                    32000  0.013
+    span.gen_ai.response.finish_reasons         30658  0.012
+    resource.lineage.hardware.gpu_class         24000  0.010
+    span.gen_ai.prompt.version                  19200  0.008
+    span.gen_ai.data_source.id                  18000  0.007
+    resource.lineage.engine.batch_invariant     16000  0.006
+    tier                                        16000  0.006
+    span.gen_ai.request.max_tokens              14400  0.006
+    span.gen_ai.request.temperature             14400  0.006
+    span.gen_ai.request.top_p                   14400  0.006
+    span.name                                   13200  0.005
+    span.gen_ai.usage.input_tokens              12651  0.005
+    resource.lineage.engine.layout              12000  0.005
+    resource.lineage.tenant.id                  12000  0.005
+    span.gen_ai.usage.output_tokens             11061  0.004
+    span.gen_ai.tool.name                        9800  0.004
+    span.gen_ai.tool.type                        8000  0.003
+    span.lineage.tool.version                    5600  0.002
+    span.lineage.corpus.version                  4800  0.002
+    span.lineage.tool.key                        2800  0.001
+    span.lineage.tool.table_version              2400  0.001
+    span.gen_ai.retrieval.top_k                  1200  0.000
+
+main/t0u+t: n = 4000 records (leaves of the record and of its content blobs); leaf bytes 3665740, free-text leaf bytes 553513, share 0.151 (report: 0.151); span-name free text is 0.023 of all record bytes (44.6 of 1946.8 bytes per record)
+  free-text leaves by field:
+    blob.user_turn                             367393 bytes  0.664 of free text; distinct values 1: "(content)" x3995
+    span.name                                  178600 bytes  0.323 of free text; distinct values 5: "chat Qwen/Qwen2.5-1.5B-Instruct" x4800; "execute_tool stock_lookup" x200; "execute_tool catalog_lookup" x200; "execute_tool calculator" x200; "execute_tool clock" x200
+    blob.tool_result                             7520 bytes  0.014 of free text; distinct values 1: "(content)" x400
+
+main_real/t0: n = 1000 records (leaves of the record); leaf bytes 611634, free-text leaf bytes 42250, share 0.069 (report: not reported); span-name free text is 0.025 of all record bytes (42.2 of 1671.1 bytes per record)
+  free-text leaves by field:
+    span.name                                   42250 bytes  1.000 of free text; distinct values 5: "chat Qwen/Qwen2.5-7B-Instruct" x1200; "execute_tool stock_lookup" x50; "execute_tool clock" x50; "execute_tool calculator" x50; "execute_tool catalog_lookup" x50
+
+Reading. In T0 every 'free-text' byte is a span name: the OpenTelemetry span name '<operation> <model or tool>' contains a space,
+and the classifier counts any string with whitespace as free text. No leaf of the T0 record is user-written or model-written text.
+The 0.072 is an artefact of the whitespace rule; the paper can say that the metadata tier holds 0 bytes of conversation text and
+that the 7.2 % is span names.
+
+What the T0 record does hold that derives from a person or from content (identifier leaves, main arm, per request):
+    resource.lineage.user.id                 8.0 bytes per request, 0.013 of leaf bytes: pseudonymous user id
+    span.lineage.prompt.sha256              79.2 bytes per request, 0.128 of leaf bytes: digest of the assembled prompt (includes the user's turn; guessable for short prompts)
+    span.lineage.output.sha256              79.2 bytes per request, 0.128 of leaf bytes: digest of the model output
+    span.lineage.tool.key                    0.7 bytes per request, 0.001 of leaf bytes: tool lookup key, taken from the model's CALL line, which echoes the user's request
+    span.gen_ai.retrieval.documents         16.8 bytes per request, 0.027 of leaf bytes: ids and scores of retrieved passages (a function of the user's query)
+    resource.lineage.request.id              8.0 bytes per request, 0.013 of leaf bytes: request id (links the request's records)
+  lineage.tool.key appears in 400 records, 249 distinct values, e.g. ['S0089', 'S0063', 'K0024', 'S0189']. Here they are synthetic item keys;
+  with a real lookup tool (customer id, order id, applicant id) the key is personal data sitting in the metadata tier.
+  User turns are short (bytes: median 57, 10th percentile 38; 52 of 4000 are 20 bytes or fewer), so a prompt digest of a templated prompt with a short user turn can be confirmed by guessing.

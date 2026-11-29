@@ -1,0 +1,43 @@
+1. Headline figures of an earlier draft of the abstract, each with its population
+  figure                                                    value  arm/tier, model, population, n
+  every prompt and output in four of five strata          3600/3600  main/t0u, M-det (Qwen2.5-1.5B), plain+retrieval+tool_derivable+guardrail of the 4,000, batch-invariant, H100 both sides
+  live tools reproduced at 0.338                  135/400 = 0.338  main/t0u, M-det, tool_live stratum of the 4,000
+  2,076 bytes per request                                  2075.5  main, tier t0u+t, record + encrypted blobs, mean over all 4,000 (M-det), uncompressed
+  4,253 for full content                                   4252.9  main, tier t2 (embedded), mean over all 4,000, uncompressed
+  metadata tier averaged 1,678 bytes                       1678.2  main, tier t0, canonical JSON, mean over all 4,000 (OTLP protobuf 1,797.0)
+  another GPU class reproduced 0.454             454/1000 = 0.454  f_hardware/t0u, M-det, S1000 subsample (all five strata, incl. 100 tool_live), capture H100, replay one L4 container; PR 927/1000
+  default mode exact in 8 of 12 container pairs               8/12  seqref/t1 (M-det, 4 pairs), seqref_real/t1 and seqref_real_nopc/t1 (M-real, 4 pairs each; same requests, prefix cache on and off); 250 requests per pair, S1000; tier T1, one in flight
+  a swapped model reproduced 0.022                22/1000 = 0.022  f_model/t0u, M-det capture replayed on Qwen3-1.7B, S1000, all five strata; PR 909/1000
+
+2. The baseline problem. The 0.933 that the report sets beside 0.454 and 0.022 is main/t0u restricted to S1000:
+     main/t0u on S1000: 933/1000 = 0.933   (it is below 1 only because 67 of the 100 tool_live requests cannot rebuild their prompt on T0u)
+     main/t0u on all 4,000: 3735/4000 = 0.934   (that draft states neither; it states 'every prompt and output in four of five strata')
+   So a reader of that draft compares 0.454 and 0.022 (S1000, five strata, T0u, tool_live failures inside) with '1.000 in four strata' (4,000, four strata).
+   The populations differ in n (1,000 against 3,600), in strata (five against four) and the hardware figure also in PR (0.927, not 1).
+
+3. Like-for-like comparisons the paper should use (M-det, S1000 unless stated)
+  comparison                                                          pins honoured              drift arm
+  GPU class H100 -> L4: T0u, all five strata (as reported)         933/1000 = 0.933       454/1000 = 0.454
+  GPU class H100 -> L4: T0u, four strata without tool_live          900/900 = 1.000        421/900 = 0.468
+  GPU class H100 -> L4: T0u, requests whose prompt was rebuilt        933/933 = 1.000        453/927 = 0.489
+  GPU class H100 -> L4: same requests (PR = 1 in the drift arm)        927/927 = 1.000        453/927 = 0.489
+  model alias floats to Qwen3-1.7B: T0u, all five strata (as reported)       933/1000 = 0.933        22/1000 = 0.022
+  model alias floats to Qwen3-1.7B: T0u, four strata without tool_live        900/900 = 1.000         22/900 = 0.024
+  model alias floats to Qwen3-1.7B: T0u, requests whose prompt was rebuilt        933/933 = 1.000         22/909 = 0.024
+  model alias floats to Qwen3-1.7B: same requests (PR = 1 in the drift arm)        909/909 = 1.000         22/909 = 0.024
+  M-real, GPU class H100 -> L4: T0u, all five strata               933/1000 = 0.933       495/1000 = 0.495
+  M-real, GPU class: T0u, prompt rebuilt                            933/933 = 1.000        495/933 = 0.531
+  Serving mode (each arm against its own capture; T1 holds the prompt, so only the engine condition differs):
+  default mode, 16 in flight at capture (r_conc) vs seqref: T1      1000/1000 = 1.000       554/1000 = 0.554
+  default mode, 16 in flight at capture: T0u                       933/1000 = 0.933       483/1000 = 0.483
+  M-real default mode: seqref_real vs r_conc_real, T1              781/1000 = 0.781       569/1000 = 0.569
+  batch-invariant, main (S1000) vs default seqref (M-det), T1      1000/1000 = 1.000      1000/1000 = 1.000
+  batch-invariant main_real vs default seqref_real (M-real), T1      1000/1000 = 1.000       781/1000 = 0.781
+  No T1 replay exists for f_hardware or f_model, so a prompt-held hardware figure cannot be computed; 'prompt rebuilt' above is the nearest.
+
+4. Recommended wording, with the figures that go together
+   'On a 1,000-request subsample, with the prompt rebuilt exactly, replay on another GPU class reproduced 453 of 927 outputs (0.489)
+    and a swapped model 22 of 909 (0.024), against 933 of 933 with pins honoured.'
+   The 8 of 12 figure pools two models and counts the M-real pairs twice (prefix cache on and off, same requests): say
+   '4 of 4 container pairs on the small model and 2 of 4 on the larger one, the latter with and without prefix caching'.
+   Byte figures: add 'uncompressed, excluding the pinned corpus, tables and weights'; see B1 and B3 for the compressed and completed figures.

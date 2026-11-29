@@ -1,0 +1,36 @@
+{
+ "arm": "f_template",
+ "engine": {
+  "batch_invariant": true,
+  "batch_invariant_requested": true,
+  "engine": "router",
+  "engine_records": [
+   "engine.ta-01M7JY1XF9XWFA3JA91SXB205R.0",
+   "engine.ta-01M7JY1XF9XWFA3JA91SXB205R.3"
+  ],
+  "flags": {},
+  "prefix_caching_from_log": [
+   true,
+   true
+  ],
+  "ran_as_specified": true,
+  "routes": {
+   "Qwen/Qwen2.5-1.5B-Instruct@989aa7980e4cf806f80c7fef2b1adb7bc71aa306": {
+    "base_url": "http://127.0.0.1:8000",
+    "engine": "http",
+    "served_name": "m"
+   }
+  }
+ },
+ "epoch_ms": 1797437609000,
+ "generate": "engine",
+ "gpu_class": "H100",
+ "layout": "c",
+ "shard": "000",
+ "share_from": [],
+ "task_id": "ta-01M7JY1XF9XWFA3JA91SXB205R",
+ "tiers": [
+  "t0u"
+ ],
+ "window": 16
+}

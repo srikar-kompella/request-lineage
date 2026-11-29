@@ -1,0 +1,367 @@
+{
+ "M-real": {
+  "sentence": "M-real: T0u PR 0.933, OR-exact 0.933 (95% CI 0.916 to 0.947, n = 1000) (bounded by c_real = 1.000), OR-sem 0.985 (95% CI 0.975 to 0.991, n = 1000).",
+  "sentences": {
+   "tool_derivable": "M-real [tool_derivable], reported beside P1's split (A11 D2, no rule): 100 of 100 requests called a tool at capture. Called a tool: OR-exact on T0u 1.000 (95% CI 0.963 to 1.000, n = 100), on T0u+t 1.000 (95% CI 0.963 to 1.000, n = 100). No tool call: OR-exact on T0u n/a.",
+   "tool_live": "M-real [tool_live], reported beside P1's split (A11 D2, no rule): 100 of 100 requests called a tool at capture. Called a tool: OR-exact on T0u 0.330 (95% CI 0.246 to 0.427, n = 100), on T0u+t 1.000 (95% CI 0.963 to 1.000, n = 100). No tool call: OR-exact on T0u n/a."
+  },
+  "status": "evaluated"
+ },
+ "P0": {
+  "c_det": 1.0,
+  "c_real": 1.0,
+  "c_within_det": 1.0,
+  "c_within_real": 1.0,
+  "container_violations": {
+   "p0_det": 0,
+   "p0_real": 0
+  },
+  "gate": "pass",
+  "m_det_void": false,
+  "m_real_or_sem_only": false,
+  "m_real_status": "exact_reportable",
+  "rule": "If `c_det` < 0.99 the determinism setup is wrong: every M-det result of that run is void [...] If `c_real` < 0.90, M-real is reported on OR-sem only and the abstract says so.",
+  "sentences": {
+   "first_call": "P0 measures the first model call of each request (A8 (6)); for two-call (tool) requests exact-match claims are bounded by c per call, not by c for the whole request (A10 D5).",
+   "gate": "P0 gate passed: c_det = 1.000 (k = 1500 of n = 1500 pair comparisons; pooled, no interval: A10 D5) >= 0.99 (mean pairwise exact match over the A1-B1, A1-C1 and B1-C1 pairs). The paper may interpret M-det results; every exact-match claim on M-det is bounded by c_det = 1.000.",
+   "m_real": "c_real = 1.000 (k = 1500 of n = 1500 pair comparisons; pooled, no interval: A10 D5) >= 0.9: M-real is reported on OR-exact and OR-sem; every exact-match claim on M-real is bounded by c_real = 1.000."
+  },
+  "threshold_det": 0.99,
+  "threshold_real": 0.9
+ },
+ "P1": {
+  "c_det": 1.0,
+  "decomposition": [
+   {
+    "c_det": 1.0,
+    "diff": 0.0,
+    "or_exact_p": 1.0,
+    "pr_p": 1.0,
+    "pr_times_c_det": 1.0,
+    "rows": 1600,
+    "single_call_rows": 1600,
+    "stratum": "plain",
+    "tolerance": 0.02,
+    "within": true
+   },
+   {
+    "c_det": 1.0,
+    "diff": 0.0,
+    "or_exact_p": 1.0,
+    "pr_p": 1.0,
+    "pr_times_c_det": 1.0,
+    "rows": 1200,
+    "single_call_rows": 1200,
+    "stratum": "retrieval",
+    "tolerance": 0.02,
+    "within": true
+   },
+   {
+    "c_det": 1.0,
+    "diff": 0.0,
+    "or_exact_p": 1.0,
+    "pr_p": 1.0,
+    "pr_times_c_det": 1.0,
+    "rows": 400,
+    "single_call_rows": 400,
+    "stratum": "guardrail",
+    "tolerance": 0.02,
+    "within": true
+   }
+  ],
+  "decomposition_presented": true,
+  "headline": {
+   "n_requests": 4000,
+   "strata_not_evaluable": "",
+   "strata_with_minimal": "plain;retrieval;tool_derivable;tool_live;guardrail",
+   "strata_without_minimal": "",
+   "t2_bytes_mean": 4252.9245,
+   "union_elements": "user_turn+tool_result",
+   "union_over_t2": 0.488025,
+   "union_record_plus_plain_bytes_mean": 2041.935,
+   "union_stored_bytes_mean": 2075.535,
+   "union_tier": "t0u+t"
+  },
+  "rule": "The claim \"identifiers and versions plus the user's turn reconstruct the output\" is made for a stratum only if its OR-exact on T0u is at least 0.9 x `c_det`.",
+  "sentences": {
+   "decomposition": "P1 decomposition check passed on every single-call stratum (|OR-exact - PR x c_det| <= 0.02): the paper may present reconstruction as lineage times engine consistency for single-call strata. plain diff +0.000; retrieval diff +0.000; guardrail diff +0.000",
+   "guardrail": "P1 [guardrail]: the claim holds. OR-exact on T0u = 1.000 (95% CI 0.990 to 1.000, n = 400) >= 0.9 x c_det = 0.900. The paper may state that identifiers and versions plus the user's turn reconstruct the output for guardrail requests.",
+   "headline": "P1 headline: the union of the minimal sets is user_turn+tool_result (held exactly by tier t0u+t), 2076 bytes per request stored (record plus encrypted content) against 4253 for T2 (ratio 0.488, n = 4000).",
+   "plain": "P1 [plain]: the claim holds. OR-exact on T0u = 1.000 (95% CI 0.998 to 1.000, n = 1600) >= 0.9 x c_det = 0.900. The paper may state that identifiers and versions plus the user's turn reconstruct the output for plain requests.",
+   "retrieval": "P1 [retrieval]: the claim holds. OR-exact on T0u = 1.000 (95% CI 0.997 to 1.000, n = 1200) >= 0.9 x c_det = 0.900. The paper may state that identifiers and versions plus the user's turn reconstruct the output for retrieval requests.",
+   "t1_reproduction": "P1 T1 and T2 output reproduction, reported both ways (A10 D4): T1: c from P0 = 1.000, measured OR-exact of the t1 replay = 1.000 (n = 4000), difference +0.000; T2: c from P0 = 1.000, measured OR-exact of the t2 replay = 1.000 (n = 4000), difference +0.000.",
+   "tool_derivable": "P1 [tool_derivable]: the claim holds. OR-exact on T0u = 1.000 (95% CI 0.990 to 1.000, n = 400) >= 0.9 x c_det = 0.900. Judged on the 400 of 400 requests that called a tool at capture (A11 D2). The paper may state that identifiers and versions plus the user's turn reconstruct the output for tool_derivable requests that called a tool.",
+   "tool_derivable (no tool call)": "P1 [tool_derivable, no tool call at capture]: 0 requests; OR-exact on T0u = n/a. Reported on its own line; not part of the stratum's verdict (A11 D2).",
+   "tool_live": "P1 [tool_live]: the claim fails. OR-exact on T0u = 0.338 (95% CI 0.293 to 0.385, n = 400) < 0.9 x c_det = 0.900. Judged on the 400 of 400 requests that called a tool at capture (A11 D2). The paper may not state that identifiers and versions plus the user's turn reconstruct the output for tool_live requests. It must name tool results as the element that had to be held as content: the minimal content is tier t0u+t (user_turn+tool_result), the tested tier with the smallest mean stored bytes (3037 per request in this stratum) whose OR-exact reaches the threshold (1.000 (95% CI 0.990 to 1.000, n = 400)).",
+   "tool_live (no tool call)": "P1 [tool_live, no tool call at capture]: 0 requests; OR-exact on T0u = n/a. Reported on its own line; not part of the stratum's verdict (A11 D2)."
+  },
+  "status": "evaluated",
+  "strata": {
+   "guardrail": {
+    "bytes_missing": [],
+    "element_named": "",
+    "evaluable": true,
+    "evaluated_on": "all",
+    "holds": true,
+    "minimal_elements": "user_turn",
+    "minimal_tier": "t0u",
+    "n_requests": 400,
+    "n_tool_called": null,
+    "not_called_t0u_or_exact": null,
+    "t0u_or_exact": {
+     "hi": 1.0,
+     "k": 400,
+     "lo": 0.990488,
+     "n": 400,
+     "p": 1.0
+    }
+   },
+   "plain": {
+    "bytes_missing": [],
+    "element_named": "",
+    "evaluable": true,
+    "evaluated_on": "all",
+    "holds": true,
+    "minimal_elements": "user_turn",
+    "minimal_tier": "t0u",
+    "n_requests": 1600,
+    "n_tool_called": null,
+    "not_called_t0u_or_exact": null,
+    "t0u_or_exact": {
+     "hi": 1.0,
+     "k": 1600,
+     "lo": 0.997605,
+     "n": 1600,
+     "p": 1.0
+    }
+   },
+   "retrieval": {
+    "bytes_missing": [],
+    "element_named": "",
+    "evaluable": true,
+    "evaluated_on": "all",
+    "holds": true,
+    "minimal_elements": "user_turn",
+    "minimal_tier": "t0u",
+    "n_requests": 1200,
+    "n_tool_called": null,
+    "not_called_t0u_or_exact": null,
+    "t0u_or_exact": {
+     "hi": 1.0,
+     "k": 1200,
+     "lo": 0.996809,
+     "n": 1200,
+     "p": 1.0
+    }
+   },
+   "tool_derivable": {
+    "bytes_missing": [],
+    "element_named": "",
+    "evaluable": true,
+    "evaluated_on": "called=1",
+    "holds": true,
+    "minimal_elements": "user_turn",
+    "minimal_tier": "t0u",
+    "n_requests": 400,
+    "n_tool_called": 400,
+    "not_called_t0u_or_exact": {
+     "hi": null,
+     "k": null,
+     "lo": null,
+     "n": 0,
+     "p": null
+    },
+    "t0u_or_exact": {
+     "hi": 1.0,
+     "k": 400,
+     "lo": 0.990488,
+     "n": 400,
+     "p": 1.0
+    }
+   },
+   "tool_live": {
+    "bytes_missing": [],
+    "element_named": "tool_result",
+    "evaluable": true,
+    "evaluated_on": "called=1",
+    "holds": false,
+    "minimal_elements": "user_turn+tool_result",
+    "minimal_tier": "t0u+t",
+    "n_requests": 400,
+    "n_tool_called": 400,
+    "not_called_t0u_or_exact": {
+     "hi": null,
+     "k": null,
+     "lo": null,
+     "n": 0,
+     "p": null
+    },
+    "t0u_or_exact": {
+     "hi": 0.38519,
+     "k": 135,
+     "lo": 0.292902,
+     "n": 400,
+     "p": 0.3375
+    }
+   }
+  },
+  "threshold": 0.9
+ },
+ "P2": {
+  "go_parity_status": "ok",
+  "holds": true,
+  "json_holds": true,
+  "otlp_holds": true,
+  "rule": "\"The metadata tier is small enough to keep for the statutory period\" is written only if T0's mean is at most 4 KB per request. Otherwise the measured figure is stated without the sentence. [Amendment A10, D1: 4 KB is 4,096 bytes, and both sizes of the T0 record, the canonical-JSON stored row and the OTLP-protobuf form from the Go processor, must have a mean of at most 4,096.]",
+  "sentence": "P2: T0 per request: canonical JSON mean 1678.2 bytes (median 1524, p99 2532, n = 4000); OTLP protobuf mean 1797.0 bytes (median 1638, p99 2678, n = 4000); both means at most 4096 bytes (4 KB): the paper may write \"The metadata tier is small enough to keep for the statutory period.\" Note: the OTLP-protobuf size is the record as the Go processor emits it (an ExportTraceServiceRequest), which includes trace and span ids, the instrumentation scope and service.name (A10 D7).",
+  "status": "evaluated",
+  "t0_content_bytes_mean": 0.0,
+  "t0_mean_bytes": 1678.1665,
+  "t0_n": 4000,
+  "t0_otlp_mean_bytes": 1796.963,
+  "t0_otlp_n": 4000,
+  "threshold_bytes": 4096
+ },
+ "P3": {
+  "conditions": {
+   "tenant": {
+    "n_erased": 2000,
+    "n_generation_survivors": 490,
+    "status": "pass"
+   },
+   "user": {
+    "n_erased": 436,
+    "n_generation_survivors": 893,
+    "status": "pass"
+   }
+  },
+  "rule": "Paired on request ids: PR and OR-exact of the surviving requests must be unchanged from their own pre-erasure values. [...] A failure is reported as a defect of the design.",
+  "sentence": "P3: the check passed as designed. PR and OR-exact of every surviving request are unchanged from their own pre-erasure values (user: 10692 survivor rows checked on PR, 893 survivors replayed with generation, 0 changed or unpaired; tenant: 6000 survivor rows checked on PR, 490 survivors replayed with generation, 0 changed or unpaired). The paper may state that erasure leaves the surviving requests' reconstruction unchanged. The erased requests lose text replay under T0u (user: PR 0.000 on 436 erased requests; tenant: PR 0.000 on 2000 erased requests): this is by construction and is stated as the cost of erasure. Content left in clear inside T2 records after erasure: tenant 5184710 bytes. T2 is not erased by key destruction; the paper states this as a result.",
+  "status": "pass"
+ },
+ "P4": {
+  "rule": "All figures reported for both partitions. No threshold.",
+  "sentence": "P4 (no threshold; all figures reported for both partitions): G-keep: provider alone PR 1.000 [0.996, 1.000; n=1000], OR-exact 1.000 [0.996, 1.000; n=1000], OR-sem 1.000 [0.996, 1.000; n=1000]; deployer alone PR 0.000 [0.000, 0.004; n=1000], OR-exact 0.000 [0.000, 0.004; n=1000], OR-sem 0.000 [0.000, 0.004; n=1000]; joined PR 1.000 [0.996, 1.000; n=1000], OR-exact 1.000 [0.996, 1.000; n=1000], OR-sem 1.000 [0.996, 1.000; n=1000]. G-digest: provider alone PR 0.000 [0.000, 0.004; n=1000], OR-exact 0.000 [0.000, 0.004; n=1000], OR-sem 0.000 [0.000, 0.004; n=1000]; deployer alone PR 0.909 [0.890, 0.925; n=1000], OR-exact 0.022 [0.015, 0.033; n=1000], OR-sem 0.438 [0.408, 0.469; n=1000]; joined PR 0.933 [0.916, 0.947; n=1000], OR-exact 0.933 [0.916, 0.947; n=1000], OR-sem 0.985 [0.975, 0.991; n=1000]. Handoff record 494 bytes per request; content bytes per request held by each side: prov_gkeep 2044, prov_gdigest 0, dep_gkeep 0, dep_gdigest 119. Deployer-alone replay uses the floating replacement model.",
+  "status": "evaluated"
+ },
+ "P5": {
+  "rule": "No threshold. The template and corpus edits are author-chosen and the arm is labelled illustrative of direction.",
+  "sentences": {
+   "f_all/t0u": "P5 f_all/t0u (no threshold; illustrative of direction (author-chosen edits); PR of zero under F-template holds by construction (A8 (10))): gap to pins honoured (main/t0u, n = 1000 paired): PR 0.000 [0.000, 0.004; n=1000] vs 0.933 [0.916, 0.947; n=1000] (gap -0.933), OR-exact 0.030 [0.021, 0.043; n=1000] vs 0.933 [0.916, 0.947; n=1000] (gap -0.903), OR-sem 0.393 [0.363, 0.424; n=1000] vs 0.985 [0.975, 0.991; n=1000] (gap -0.592).",
+   "f_corpus/t0u": "P5 f_corpus/t0u (no threshold; illustrative of direction (author-chosen edits)): gap to pins honoured (main/t0u, n = 1000 paired): PR 0.839 [0.815, 0.860; n=1000] vs 0.933 [0.916, 0.947; n=1000] (gap -0.094), OR-exact 0.871 [0.849, 0.890; n=1000] vs 0.933 [0.916, 0.947; n=1000] (gap -0.062), OR-sem 0.962 [0.948, 0.972; n=1000] vs 0.985 [0.975, 0.991; n=1000] (gap -0.023).",
+   "f_corpus/t0u@e05": "P5 f_corpus/t0u@e05 (no threshold; illustrative of direction (author-chosen edits); PR only): gap to pins honoured (main/t0u, n = 1000 paired): PR 0.881 [0.859, 0.900; n=1000] vs 0.933 [0.916, 0.947; n=1000] (gap -0.052).",
+   "f_corpus/t0u@e20": "P5 f_corpus/t0u@e20 (no threshold; illustrative of direction (author-chosen edits); PR only): gap to pins honoured (main/t0u, n = 1000 paired): PR 0.773 [0.746, 0.798; n=1000] vs 0.933 [0.916, 0.947; n=1000] (gap -0.160).",
+   "f_hardware/t0u": "P5 f_hardware/t0u (no threshold): gap to pins honoured (main/t0u, n = 1000 paired): PR 0.927 [0.909, 0.942; n=1000] vs 0.933 [0.916, 0.947; n=1000] (gap -0.006), OR-exact 0.454 [0.423, 0.485; n=1000] vs 0.933 [0.916, 0.947; n=1000] (gap -0.479), OR-sem 0.929 [0.911, 0.943; n=1000] vs 0.985 [0.975, 0.991; n=1000] (gap -0.056).",
+   "f_hardware_real/t0u": "P5 f_hardware_real/t0u (no threshold): gap to pins honoured (main_real/t0u, n = 1000 paired): PR 0.933 [0.916, 0.947; n=1000] vs 0.933 [0.916, 0.947; n=1000] (gap +0.000), OR-exact 0.495 [0.464, 0.526; n=1000] vs 0.933 [0.916, 0.947; n=1000] (gap -0.438), OR-sem 0.953 [0.938, 0.964; n=1000] vs 0.985 [0.975, 0.991; n=1000] (gap -0.032).",
+   "f_model/t0u": "P5 f_model/t0u (no threshold; exact match near zero is expected; the informative figure is OR-sem): gap to pins honoured (main/t0u, n = 1000 paired): PR 0.909 [0.890, 0.925; n=1000] vs 0.933 [0.916, 0.947; n=1000] (gap -0.024), OR-exact 0.022 [0.015, 0.033; n=1000] vs 0.933 [0.916, 0.947; n=1000] (gap -0.911), OR-sem 0.438 [0.408, 0.469; n=1000] vs 0.985 [0.975, 0.991; n=1000] (gap -0.547).",
+   "f_template/t0u": "P5 f_template/t0u (no threshold; illustrative of direction (author-chosen edits); PR of zero under F-template holds by construction (A8 (10))): gap to pins honoured (main/t0u, n = 1000 paired): PR 0.000 [0.000, 0.004; n=1000] vs 0.933 [0.916, 0.947; n=1000] (gap -0.933), OR-exact 0.183 [0.160, 0.208; n=1000] vs 0.933 [0.916, 0.947; n=1000] (gap -0.750), OR-sem 0.591 [0.560, 0.621; n=1000] vs 0.985 [0.975, 0.991; n=1000] (gap -0.394)."
+  },
+  "status": "evaluated"
+ },
+ "P5b": {
+  "attribution": {
+   "r_conc": "not_attributed",
+   "r_conc_real": "not_attributed"
+  },
+  "rule": "If R-conc's OR-exact is below 0.9 x `c_det`, the paper states that exact replay of production traffic needs the batching condition recorded or controlled, and the abstract's exact-match figure is scoped to sequential capture. [Amendment A10, D2: each model's R-conc is judged against 0.9 x that model's own c (c_det for M-det, c_real for M-real); the scope sentence reads \"one-at-a-time or batch-invariant capture\". Amendment A11, D5: evaluated on T1 rows; the failure is attributed to batching only if the one-at-a-time reference of the same model reaches 0.9 x c on T1; if the reference is itself below it, the report states that default mode did not reproduce across containers even one request at a time, that exact replay was obtained only in batch-invariant mode, and that the failure is not attributed to batching. Amendment A12, D1: batching is named only if every one-at-a-time control of the same model reaches 0.9 x c on T1: the reference, the order control (first-call outputs of the reference's capture against the R-conc one-at-a-time replay, equal prompts) and, for M-real, the reference with prefix caching off. Otherwise the report states that default-mode serving was not exactly reproducible across request order and cache state, attributes nothing to batching, and scopes the exact-match figure to batch-invariant capture. The control figures are reported in every case.]",
+  "scope": [
+   {
+    "arm": "r_conc",
+    "attribution": "not_attributed",
+    "below": true,
+    "cache_control_arm": "",
+    "cache_control_or_exact_hi": null,
+    "cache_control_or_exact_k": null,
+    "cache_control_or_exact_lo": null,
+    "cache_control_or_exact_n": null,
+    "cache_control_or_exact_p": null,
+    "cache_control_reaches": null,
+    "or_exact_hi": 0.584544,
+    "or_exact_k": 554,
+    "or_exact_lo": 0.523043,
+    "or_exact_n": 1000,
+    "or_exact_p": 0.554,
+    "order_control_excluded": 0,
+    "order_control_hi": 0.723715,
+    "order_control_k": 696,
+    "order_control_lo": 0.666785,
+    "order_control_n": 1000,
+    "order_control_p": 0.696,
+    "order_control_reaches": false,
+    "reference_arm": "seqref",
+    "reference_or_exact_hi": 1.0,
+    "reference_or_exact_k": 1000,
+    "reference_or_exact_lo": 0.996173,
+    "reference_or_exact_n": 1000,
+    "reference_or_exact_p": 1.0,
+    "reference_reaches": true,
+    "suppressed": "",
+    "threshold": 0.9,
+    "threshold_basis": "c_det",
+    "tier": "t1"
+   },
+   {
+    "arm": "r_conc_real",
+    "attribution": "not_attributed",
+    "below": true,
+    "cache_control_arm": "seqref_real_nopc",
+    "cache_control_or_exact_hi": 0.809347,
+    "cache_control_or_exact_k": 785,
+    "cache_control_or_exact_lo": 0.758472,
+    "cache_control_or_exact_n": 1000,
+    "cache_control_or_exact_p": 0.785,
+    "cache_control_reaches": false,
+    "or_exact_hi": 0.599372,
+    "or_exact_k": 569,
+    "or_exact_lo": 0.5381,
+    "or_exact_n": 1000,
+    "or_exact_p": 0.569,
+    "order_control_excluded": 0,
+    "order_control_hi": 0.611213,
+    "order_control_k": 581,
+    "order_control_lo": 0.550167,
+    "order_control_n": 1000,
+    "order_control_p": 0.581,
+    "order_control_reaches": false,
+    "reference_arm": "seqref_real",
+    "reference_or_exact_hi": 0.805531,
+    "reference_or_exact_k": 781,
+    "reference_or_exact_lo": 0.754318,
+    "reference_or_exact_n": 1000,
+    "reference_or_exact_p": 0.781,
+    "reference_reaches": false,
+    "suppressed": "",
+    "threshold": 0.9,
+    "threshold_basis": "c_real",
+    "tier": "t1"
+   }
+  ],
+  "scope_rule": "triggered",
+  "scope_text": "batch-invariant capture",
+  "sentence": "P5b scope rule triggered for r_conc, not attributed to batching: R-conc OR-exact on T1 is below 0.9 x c_det (r_conc/t1 0.554 (95% CI 0.523 to 0.585, n = 1000) (0.9 x c_det = 0.900)), and a one-at-a-time control is itself below it: the order control (0.696 (95% CI 0.667 to 0.724, n = 1000)). Default-mode serving was not exactly reproducible across request order and cache state, even one request at a time; exact replay was obtained only in batch-invariant mode; the failure is not attributed to batching. P5b scope rule triggered for r_conc_real, not attributed to batching: R-conc OR-exact on T1 is below 0.9 x c_real (r_conc_real/t1 0.569 (95% CI 0.538 to 0.599, n = 1000) (0.9 x c_real = 0.900)), and a one-at-a-time control is itself below it: the one-at-a-time reference in the same request order (seqref_real/t1 0.781 (95% CI 0.754 to 0.806, n = 1000)) and the order control (0.581 (95% CI 0.550 to 0.611, n = 1000)) and the reference with prefix caching off (seqref_real_nopc/t1 0.785 (95% CI 0.758 to 0.809, n = 1000)). Default-mode serving was not exactly reproducible across request order and cache state, even one request at a time; exact replay was obtained only in batch-invariant mode; the failure is not attributed to batching. The abstract's exact-match figure is scoped to batch-invariant capture. Controls for r_conc (A12 D1), T1, against 0.9 x c_det: (i) one-at-a-time reference, same request order and shard boundaries, prefix caching on: seqref/t1 1.000 (95% CI 0.996 to 1.000, n = 1000), reaches the threshold; (ii) order control, first-call outputs of the seqref capture against the r_conc one-at-a-time replay on equal prompts: 0.696 (95% CI 0.667 to 0.724, n = 1000), below the threshold; (iii) prefix caching off: no such arm for this model (seqref_real_nopc is M-real only). Controls for r_conc_real (A12 D1), T1, against 0.9 x c_real: (i) one-at-a-time reference, same request order and shard boundaries, prefix caching on: seqref_real/t1 0.781 (95% CI 0.754 to 0.806, n = 1000), below the threshold; (ii) order control, first-call outputs of the seqref_real capture against the r_conc_real one-at-a-time replay on equal prompts: 0.581 (95% CI 0.550 to 0.611, n = 1000), below the threshold; (iii) prefix caching off, seqref_real_nopc/t1: 0.785 (95% CI 0.758 to 0.809, n = 1000), below the threshold.",
+  "sentences": {
+   "r_conc/t0u": "P5b r_conc/t0u against seqref/t0u (n = 1000 paired): OR-exact 0.483 [0.452, 0.514; n=1000] vs 0.933 [0.916, 0.947; n=1000] (gap -0.450), OR-sem 0.950 [0.935, 0.962; n=1000] vs 0.985 [0.975, 0.991; n=1000] (gap -0.035).",
+   "r_conc/t1": "P5b r_conc/t1 against seqref/t1 (n = 1000 paired): OR-exact 0.554 [0.523, 0.585; n=1000] vs 1.000 [0.996, 1.000; n=1000] (gap -0.446), OR-sem 0.967 [0.954, 0.976; n=1000] vs 1.000 [0.996, 1.000; n=1000] (gap -0.033).",
+   "r_conc_real/t0u": "P5b r_conc_real/t0u against seqref_real/t0u (n = 1000 paired): OR-exact 0.502 [0.471, 0.533; n=1000] vs 0.714 [0.685, 0.741; n=1000] (gap -0.212), OR-sem 0.963 [0.949, 0.973; n=1000] vs 0.974 [0.962, 0.982; n=1000] (gap -0.011).",
+   "r_conc_real/t1": "P5b r_conc_real/t1 against seqref_real/t1 (n = 1000 paired): OR-exact 0.569 [0.538, 0.599; n=1000] vs 0.781 [0.754, 0.806; n=1000] (gap -0.212), OR-sem 0.978 [0.967, 0.985; n=1000] vs 0.989 [0.980, 0.994; n=1000] (gap -0.011).",
+   "r_seed": "R-seed has no threshold: the only question is whether a recorded seed reproduces the output; see r_seed/t1 above.",
+   "r_seed/t0u": "P5b r_seed/t0u against seqref/t0u (n = 1000 paired): OR-exact 0.933 [0.916, 0.947; n=1000] vs 0.933 [0.916, 0.947; n=1000] (gap +0.000), OR-sem 0.978 [0.967, 0.985; n=1000] vs 0.985 [0.975, 0.991; n=1000] (gap -0.007).",
+   "r_seed/t1": "P5b r_seed/t1 against seqref/t1 (n = 1000 paired): OR-exact 1.000 [0.996, 1.000; n=1000] vs 1.000 [0.996, 1.000; n=1000] (gap +0.000), OR-sem 1.000 [0.996, 1.000; n=1000] vs 1.000 [0.996, 1.000; n=1000] (gap +0.000).",
+   "seqref_real_nopc/t0u": "Diagnostic (A11 D6; its T1 figure is the cache-state control of the P5b attribution, A12 D1): P5b seqref_real_nopc/t0u against seqref_real/t0u (n = 1000 paired): OR-exact 0.718 [0.689, 0.745; n=1000] vs 0.714 [0.685, 0.741; n=1000] (gap +0.004), OR-sem 0.973 [0.961, 0.981; n=1000] vs 0.974 [0.962, 0.982; n=1000] (gap -0.001). seqref_real_nopc is seqref_real with the engine's prefix caching disabled; whether the engine ran as specified is in the engine records (sidecars/engine.*.json, ran_as_specified).",
+   "seqref_real_nopc/t1": "Diagnostic (A11 D6; its T1 figure is the cache-state control of the P5b attribution, A12 D1): P5b seqref_real_nopc/t1 against seqref_real/t1 (n = 1000 paired): OR-exact 0.785 [0.758, 0.809; n=1000] vs 0.781 [0.754, 0.806; n=1000] (gap +0.004), OR-sem 0.988 [0.979, 0.993; n=1000] vs 0.989 [0.980, 0.994; n=1000] (gap -0.001). seqref_real_nopc is seqref_real with the engine's prefix caching disabled; whether the engine ran as specified is in the engine records (sidecars/engine.*.json, ran_as_specified)."
+  },
+  "threshold": 0.9,
+  "threshold_real": 0.9,
+  "tier": "t1"
+ },
+ "P6": {
+  "rule": "1,000 seeded in-place edits to stored records; detection rate by the commitments. Expected 100 %. Reported as a check.",
+  "sentence": "P6 check passed: the commitments detected all 1000 seeded in-place edits (1.000 (95% CI 0.996 to 1.000, n = 1000)). The paper reports this as a check.",
+  "status": "pass"
+ },
+ "embedder": "BAAI/bge-base-en-v1.5@a5beb1e3e68b9ab74eb54cfd186867f64f240e1a",
+ "inputs_missing": [],
+ "m_det_void": false,
+ "reported_inputs_missing": [],
+ "smoke": false
+}

@@ -1,0 +1,34 @@
+{
+ "arm": "main",
+ "attempt": 1,
+ "container_engines": null,
+ "engine_config": null,
+ "engine_mode": "vllm",
+ "function_gpu": null,
+ "job": "process.main.007",
+ "kind": "process",
+ "python": "3.11.12",
+ "reset": false,
+ "result": {
+  "go_parity": {
+   "007": {
+    "blob_mismatches": 0,
+    "mismatches": 0,
+    "note": "",
+    "records_compared": 4500,
+    "status": "ok"
+   }
+  },
+  "n_new": 500,
+  "n_requests": 500,
+  "status": "ok",
+  "task_id": "ta-01M7JXYHDT61D95PQ872C5GH6R"
+ },
+ "shards": [
+  "007"
+ ],
+ "status": "ok",
+ "t_end": 1794858077.585917,
+ "t_start": 1794858062.843873,
+ "task_id": "ta-01M7JXYHDT61D95PQ872C5GH6R"
+}

@@ -1,0 +1,122 @@
+{
+ "embedder": "BAAI/bge-base-en-v1.5@a5beb1e3e68b9ab74eb54cfd186867f64f240e1a",
+ "engines": [
+  {
+   "batch_invariant": false,
+   "batch_invariant_requested": false,
+   "engine": "router",
+   "flags": {
+    "prefix_caching": false
+   },
+   "prefix_caching_from_log": [
+    false
+   ],
+   "ran_as_specified": true,
+   "source": "capture",
+   "task_id": "ta-01M7K00YZ0DKRGB3TFS4H29YBR"
+  },
+  {
+   "batch_invariant": false,
+   "batch_invariant_requested": false,
+   "engine": "router",
+   "flags": {
+    "prefix_caching": false
+   },
+   "prefix_caching_from_log": [
+    false
+   ],
+   "ran_as_specified": true,
+   "source": "capture",
+   "task_id": "ta-01M7K02GS3XFQ2DVSCCW17AEZR"
+  },
+  {
+   "batch_invariant": false,
+   "batch_invariant_requested": false,
+   "engine": "router",
+   "flags": {
+    "prefix_caching": false
+   },
+   "prefix_caching_from_log": [
+    false
+   ],
+   "ran_as_specified": true,
+   "source": "capture",
+   "task_id": "ta-01M7K08WWKGJWV8J19T74P5JKR"
+  },
+  {
+   "batch_invariant": false,
+   "batch_invariant_requested": false,
+   "engine": "router",
+   "flags": {
+    "prefix_caching": false
+   },
+   "prefix_caching_from_log": [
+    false
+   ],
+   "ran_as_specified": true,
+   "source": "capture",
+   "task_id": "ta-01M7K0BHFQ4NQ9120TEGQ0CXQR"
+  },
+  {
+   "batch_invariant": false,
+   "batch_invariant_requested": false,
+   "engine": "router",
+   "flags": {
+    "prefix_caching": false
+   },
+   "prefix_caching_from_log": [
+    false
+   ],
+   "ran_as_specified": true,
+   "source": "replay",
+   "task_id": "ta-01M7K25GK70HXERQPS2CJY3ZNR"
+  },
+  {
+   "batch_invariant": false,
+   "batch_invariant_requested": false,
+   "engine": "router",
+   "flags": {
+    "prefix_caching": false
+   },
+   "prefix_caching_from_log": [
+    false
+   ],
+   "ran_as_specified": true,
+   "source": "replay",
+   "task_id": "ta-01M7K28R8D8VDQD1EQ3V3NVPJR"
+  },
+  {
+   "batch_invariant": false,
+   "batch_invariant_requested": false,
+   "engine": "router",
+   "flags": {
+    "prefix_caching": false
+   },
+   "prefix_caching_from_log": [
+    false
+   ],
+   "ran_as_specified": true,
+   "source": "replay",
+   "task_id": "ta-01M7K2DERJ1BT81CS2KMD7C5RR"
+  },
+  {
+   "batch_invariant": false,
+   "batch_invariant_requested": false,
+   "engine": "router",
+   "flags": {
+    "prefix_caching": false
+   },
+   "prefix_caching_from_log": [
+    false
+   ],
+   "ran_as_specified": true,
+   "source": "replay",
+   "task_id": "ta-01M7K2H4RGMW6E51G01ZEJ8VVR"
+  }
+ ],
+ "labels": {
+  "decision_path_completeness": "by construction: the record is derived from the same spans as the ground truth",
+  "regen_token_share": "word-count based: whitespace-separated words of messages rebuilt exactly"
+ },
+ "truth_run": "self"
+}

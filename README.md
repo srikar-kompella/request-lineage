@@ -7,7 +7,7 @@ Code, pre-registration, score tables and analysis scripts for the paper
 The paper measures how much of an LLM request's content a lineage record can replace by identifiers and versions before replay stops reproducing the output. This repository holds everything needed to check the paper's tables from the score files, to run the harness end to end on a mock engine without a GPU, and to repeat the GPU run.
 
 - Repository: `https://github.com/srikar-kompella/request-lineage`
-- Archived release of this repository: `[DOI]`
+- Archived release of this repository (v1.0.0): https://doi.org/10.5281/zenodo.24639340
 - Data archive with the large parts of the run (raw captures, replay outputs, pinned stores, ledgers, erasure results): `[DATA DOI]`
 
 ## What is here
